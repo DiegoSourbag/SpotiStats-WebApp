@@ -39,23 +39,17 @@ def getTracks():
         print('User not logged in')
         return redirect("/")
     sp = spotipy.Spotify(auth=token_info['access_token'])
-    return sp.current_user_saved_tracks(limit=10, offset=5, market="ES")
+    saved_track_data = sp.current_user_saved_tracks(limit=50, offset=0, market="NL")
+    track_list = []
+    for tracks in range(len(saved_track_data['items'])):
+        track_list.append(saved_track_data['items'][tracks]['track']['name'])
+    return track_list
+    # print(saved_track_data['items'][0]['track']['name'])
+    # return saved_track_data['items'][0]['track']['name']
 
 @app.route('/getplaylists')
 def getplaylists():
-    try:
-        # get the token info from the session
-        token_info = get_token()
-    except:
-        # if the token info is not found, redirect the user to the login route
-        print('User not logged in')
-        return redirect("/")
-    sp = spotipy.Spotify(auth_manager=SpotifyOAuth(
-        client_id="0a42b7551e884023ba2c5a87046349cd",
-        client_secret="a4df7ba3401246e0bb1a5cb991ba38f4",
-        redirect_uri=url_for('redirectPage', _external=True),
-        scope='user-library-read playlist-modify-public playlist-modify-private'))
-    return sp.current_user_saved_tracks(limit=10, offset=5, market="ES")
+    pass
 
 def get_token():
     token_info = session.get(TOKEN_INFO, None)
@@ -74,28 +68,27 @@ def create_spotify_ouath():
         client_id="0a42b7551e884023ba2c5a87046349cd",
         client_secret="a4df7ba3401246e0bb1a5cb991ba38f4",
         redirect_uri=url_for('redirectPage', _external=True),
-        scope='user-library-read playlist-modify-public playlist-modify-private')
-#         scope = " ".join([
-#     'ugc-image-upload',
-#     'user-read-playback-state',
-#     'user-modify-playback-state',
-#     'user-read-currently-playing',
-#     'streaming',
-#     'app-remote-control',
-#     'user-read-email',
-#     'user-read-private',
-#     'playlist-read-collaborative',
-#     'playlist-modify-public',
-#     'playlist-read-private',
-#     'playlist-modify-private',
-#     'user-library-modify',
-#     'user-library-read',
-#     'user-top-read',
-#     'user-read-playback-position',
-#     'user-read-recently-played',
-#     'user-follow-read',
-#     'user-follow-modify'
-# ]))
+        scope = " ".join([
+    'ugc-image-upload',
+    'user-read-playback-state',
+    'user-modify-playback-state',
+    'user-read-currently-playing',
+    'streaming',
+    'app-remote-control',
+    'user-read-email',
+    'user-read-private',
+    'playlist-read-collaborative',
+    'playlist-modify-public',
+    'playlist-read-private',
+    'playlist-modify-private',
+    'user-library-modify',
+    'user-library-read',
+    'user-top-read',
+    'user-read-playback-position',
+    'user-read-recently-played',
+    'user-follow-read',
+    'user-follow-modify'
+]))
 
 
 if __name__ == "__main__":
