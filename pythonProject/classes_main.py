@@ -1,4 +1,5 @@
-from api_data import WebApp
+from test_classes import WebApp
+import spotipy
 
 spotistats = WebApp(token_info='token_info', client_id="0a42b7551e884023ba2c5a87046349cd",
         client_secret="a4df7ba3401246e0bb1a5cb991ba38f4",
@@ -29,20 +30,14 @@ spotistats = WebApp(token_info='token_info', client_id="0a42b7551e884023ba2c5a87
 spotistats.secret_key = "ONcs92894fhno"
 spotistats.config['SESSION_COOKIE_NAME'] = 'SpotistatsCookie'
 
-@spotistats.route('/')
-def login():
-    return spotistats.login()
+spotistats.add_url_rule('/', view_func=spotistats.login)   
+spotistats.add_url_rule('/redirect', view_func=spotistats.redirectPage)
 
-@spotistats.route('/redirect')
-def redirect():
-    return spotistats.redirectPage('get_info')
-
-
-
-@spotistats.route('/getTracks')
-def get_info():
-    return spotistats.get_info('getTracks')
-
+@spotistats.route("/gettracks")
+def gettracks():
+    sp = spotistats.get_info()
+    saved_track_data = sp.current_user_saved_tracks(limit=10)
+    return saved_track_data
 
 if __name__ == "__main__":
     spotistats.run(debug=True)
