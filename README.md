@@ -1,5 +1,7 @@
 # spotistats
 
+To use the spotistats WebApp please install the requirements. The requirements can be installed by typing "pip install -r requirements.txt" within the terminal.
+
 
 
 ## Getting started
