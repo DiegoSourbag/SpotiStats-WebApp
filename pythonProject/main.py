@@ -39,24 +39,17 @@ def getTracks():
         print('User not logged in')
         return redirect("/")
     sp = spotipy.Spotify(auth=token_info['access_token'])
-    saved_track_data = sp.crurent_user_saved_tracks(limit=50, offset=0, market="NL")
+    saved_track_data = sp.current_user_saved_tracks(limit=50, offset=0, market="NL")
     track_list = []
     for tracks in range(len(saved_track_data['items'])):
         track_list.append(saved_track_data['items'][tracks]['track']['name'])
     return track_list
+    # print(saved_track_data['items'][0]['track']['name'])
+    # return saved_track_data['items'][0]['track']['name']
 
-@app.route('/follows_artists')
-def follows_artists():
-    try:
-        # get the token info from the session
-        token_info = get_token()
-    except:
-        # if the token info is not found, redirect the user to the login route
-        print('User not logged in')
-        return redirect("/")
-    sp = spotipy.Spotify(auth=token_info['access_token'])
-    info = sp.user_follow_artists()
-    return info
+@app.route('/getplaylists')
+def getplaylists():
+    pass
 
 def get_token():
     token_info = session.get(TOKEN_INFO, None)
