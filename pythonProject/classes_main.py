@@ -36,10 +36,16 @@ spotistats.config['SESSION_COOKIE_NAME'] = 'SpotistatsCookie'
 spotistats.add_url_rule(rule='/login', view_func=spotistats.login)
 spotistats.add_url_rule(rule='/redirect', view_func=spotistats.redirectPage)
 
-@spotistats.route('/gettracks')
+@spotistats.route('/get-tracks')
 def get_tracks():
     sp = spotistats.get_info()
     track_info = sp.current_user_saved_tracks(limit=10)
+    return track_info
+
+@spotistats.route('/get-top-tracks')
+def get_top_tracks():
+    sp = spotistats.get_info()
+    track_info = sp.current_user_top_tracks(limit=50)
     return track_info
 
 @spotistats.route('/')
