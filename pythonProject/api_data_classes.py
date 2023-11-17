@@ -1,13 +1,12 @@
 import time
-from flask import Flask, request, url_for, redirect, session
+from flask import request, url_for, redirect, session
 import spotipy
 from spotipy.oauth2 import SpotifyOAuth
 
 
-class WebApp(Flask):
+class SpotifyAPI():
     redirectdef = 'get_tracks'
-    def __init__(self, token_info, client_id, client_secret, redirect_uri, scope, import_name: str):
-        super().__init__(import_name)
+    def __init__(self, token_info, client_id, client_secret, redirect_uri, scope):
         self.token_info = token_info
         self.client_id = client_id
         self.client_secret = client_secret
