@@ -1,4 +1,4 @@
-from api_data import WebApp
+from api_data_classes import WebApp
 from flask import Flask
 import spotipy
 
@@ -31,20 +31,17 @@ spotistats = WebApp(token_info='token_info', client_id="0a42b7551e884023ba2c5a87
 spotistats.secret_key = "ONcs92894fhno"
 spotistats.config['SESSION_COOKIE_NAME'] = 'SpotistatsCookie'
 
-
-
 spotistats.add_url_rule(rule='/login', view_func=spotistats.login)
 spotistats.add_url_rule(rule='/redirect', view_func=spotistats.redirectPage)
 
 @spotistats.route('/gettracks')
 def get_tracks():
     sp = spotistats.get_info()
-    track_info = sp.current_user_saved_tracks(limit=10)
+    track_info = sp.current_user_recently_played(limit=50)
     return track_info
 
 @spotistats.route('/')
 def home():
-
     return 'homescreen'
 
 if __name__ == "__main__":
