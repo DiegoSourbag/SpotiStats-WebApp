@@ -5,7 +5,7 @@ from spotipy.oauth2 import SpotifyOAuth
 
 
 class SpotifyAPI():
-    redirectdef = 'get_tracks'
+    redirectdef = None
     def __init__(self, token_info, client_id, client_secret, redirect_uri, scope):
         self.token_info = token_info
         self.client_id = client_id

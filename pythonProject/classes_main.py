@@ -38,14 +38,15 @@ spodetails.add_url_rule(rule='/redirect', view_func=spotifyapi.redirectPage)
 @spodetails.route('/get-tracks')
 def get_tracks():
     sp = spotifyapi.get_info()
-    track_info = sp.current_user_recently_played(limit=50)
+    track_info = sp.recommendations()
     return track_info
 
-@spodetails.route('/get-top-tracks')
-def get_top_tracks():
+@spodetails.route('/user-stats')
+def user_stats():
     sp = spotifyapi.get_info()
     track_info = sp.current_user_top_tracks(limit=50, time_range='long_term')
-    return track_info
+    artist_info = sp.current_user_top_artists(limit=50, time_range='long_term')
+    return [track_info, artist_info]
 
 @spodetails.route('/')
 def home():
