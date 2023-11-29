@@ -1,5 +1,6 @@
 from api_data_classes import SpotifyAPI
 from flask import Flask
+from game import Game
 
 
 spodetails = Flask(__name__)
@@ -61,6 +62,16 @@ def get_recommendations():
     print(track)
     return track_info
 
+
+@spodetails.route('/game')
+def guess_game():
+    songs = []
+    track_info = get_top_tracks()
+    for i in range(50):
+        song = track_info['items'][i]['name']
+        songs.append(song)
+    guess_songs = Game(songs).guess_songs()
+    return guess_songs
 
 @spodetails.route('/')
 def home():
