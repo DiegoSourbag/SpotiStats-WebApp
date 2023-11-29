@@ -47,9 +47,25 @@ def get_top_tracks():
     track_info = sp.current_user_top_tracks(limit=50, time_range='long_term')
     return track_info
 
+
+@spodetails.route('/get-recommendations')
+def get_recommendations():
+    artist = input('What artists do you like? (give the artist id) \n')
+    genre = input('What genre do you like?\n')
+    tracks = input('What tracks do you like? (give the track id)\n')
+    track = []
+    sp = spotifyapi.get_info()
+    track_info = sp.recommendations(limit=10, seed_artists=[artist], seed_genres=[genre], seed_tracks=[tracks])
+    for i in range(0,10):
+        track.append(track_info['tracks'][i]['name'])
+    print(track)
+    return track_info
+
+
 @spodetails.route('/')
 def home():
     return 'homescreen'
+
 
 if __name__ == "__main__":
     spodetails.run(debug=True)
