@@ -36,11 +36,13 @@ spodetails.config['SESSION_COOKIE_NAME'] = 'SpotistatsCookie'
 spodetails.add_url_rule(rule='/login', view_func=spotifyapi.login)
 spodetails.add_url_rule(rule='/redirect', view_func=spotifyapi.redirectPage)
 
+
 @spodetails.route('/get-tracks')
 def get_tracks():
     sp = spotifyapi.get_info()
     track_info = sp.current_user_recently_played(limit=50)
     return track_info
+
 
 @spodetails.route('/get-top-tracks')
 def get_top_tracks():
@@ -63,15 +65,29 @@ def get_recommendations():
     return track_info
 
 
-@spodetails.route('/game')
-def guess_game():
+@spodetails.route('/guess-song')
+def guess_song():
     songs = []
-    track_info = get_top_tracks()
+    sp = spotifyapi.get_info()
+    track_info = sp.current_user_top_tracks(limit=50, time_range='long_term')
     for i in range(50):
         song = track_info['items'][i]['name']
         songs.append(song)
     guess_songs = Game(songs).guess_songs()
     return guess_songs
+
+
+@spodetails.route('/guess-artist')
+def guess_artist():
+    artists = []
+    sp = spotifyapi.get_info()
+    track_info = sp.current_user_top_artists(limit=50, time_range='long_term')
+    for i in range(50):
+        artist = track_info['items'][i]['name']
+        artists.append(artist)
+    guess_artists = Game(artists).guess_artist()
+    return guess_artists
+
 
 @spodetails.route('/')
 def home():
