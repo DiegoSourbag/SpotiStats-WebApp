@@ -63,6 +63,18 @@ def get_recommendations():
     return track_info
 
 
+@spodetails.route('/guess-artist')
+def guess_artist():
+    artists = []
+    sp = spotifyapi.get_info()
+    track_info = sp.current_user_top_artists(limit=50, time_range='long_term')
+    for i in range(50):
+        artist = track_info['items'][i]['name']
+        artists.append(artist)
+    guess_artists = Game(artists).guess_artist()
+    return guess_artists
+
+
 @spodetails.route('/game')
 def guess_game():
     songs = []
