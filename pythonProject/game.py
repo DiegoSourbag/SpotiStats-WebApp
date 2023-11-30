@@ -7,7 +7,7 @@ class Game(object):
 
     def guess_songs(self):
         guess_songs = []
-        x = r.randint(1,10)
+        x = r.randint(1, 10)
         top_song = self.songs[x]
         guess_songs.append(f'{top_song} Dit is de juiste')
         while len(guess_songs) != 5:

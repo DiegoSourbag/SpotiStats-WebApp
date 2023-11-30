@@ -59,16 +59,16 @@ def get_recommendations():
     track_info = sp.recommendations(limit=10, seed_artists=[artist], seed_genres=[genre], seed_tracks=[tracks])
     for i in range(0,10):
         track.append(track_info['tracks'][i]['name'])
-    print(track)
     return track_info
 
 
 @spodetails.route('/game')
 def guess_game():
     songs = []
-    track_info = get_top_tracks()
-    for i in range(50):
-        song = track_info['items'][i]['name']
+    sp = spotifyapi.get_info()
+    track_info = sp.current_user_top_tracks(limit=50, time_range='long_term')
+    for x in range(50):
+        song = track_info['items'][x]['name']
         songs.append(song)
     guess_songs = Game(songs).guess_songs()
     return guess_songs
