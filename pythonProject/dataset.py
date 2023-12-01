@@ -13,15 +13,12 @@ class DataSheet:
         columns = self.extract_data().columns
         return columns
 
-    def get_top_list(self, catagory_idx, stats_idx):
+    def get_top_list(self, column_list, top_num=5):
         sheet = self.extract_data()
         list = []
-        for catagory in range(len(sheet[catagory_idx])):
-            list.append((sheet[catagory_idx][catagory],
-                        sheet[stats_idx][catagory]))
+        for item in range(min(len(sheet[column_list[0]]), top_num)):
+            list.append([])
+            for num_idx in range(len(column_list)):
+                list[item].append(sheet[column_list[num_idx]][item])
         return list
-            
-
-
-
 

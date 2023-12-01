@@ -2,7 +2,7 @@ from api_data_classes import SpotifyAPI
 from flask import Flask
 from game import Game
 import random as r
-
+from dataset import DataSheet
 
 spodetails = Flask(__name__)
 spotifyapi = SpotifyAPI(token_info='token_info', client_id="0a42b7551e884023ba2c5a87046349cd",
@@ -108,7 +108,14 @@ def guess_playlist():
 
 @spodetails.route('/')
 def home():
-    return 'homescreen'
+    artist_info = DataSheet('files/spotify_artist_data.csv')
+    top_artist = artist_info.get_top_list([artist_info.get_columns()[1],
+                                           artist_info.get_columns()[2]])
+    song_info = DataSheet('files/spotify_2023.csv')
+    top_songs = song_info.get_top_list([song_info.get_columns()[0],
+                                        song_info.get_columns()[1],
+                                        song_info.get_columns()[8]])
+    return [top_artist, top_songs]
 
 
 if __name__ == "__main__":
