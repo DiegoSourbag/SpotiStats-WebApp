@@ -5,6 +5,7 @@ class Game():
     def __init__(self, list):
         self.songs = list
         self.artist = list
+        self.playlist = list
 
     def guess_songs(self):
         guess_songs = []
@@ -30,5 +31,13 @@ class Game():
         r.shuffle(guess_artists)
         return guess_artists
 
-
+    def guess_playlist(self):
+        playlists = []
+        playlist_options = []
+        for x in range(len(self.playlist['items'])):
+            playlists.append([self.playlist['items'][x]['name'], self.playlist['items'][x]['id']])
+            playlist_options.append(self.playlist['items'][x]['name'])
+        y = r.randint(1, len(playlists))
+        playlist = playlists[y]
+        return [playlist, playlist_options]
 

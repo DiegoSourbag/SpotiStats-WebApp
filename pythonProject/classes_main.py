@@ -1,6 +1,7 @@
 from api_data_classes import SpotifyAPI
 from flask import Flask
 from game import Game
+import random as r
 
 
 spodetails = Flask(__name__)
@@ -28,7 +29,7 @@ spotifyapi = SpotifyAPI(token_info='token_info', client_id="0a42b7551e884023ba2c
     'user-follow-read',
     'user-follow-modify'
 ]))
-spotifyapi.redirectdef = 'get_top_tracks'
+spotifyapi.redirectdef = 'get_tracks'
 
 spodetails.secret_key = "ONcs92894fhno"
 spodetails.config['SESSION_COOKIE_NAME'] = 'SpotistatsCookie'
@@ -39,8 +40,9 @@ spodetails.add_url_rule(rule='/redirect', view_func=spotifyapi.redirectPage)
 @spodetails.route('/get-tracks')
 def get_tracks():
     sp = spotifyapi.get_info()
-    track_info = sp.recommendations()
+    track_info = sp.current_user_top_tracks(limit=50)
     return track_info
+
 
 @spodetails.route('/user-stats')
 def user_stats():
@@ -63,28 +65,46 @@ def get_recommendations():
     return track_info
 
 
+@spodetails.route('/guess-song')
+def guess_song():
+    songs = []
+    sp = spotifyapi.get_info()
+    song_info = sp.current_user_top_tracks(limit=50, time_range='long_term')
+    for i in range(50):
+        song = song_info['items'][i]['name']
+        songs.append(song)
+    guess = Game(songs).guess_songs()
+    return guess
+
+
 @spodetails.route('/guess-artist')
 def guess_artist():
     artists = []
     sp = spotifyapi.get_info()
-    track_info = sp.current_user_top_artists(limit=50, time_range='long_term')
+    artist_info = sp.current_user_top_artists(limit=50, time_range='long_term')
     for i in range(50):
-        artist = track_info['items'][i]['name']
+        artist = artist_info['items'][i]['name']
         artists.append(artist)
-    guess_artists = Game(artists).guess_artist()
-    return guess_artists
+    guess = Game(artists).guess_artist()
+    return guess
 
 
-@spodetails.route('/game')
-def guess_game():
-    songs = []
+@spodetails.route('/guess-playlist')
+def guess_playlist():
     sp = spotifyapi.get_info()
-    track_info = sp.current_user_top_tracks(limit=50, time_range='long_term')
-    for x in range(50):
-        song = track_info['items'][x]['name']
-        songs.append(song)
-    guess_songs = Game(songs).guess_songs()
-    return guess_songs
+    user_id = sp.me()['display_name']
+    user_playlist = sp.user_playlists(user=user_id)
+    offset = r.randint(0, len(user_playlist['items']))
+    playlist_info = sp.current_user_playlists(limit=10, offset=offset)
+    guess = Game(playlist_info).guess_playlist()
+    tracks = []
+    for i in range(0, len(sp.playlist_tracks(playlist_id=guess[0][1])['items'])):
+        track_info = sp.playlist_tracks(playlist_id=guess[0][1])['items'][i]['track']['name']
+        tracks.append(track_info)
+    random = r.randint(0, len(tracks))
+    track = tracks[random]
+    return [track, guess[1], guess[0][0]]
+
 
 @spodetails.route('/')
 def home():
