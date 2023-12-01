@@ -14,7 +14,7 @@ class DataSheet:
         return columns
 
     def get_top_list(self, catagory_idx, stats_idx):
-        self.extract_data()
+        sheet = self.extract_data()
         list = []
         for catagory in range(len(sheet[catagory_idx])):
             list.append((sheet[catagory_idx][catagory],
