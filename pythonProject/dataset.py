@@ -13,6 +13,7 @@ class DataSheet:
         columns = self.extract_data().columns
         return columns
 
+
     def get_top_list(self, column_list, top_num=5):
         sheet = self.extract_data()
         list = []
@@ -21,4 +22,9 @@ class DataSheet:
             for num_idx in range(len(column_list)):
                 list[item].append(sheet[column_list[num_idx]][item])
         return list
+
+    def add_column(self, column_name, value_list):
+        dataframe = self.extract_data()
+        dataframe[column_name] = value_list
+
 

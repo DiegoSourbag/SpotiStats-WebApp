@@ -43,14 +43,12 @@ def get_tracks():
     track_info = sp.current_user_top_tracks(limit=50)
     return track_info
 
-
 @spodetails.route('/user-stats')
 def user_stats():
     sp = spotifyapi.get_info()
     track_info = sp.current_user_top_tracks(limit=50, time_range='long_term')
     artist_info = sp.current_user_top_artists(limit=50, time_range='long_term')
     return [track_info, artist_info]
-
 
 @spodetails.route('/get-recommendations')
 def get_recommendations():
@@ -88,7 +86,6 @@ def guess_artist():
     guess = Game(artists).guess_artist()
     return guess
 
-
 @spodetails.route('/guess-playlist')
 def guess_playlist():
     sp = spotifyapi.get_info()
@@ -105,19 +102,38 @@ def guess_playlist():
     track = tracks[random]
     return [track, guess[1], guess[0][0]]
 
-
 @spodetails.route('/')
 def home():
     artist_info = DataSheet('files/spotify_artist_data.csv')
     top_artist = artist_info.get_top_list([artist_info.get_columns()[1],
                                            artist_info.get_columns()[2]])
-    song_info = DataSheet('files/spotify_2023.csv')
+    song_info = DataSheet('files/spotify-2023.csv')
     top_songs = song_info.get_top_list([song_info.get_columns()[0],
                                         song_info.get_columns()[1],
                                         song_info.get_columns()[8]])
     return [top_artist, top_songs]
 
+@spodetails.route('/update')
+def update_dataset():
+    source = DataSheet('files/spotify_artist_data.csv')
+    datasheet = source.extract_data()[:][:11]
+    sp = spotifyapi.get_info()
+    value_list = []
+
+    for n in range(len(datasheet[source.get_columns()[0]])):
+        artist_name = datasheet['Artist Name'][n]
+        followers = sp.search(q='{}'.format(artist_name),
+                            type='artist')['artists']['items'][0]['followers']['total']
+        value_list.append(followers)
+    datasheet['follows'] = value_list
+    print(datasheet['follows'])
+    return 'updated'
+
 
 if __name__ == "__main__":
     spodetails.run(debug=True)
+
+
+
+
 
