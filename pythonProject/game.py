@@ -37,7 +37,7 @@ class Game():
         for x in range(len(self.playlist['items'])):
             playlists.append([self.playlist['items'][x]['name'], self.playlist['items'][x]['id']])
             playlist_options.append(self.playlist['items'][x]['name'])
-        y = r.randint(1, len(playlists))
+        y = r.randint(0, len(playlists)-1)
         playlist = playlists[y]
         return [playlist, playlist_options]
 
