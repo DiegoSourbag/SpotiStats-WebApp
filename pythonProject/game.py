@@ -13,7 +13,8 @@ class Game():
         top_song = self.songs[x]
         guess_songs.append(f'{top_song} Dit is de juiste')
         while len(guess_songs) != 5:
-            y = r.randint(11, 50)
+            y = r.randint(11, 49)
+            print(y)
             other_song = self.songs[y]
             guess_songs.append(other_song)
         r.shuffle(guess_songs)
