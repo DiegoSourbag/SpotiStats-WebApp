@@ -27,4 +27,7 @@ class DataSheet:
         dataframe = self.extract_data()
         dataframe[column_name] = value_list
 
+    def update(self, dataframe):
+        dataframe.to_csv(self.filepath, encoding='UTF-8')
+
 

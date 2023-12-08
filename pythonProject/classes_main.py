@@ -105,8 +105,8 @@ def guess_playlist():
 @spodetails.route('/')
 def home():
     artist_info = DataSheet('files/spotify_artist_data.csv')
-    top_artist = artist_info.get_top_list([artist_info.get_columns()[1],
-                                           artist_info.get_columns()[2]])
+    top_artist = artist_info.get_top_list([artist_info.get_columns()[0],
+                                           artist_info.get_columns()[1]])
     song_info = DataSheet('files/spotify-2023.csv')
     top_songs = song_info.get_top_list([song_info.get_columns()[0],
                                         song_info.get_columns()[1],
@@ -116,23 +116,28 @@ def home():
 @spodetails.route('/update')
 def update_dataset():
     source = DataSheet('files/spotify_artist_data.csv')
-    datasheet = source.extract_data()[:][:11]
+    datasheet = source.extract_data()
     sp = spotifyapi.get_info()
-    value_list = []
-
+    followers_list = []
+    popularity_list = []
     for n in range(len(datasheet[source.get_columns()[0]])):
         artist_name = datasheet['Artist Name'][n]
+        popularity = sp.search(q='{}'.format(artist_name),
+                               type='artist')['artists']['items'][0]['popularity']
+        popularity_list.append(str(popularity))
         followers = sp.search(q='{}'.format(artist_name),
-                            type='artist')['artists']['items'][0]['followers']['total']
-        value_list.append(followers)
-    datasheet['follows'] = value_list
-    print(datasheet['follows'])
+                              type='artist')['artists']['items'][0]['followers']['total']
+        followers_list.append(followers)
+    datasheet['follows'] = followers_list
+    datasheet['popularity'] = popularity_list
+    print(datasheet['popularity'])
+    source.update(datasheet)
+
     return 'updated'
 
 
 if __name__ == "__main__":
     spodetails.run(debug=True)
-
 
 
 
