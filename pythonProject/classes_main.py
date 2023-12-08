@@ -134,7 +134,7 @@ def update_dataset():
     source.update(datasheet)
 
     return 'updated'
-git
+
 
 if __name__ == "__main__":
     spodetails.run(debug=True)
