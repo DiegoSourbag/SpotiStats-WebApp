@@ -109,7 +109,6 @@ def home():
                                         song_info.get_columns()[8]])
     return [top_artist, top_songs]
 
-@spodetails.route('/update')
 def update_dataset():
     source = DataSheet('files/spotify_artist_data.csv')
     datasheet = source.extract_data()
