@@ -94,12 +94,8 @@ def guess_playlist():
     offset = r.randint(0, len(user_playlist['items']))
     playlist_info = sp.current_user_playlists(limit=10, offset=offset)
     guess = Game(playlist_info).guess_playlist()
-    tracks = []
-    for i in range(0, len(sp.playlist_tracks(playlist_id=guess[0][1])['items'])):
-        track_info = sp.playlist_tracks(playlist_id=guess[0][1])['items'][i]['track']['name']
-        tracks.append(track_info)
-    random = r.randint(0, len(tracks))
-    track = tracks[random]
+    random = r.randint(0, len(sp.playlist_tracks(playlist_id=guess[0][1])['items'])-1)
+    track = sp.playlist_tracks(playlist_id=guess[0][1])['items'][random]['track']['name']
     return [track, guess[1], guess[0][0]]
 
 @spodetails.route('/')

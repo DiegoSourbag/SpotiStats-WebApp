@@ -13,7 +13,8 @@ class Game():
         top_song = self.songs[x]
         guess_songs.append(f'{top_song} Dit is de juiste')
         while len(guess_songs) != 5:
-            y = r.randint(11, 50)
+            y = r.randint(11, 49)
+            print(y)
             other_song = self.songs[y]
             guess_songs.append(other_song)
         r.shuffle(guess_songs)
@@ -37,7 +38,7 @@ class Game():
         for x in range(len(self.playlist['items'])):
             playlists.append([self.playlist['items'][x]['name'], self.playlist['items'][x]['id']])
             playlist_options.append(self.playlist['items'][x]['name'])
-        y = r.randint(1, len(playlists))
+        y = r.randint(0, len(playlists)-1)
         playlist = playlists[y]
         return [playlist, playlist_options]
 
