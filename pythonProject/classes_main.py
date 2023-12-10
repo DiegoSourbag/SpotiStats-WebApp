@@ -3,6 +3,7 @@ from flask import Flask
 from game import Game
 import random as r
 from dataset import DataSheet
+import json
 
 spodetails = Flask(__name__)
 spotifyapi = SpotifyAPI(token_info='token_info', client_id="0a42b7551e884023ba2c5a87046349cd",
@@ -101,14 +102,22 @@ def guess_playlist():
 @spodetails.route('/')
 def home():
     artist_info = DataSheet('files/spotify_artist_data.csv')
-    top_artist = artist_info.get_top_list([artist_info.get_columns()[0],
-                                           artist_info.get_columns()[1]])
+    top_artist = artist_info.get_top_list([artist_info.get_columns()[1],
+                                           artist_info.get_columns()[2]])
+
     song_info = DataSheet('files/spotify-2023.csv')
     top_songs = song_info.get_top_list([song_info.get_columns()[0],
                                         song_info.get_columns()[1],
                                         song_info.get_columns()[8]])
-    return [top_artist, top_songs]
 
+
+    # artist_info.sort(artist_info.get_columns()[9])
+    top_followed = artist_info.get_top_list([artist_info.get_columns()[1],
+                                            artist_info.get_columns()[9]])
+
+    return {'top_artist': top_artist, 'top_songs': top_songs, 'top_followed': top_followed}
+
+@spodetails.route('/update')
 def update_dataset():
     source = DataSheet('files/spotify_artist_data.csv')
     datasheet = source.extract_data()
@@ -122,7 +131,7 @@ def update_dataset():
         popularity_list.append(str(popularity))
         followers = sp.search(q='{}'.format(artist_name),
                               type='artist')['artists']['items'][0]['followers']['total']
-        followers_list.append(followers)
+        followers_list.append(str(followers))
     datasheet['follows'] = followers_list
     datasheet['popularity'] = popularity_list
     print(datasheet['popularity'])
