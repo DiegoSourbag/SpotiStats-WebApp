@@ -32,6 +32,11 @@ class DataSheet:
 
     def sort(self, column):
         data = self.extract_data()
-        data.sort_values(column)
+        data.sort_values(column, ascending=True)
+
+    def get_array(self):
+        data = self.extract_data()
+        return data.DataFrame().to_numpy()
+
 
 

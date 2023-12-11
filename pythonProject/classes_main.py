@@ -4,6 +4,8 @@ from game import Game
 import random as r
 from dataset import DataSheet
 import json
+import numpy
+
 
 spodetails = Flask(__name__)
 spotifyapi = SpotifyAPI(token_info='token_info', client_id="0a42b7551e884023ba2c5a87046349cd",
@@ -110,8 +112,10 @@ def home():
                                         song_info.get_columns()[1],
                                         song_info.get_columns()[8]])
 
+    print(artist_info.get_array())
+    return 'done'
+    artist_info.sort(artist_info.get_columns()[8])
 
-    # artist_info.sort(artist_info.get_columns()[9])
     top_followed = artist_info.get_top_list([artist_info.get_columns()[1],
                                             artist_info.get_columns()[8]])
     return {'top_artist': top_artist, 'top_songs': top_songs, 'top_followed': top_followed}
