@@ -28,6 +28,10 @@ class DataSheet:
         dataframe[column_name] = value_list
 
     def update(self, dataframe):
-        dataframe.to_csv(self.filepath, encoding='UTF-8')
+        dataframe.to_csv(self.filepath, encoding='UTF-8', index=False)
+
+    def sort(self, column):
+        data = self.extract_data()
+        data.sort_values(column)
 
 
