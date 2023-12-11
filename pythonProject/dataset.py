@@ -20,7 +20,7 @@ class DataSheet:
         for item in range(min(len(sheet[column_list[0]]), top_num)):
             list.append([])
             for num_idx in range(len(column_list)):
-                list[item].append(sheet[column_list[num_idx]][item])
+                list[item].append(str(sheet[column_list[num_idx]][item]))
         return list
 
     def add_column(self, column_name, value_list):

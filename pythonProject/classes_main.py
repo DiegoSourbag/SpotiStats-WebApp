@@ -113,9 +113,9 @@ def home():
 
     # artist_info.sort(artist_info.get_columns()[9])
     top_followed = artist_info.get_top_list([artist_info.get_columns()[1],
-                                            artist_info.get_columns()[9]])
-
+                                            artist_info.get_columns()[8]])
     return {'top_artist': top_artist, 'top_songs': top_songs, 'top_followed': top_followed}
+
 
 @spodetails.route('/update')
 def update_dataset():
