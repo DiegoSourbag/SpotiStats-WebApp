@@ -89,15 +89,19 @@ def guess_artist():
 
 @spodetails.route('/guess-playlist')
 def guess_playlist():
+    guess = {}
     sp = spotifyapi.get_info()
     user_id = sp.me()['display_name']
     user_playlist = sp.user_playlists(user=user_id)
     offset = r.randint(0, len(user_playlist['items']))
     playlist_info = sp.current_user_playlists(limit=10, offset=offset)
-    guess = Game(playlist_info).guess_playlist()
-    random = r.randint(0, len(sp.playlist_tracks(playlist_id=guess[0][1])['items'])-1)
-    track = sp.playlist_tracks(playlist_id=guess[0][1])['items'][random]['track']['name']
-    return [track, guess[1], guess[0][0]]
+    guess_options = Game(playlist_info).guess_playlist()
+    random = r.randint(0, len(sp.playlist_tracks(playlist_id=guess_options[0][1])['items'])-1)
+    track = sp.playlist_tracks(playlist_id=guess_options[0][1])['items'][random]['track']['name']
+    guess['track'] = track
+    guess['playlist'] = guess_options[0][0]
+    guess['options'] = guess_options[1]
+    return guess
 
 @spodetails.route('/')
 def home():

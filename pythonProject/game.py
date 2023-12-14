@@ -8,29 +8,34 @@ class Game():
         self.playlist = list
 
     def guess_songs(self):
+        guess = {}
         guess_songs = []
         x = r.randint(1, 10)
         top_song = self.songs[x]
-        guess_songs.append(f'{top_song} Dit is de juiste')
-        while len(guess_songs) != 5:
+        guess['right'] = top_song
+        while len(guess_songs) != 4:
             y = r.randint(11, 49)
-            print(y)
             other_song = self.songs[y]
-            guess_songs.append(other_song)
+            if other_song not in guess_songs:
+                guess_songs.append(other_song)
         r.shuffle(guess_songs)
-        return guess_songs
+        guess['false'] = guess_songs
+        return guess
 
     def guess_artist(self):
+        guess = {}
         guess_artists = []
         x = r.randint(1, 10)
         top_artist = self.artist[x]
-        guess_artists.append(f'{top_artist} Dit is de juiste')
-        while len(guess_artists) != 5:
+        guess['right'] = top_artist
+        while len(guess_artists) != 4:
             y = r.randint(11, 50)
-            other_song = self.songs[y]
-            guess_artists.append(other_song)
+            other_artist = self.artist[y]
+            if other_artist not in guess_artists:
+                guess_artists.append(other_artist)
         r.shuffle(guess_artists)
-        return guess_artists
+        guess['false'] = guess_artists
+        return guess
 
     def guess_playlist(self):
         playlists = []
