@@ -1,5 +1,5 @@
 from api_data_classes import SpotifyAPI
-from flask import Flask
+from flask import Flask, render_template
 from game import Game
 import random as r
 from dataset import DataSheet
@@ -148,6 +148,13 @@ def update_dataset():
 
     return 'updated'
 
+@spodetails.route('/')
+def homepage():
+    return render_template('Home.html')
+
+@spodetails.route('/login')
+def login():
+    return render_template('login.html')
 
 if __name__ == "__main__":
     spodetails.run(debug=True)
