@@ -1,4 +1,4 @@
-from api_data_classes import SpotifyAPI
+from spotify_api import SpotifyAPI
 from flask import Flask, render_template
 from flask.views import MethodView
 from game import Game
