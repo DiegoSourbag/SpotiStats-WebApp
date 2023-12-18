@@ -3,7 +3,6 @@ from flask import Flask
 from game import Game
 import random as r
 from dataset import DataSheet
-import json
 
 spodetails = Flask(__name__)
 spotifyapi = SpotifyAPI(token_info='token_info', client_id="0a42b7551e884023ba2c5a87046349cd",
