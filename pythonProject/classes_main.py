@@ -149,11 +149,11 @@ def update_dataset():
 
 @spodetails.route('/Homepage')
 def homepage():
-    return render_template('pythonProject/Frontend/Home.html')
+    return render_template('home.html')
 
 @spodetails.route('/loginpage')
 def login1():
-    return render_template('pythonProject/Frontend/login.html')
+    return render_template('login.html')
 
 if __name__ == "__main__":
     spodetails.run(debug=True)
