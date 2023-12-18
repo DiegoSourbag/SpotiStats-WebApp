@@ -30,7 +30,7 @@ spotifyapi = SpotifyAPI(token_info='token_info', client_id="0a42b7551e884023ba2c
     'user-follow-read',
     'user-follow-modify'
 ]))
-spotifyapi.redirectdef = 'get_tracks'
+spotifyapi.redirectdef = 'user_page'
 
 spodetails.secret_key = "ONcs92894fhno"
 spodetails.config['SESSION_COOKIE_NAME'] = 'SpotistatsCookie'
