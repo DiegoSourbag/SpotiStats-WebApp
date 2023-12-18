@@ -1,5 +1,5 @@
 from api_data_classes import SpotifyAPI
-from flask import Flask
+from flask import Flask, render_template
 from game import Game
 import random as r
 from dataset import DataSheet
@@ -37,11 +37,13 @@ spodetails.config['SESSION_COOKIE_NAME'] = 'SpotistatsCookie'
 spodetails.add_url_rule(rule='/login', view_func=spotifyapi.login)
 spodetails.add_url_rule(rule='/redirect', view_func=spotifyapi.redirectPage)
 
+
 @spodetails.route('/get-tracks')
 def get_tracks():
     sp = spotifyapi.get_info()
     track_info = sp.current_user_top_tracks(limit=50)
     return track_info
+
 
 @spodetails.route('/user-stats')
 def user_stats():
@@ -50,17 +52,19 @@ def user_stats():
     artist_info = sp.current_user_top_artists(limit=50, time_range='long_term')
     return [track_info, artist_info]
 
+
 @spodetails.route('/get-recommendations')
 def get_recommendations():
-    artist = input('What artists do you like? (give the artist id) \n')
-    genre = input('What genre do you like?\n')
-    tracks = input('What tracks do you like? (give the track id)\n')
-    track = []
+    input_artist = '246dkjvS1zLTtiykXe5h60'
+    input_tracks = '0RiRZpuVRbi7oqRdSMwhQY'
+    artist = input_artist
+    tracks = input_tracks
+    track = {}
     sp = spotifyapi.get_info()
-    track_info = sp.recommendations(limit=10, seed_artists=[artist], seed_genres=[genre], seed_tracks=[tracks])
+    track_info = sp.recommendations(limit=10, seed_artists=[artist], seed_tracks=[tracks])
     for i in range(0,10):
-        track.append(track_info['tracks'][i]['name'])
-    return track_info
+        track[i] = [track_info['tracks'][i]['name'], track_info['tracks'][i]['artists'][0]['name']]
+    return track
 
 
 @spodetails.route('/guess-song')
@@ -86,17 +90,22 @@ def guess_artist():
     guess = Game(artists).guess_artist()
     return guess
 
+
 @spodetails.route('/guess-playlist')
 def guess_playlist():
+    guess = {}
     sp = spotifyapi.get_info()
     user_id = sp.me()['display_name']
     user_playlist = sp.user_playlists(user=user_id)
     offset = r.randint(0, len(user_playlist['items']))
     playlist_info = sp.current_user_playlists(limit=10, offset=offset)
-    guess = Game(playlist_info).guess_playlist()
-    random = r.randint(0, len(sp.playlist_tracks(playlist_id=guess[0][1])['items'])-1)
-    track = sp.playlist_tracks(playlist_id=guess[0][1])['items'][random]['track']['name']
-    return [track, guess[1], guess[0][0]]
+    guess_options = Game(playlist_info).guess_playlist()
+    random = r.randint(0, len(sp.playlist_tracks(playlist_id=guess_options[0][1])['items'])-1)
+    track = sp.playlist_tracks(playlist_id=guess_options[0][1])['items'][random]['track']['name']
+    guess['track'] = track
+    guess['playlist'] = guess_options[0][0]
+    guess['options'] = guess_options[1]
+    return guess
 
 @spodetails.route('/')
 def home():
@@ -138,6 +147,13 @@ def update_dataset():
 
     return 'updated'
 
+@spodetails.route('/')
+def homepage():
+    return render_template('Home.html')
+
+@spodetails.route('/login')
+def login():
+    return render_template('login.html')
 
 if __name__ == "__main__":
     spodetails.run(debug=True)
