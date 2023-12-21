@@ -39,30 +39,34 @@ spodetails.config['SESSION_COOKIE_NAME'] = 'SpotistatsCookie'
 class UserPage(MethodView):
 
     def current_tracks(self):
+        recent_songs = {}
         sp = spotifyapi.get_info()
-        track_info = sp.current_user_top_tracks(limit=50)
-        return track_info
+        track_info = sp.current_user_recently_played(limit=50)
+        for i in range(0, 50):
+            recent_songs[i] = [track_info['items'][i]['track']['name'], track_info['items'][i]['track']['artists'][0]['name']]
+        return recent_songs
 
     def user_top_stats(self):
+        songs, artists = {}, {}
         sp = spotifyapi.get_info()
         track_info = sp.current_user_top_tracks(limit=50, time_range='long_term')
         artist_info = sp.current_user_top_artists(limit=50, time_range='long_term')
-        return [track_info, artist_info]
+        for i in range(0, 50):
+            songs[i] = [track_info['items'][i]['name'], track_info['items'][i]['artists'][0]['name']]
+            artists[i] = artist_info['items'][i]['name']
+        return [songs, artists]
 
-    def recommendations(self):
-        input_artist = '246dkjvS1zLTtiykXe5h60'
-        input_tracks = '0RiRZpuVRbi7oqRdSMwhQY'
-        artist = input_artist
-        tracks = input_tracks
+    def recommendations(self, artists, tracks):
         track = {}
         sp = spotifyapi.get_info()
-        track_info = sp.recommendations(limit=10, seed_artists=[artist], seed_tracks=[tracks])
-        for i in range(0,10):
+        track_info = sp.recommendations(limit=10, seed_artists=[artists], seed_tracks=[tracks])
+        for i in range(0, 10):
             track[i] = [track_info['tracks'][i]['name'], track_info['tracks'][i]['artists'][0]['name']]
         return track
 
     def get(self):
-        return render_template('user_dashboard.html')
+        info = self.user_top_stats()
+        return render_template('user_dashboard.html', info=info)
 
     def post(self):
         pass
