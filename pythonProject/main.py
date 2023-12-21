@@ -47,14 +47,15 @@ class UserPage(MethodView):
         return recent_songs
 
     def user_top_stats(self):
-        songs, artists = {}, {}
+        stats, songs, artists = {}, {}, {}
         sp = spotifyapi.get_info()
         track_info = sp.current_user_top_tracks(limit=50, time_range='long_term')
         artist_info = sp.current_user_top_artists(limit=50, time_range='long_term')
         for i in range(0, 50):
             songs[i] = [track_info['items'][i]['name'], track_info['items'][i]['artists'][0]['name']]
             artists[i] = artist_info['items'][i]['name']
-        return [songs, artists]
+        stats['songs'], stats['artists'] = songs, artists
+        return stats
 
     def recommendations(self, artists, tracks):
         track = {}
