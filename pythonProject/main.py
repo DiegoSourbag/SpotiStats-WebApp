@@ -103,13 +103,14 @@ class GamePage(MethodView):
         guess_options = Game(playlist_info).guess_playlist()
         random = r.randint(0, len(sp.playlist_tracks(playlist_id=guess_options[0][1])['items'])-1)
         track = sp.playlist_tracks(playlist_id=guess_options[0][1])['items'][random]['track']['name']
-        guess['track'] = track
+        guess['right'] = track
         guess['playlist'] = guess_options[0][0]
         guess['options'] = guess_options[1]
         return guess
 
     def get(self):
-        return render_template('games.html')
+        info = self.guess_song_get()
+        return render_template('games.html', info=info)
 
     def post(self):
         pass
