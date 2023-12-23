@@ -55,6 +55,24 @@
                 <p>Loading your recent activity...</p>
             </div>
         </div>
+
+        <div class="row">
+            <div class="col-12">
+                <h2>Recommendations</h2>
+                <div id="recommendations">
+                    <p>
+                    <form action="/user", method="post">
+                    {{form.artist.label}}  {{form.artist}}
+                    <br>
+                    {{form.track.label}}  {{form.track}}
+                    {{form.button}}
+                </form>
+                    recommendation = {{recommendations}}
+                    </p>
+                </div>
+            </div>
+        </div>
+
     </div>
 
     <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>

@@ -1,35 +1,37 @@
 from spotify_api import SpotifyAPI
-from flask import Flask, render_template
+from flask import Flask, render_template, request
 from flask.views import MethodView
 from game import Game
 import random as r
 from dataset import DataSheet
+from recommendation_form import RecommendForm
 
 spodetails = Flask(__name__)
-spotifyapi = SpotifyAPI(token_info='token_info', client_id="0a42b7551e884023ba2c5a87046349cd",
-        client_secret="a4df7ba3401246e0bb1a5cb991ba38f4",
-        redirect_uri="http://localhost:5000/redirect",
-        scope = " ".join([
-    'ugc-image-upload',
-    'user-read-playback-state',
-    'user-modify-playback-state',
-    'user-read-currently-playing',
-    'streaming',
-    'app-remote-control',
-    'user-read-email',
-    'user-read-private',
-    'playlist-read-collaborative',
-    'playlist-modify-public',
-    'playlist-read-private',
-    'playlist-modify-private',
-    'user-library-modify',
-    'user-library-read',
-    'user-top-read',
-    'user-read-playback-position',
-    'user-read-recently-played',
-    'user-follow-read',
-    'user-follow-modify'
-]))
+spotifyapi = SpotifyAPI(token_info='token_info',
+                        client_id="0a42b7551e884023ba2c5a87046349cd",
+                        client_secret="a4df7ba3401246e0bb1a5cb991ba38f4",
+                        redirect_uri="http://localhost:5000/redirect",
+                        scope=" ".join([
+                                        'ugc-image-upload',
+                                        'user-read-playback-state',
+                                        'user-modify-playback-state',
+                                        'user-read-currently-playing',
+                                        'streaming',
+                                        'app-remote-control',
+                                        'user-read-email',
+                                        'user-read-private',
+                                        'playlist-read-collaborative',
+                                        'playlist-modify-public',
+                                        'playlist-read-private',
+                                        'playlist-modify-private',
+                                        'user-library-modify',
+                                        'user-library-read',
+                                        'user-top-read',
+                                        'user-read-playback-position',
+                                        'user-read-recently-played',
+                                        'user-follow-read',
+                                        'user-follow-modify'
+                                        ]))
 spotifyapi.redirectdef = 'user_page'
 
 spodetails.secret_key = "ONcs92894fhno"
@@ -43,7 +45,8 @@ class UserPage(MethodView):
         sp = spotifyapi.get_info()
         track_info = sp.current_user_recently_played(limit=50)
         for i in range(0, 50):
-            recent_songs[i] = [track_info['items'][i]['track']['name'], track_info['items'][i]['track']['artists'][0]['name']]
+            recent_songs[i] = [track_info['items'][i]['track']['name'],
+                               track_info['items'][i]['track']['artists'][0]['name']]
         return recent_songs
 
     def user_top_stats(self):
@@ -52,27 +55,43 @@ class UserPage(MethodView):
         track_info = sp.current_user_top_tracks(limit=50, time_range='long_term')
         artist_info = sp.current_user_top_artists(limit=50, time_range='long_term')
         for i in range(0, 50):
-            songs[i] = [track_info['items'][i]['name'], track_info['items'][i]['artists'][0]['name']]
+            songs[i] = [track_info['items'][i]['name'],
+                        track_info['items'][i]['artists'][0]['name']]
             artists[i] = artist_info['items'][i]['name']
         stats['songs'], stats['artists'] = songs, artists
         return stats
 
-    def recommendations(self, artists, tracks):
-        track = {}
+    def recommendations(self, artist='drake', track=""):
+        recommendation = {}
         sp = spotifyapi.get_info()
-        track_info = sp.recommendations(limit=10, seed_artists=[artists], seed_tracks=[tracks])
+        artist = sp.search(q=artist, type='artist')['artists']['items'][0]['id']
+        if track == "":
+            track_info = sp.recommendations(limit=10, seed_artists=[artist])
+        else:
+            track_info = sp.recommendations(limit=10, seed_artists=[artist], seed_tracks=[track])
         for i in range(0, 10):
-            track[i] = [track_info['tracks'][i]['name'], track_info['tracks'][i]['artists'][0]['name']]
-        return track
+            recommendation[i] = [track_info['tracks'][i]['name'],
+                        track_info['tracks'][i]['artists'][0]['name']]
+        return recommendation
 
     def get(self):
         current_played = self.current_tracks()
         user_top_stats = self.user_top_stats()
-        return render_template('user_dashboard.html', current_played=current_played,
-                               user_top_stats=user_top_stats)
+        form = RecommendForm()
+        return render_template('user_dashboard.html',
+                               current_played=current_played,
+                               user_top_stats=user_top_stats,
+                               form=form)
 
     def post(self):
-        pass
+        form = RecommendForm(request.form)
+        artist = form.artist.data
+        track = form.track.data
+        recommendations = self.recommendations(artist=artist, track=track)
+        return render_template('user_dashboard.html',
+                               recommendations=recommendations,
+                               form=form)
+
 
 class GamePage(MethodView):
 
@@ -120,6 +139,7 @@ class GamePage(MethodView):
 
     def post(self):
         pass
+
 
 class HomePage(MethodView):
     def home(self):
