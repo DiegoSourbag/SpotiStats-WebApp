@@ -66,8 +66,10 @@ class UserPage(MethodView):
         return track
 
     def get(self):
-        info = self.user_top_stats()
-        return render_template('user_dashboard.html', info=info)
+        current_played = self.current_tracks()
+        user_top_stats = self.user_top_stats()
+        return render_template('user_dashboard.html', current_played=current_played,
+                               user_top_stats=user_top_stats)
 
     def post(self):
         pass
