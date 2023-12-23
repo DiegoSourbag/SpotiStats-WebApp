@@ -39,6 +39,13 @@ spodetails.config['SESSION_COOKIE_NAME'] = 'SpotistatsCookie'
 class UserPage(MethodView):
 
     def current_tracks(self):
+        '''
+        This function gets the 50 lasts played songs, and their artist from the user.
+
+        :return:
+            recent_songs (dict): dictionary with 50 last played songs and their artists
+        '''
+
         recent_songs = {}
         sp = spotifyapi.get_info()
         track_info = sp.current_user_recently_played(limit=50)
@@ -47,6 +54,12 @@ class UserPage(MethodView):
         return recent_songs
 
     def user_top_stats(self):
+        '''
+        This function gets the 50 top songs (with artist) and 50 top artists from the user.
+
+        :return:
+            stats (dict): Dicionary with 50 user top songs (with artist) and 50 user top artists
+        '''
         stats, songs, artists = {}, {}, {}
         sp = spotifyapi.get_info()
         track_info = sp.current_user_top_tracks(limit=50, time_range='long_term')
@@ -75,6 +88,10 @@ class UserPage(MethodView):
 class GamePage(MethodView):
 
     def guess_song_get(self):
+        '''
+        This function picks one t
+        :return:
+        '''
         songs = []
         sp = spotifyapi.get_info()
         song_info = sp.current_user_top_tracks(limit=50, time_range='long_term')
@@ -97,16 +114,16 @@ class GamePage(MethodView):
     def guess_playlist_get(self):
         guess = {}
         sp = spotifyapi.get_info()
-        user_id = sp.me()['display_name']
-        user_playlist = sp.user_playlists(user=user_id)
-        offset = r.randint(0, len(user_playlist['items']))
+        user_playlist = sp.user_playlists(user=sp.me()['display_name'])
+        if len(user_playlist['items']) > 10:
+            offset = r.randint(0, len(user_playlist['items'])-10)
+        else:
+            offset = 0
         playlist_info = sp.current_user_playlists(limit=10, offset=offset)
         guess_options = Game(playlist_info).guess_playlist()
         random = r.randint(0, len(sp.playlist_tracks(playlist_id=guess_options[0][1])['items'])-1)
         track = sp.playlist_tracks(playlist_id=guess_options[0][1])['items'][random]['track']['name']
-        guess['right'] = track
-        guess['playlist'] = guess_options[0][0]
-        guess['options'] = guess_options[1]
+        guess['right'], guess['playlist'], guess['options'] = track, guess_options[0][0], guess_options[1]
         return guess
 
     def get(self):
