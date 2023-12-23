@@ -33,7 +33,28 @@
     <div class="container mt-4">
         <h1>Welkom bij de Spotitails Games</h1>
         <p>{{guess_artist}}</p>
-        <!-- Inhoud van de hoofdpagina -->
+        <form action="/games", method="post">
+        <p>Which artist is in your top 10?:</p>
+
+        <input type="radio" id="{{guess_artist['right']}}" name="artist" value="{{guess_artist['right']}}">
+        <label for="{{guess_artist['right']}}">{{guess_artist['right']}}</label><br>
+
+        <input type="radio" id="option2" name="artist" value="2">
+        <label for="option2">Option 2</label><br>
+
+        <input type="radio" id="option3" name="artist" value="3">
+        <label for="option3">Option 3</label><br>
+
+        <input type="radio" id="option4" name="artist" value="4">
+        <label for="option4">Option 4</label><br>
+
+        <input type="radio" id="option5" name="artist" value="5">
+        <label for="option5">Option 5</label><br>
+
+        <!-- Submit Button -->
+        <input type="submit" value="Submit">
+    </form>
+        <p>{{option}}</p>
     </div>
 
     <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>

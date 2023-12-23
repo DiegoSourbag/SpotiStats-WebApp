@@ -48,7 +48,4 @@ class Game():
         playlist = playlists[y]
         return [playlist, playlist_options]
 
-    def check(self):
-        if self.answers['answer'] == self.answers['right']:
-            return True
-        return False
+
