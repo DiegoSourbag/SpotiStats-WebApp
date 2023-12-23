@@ -30,7 +30,7 @@ class Game():
         top_artist = self.artist[x]
         guess['right'] = top_artist
         while len(guess_artists) != 4:
-            y = r.randint(11, 50)
+            y = r.randint(11, 49)
             other_artist = self.artist[y]
             if other_artist not in guess_artists:
                 guess_artists.append(other_artist)

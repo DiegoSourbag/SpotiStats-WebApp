@@ -76,7 +76,7 @@ class UserPage(MethodView):
 
 class GamePage(MethodView):
 
-    def guess_song_get(self):
+    def guess_song(self):
         songs = []
         sp = spotifyapi.get_info()
         song_info = sp.current_user_top_tracks(limit=50, time_range='long_term')
@@ -86,7 +86,7 @@ class GamePage(MethodView):
         guess = Game(songs).guess_songs()
         return guess
 
-    def guess_artist_get(self):
+    def guess_artist(self):
         artists = []
         sp = spotifyapi.get_info()
         artist_info = sp.current_user_top_artists(limit=50, time_range='long_term')
@@ -96,7 +96,7 @@ class GamePage(MethodView):
         guess = Game(artists).guess_artist()
         return guess
 
-    def guess_playlist_get(self):
+    def guess_playlist(self):
         guess = {}
         sp = spotifyapi.get_info()
         user_id = sp.me()['display_name']
@@ -112,8 +112,11 @@ class GamePage(MethodView):
         return guess
 
     def get(self):
-        info = self.guess_song_get()
-        return render_template('games.html', info=info)
+        guess_song = self.guess_song()
+        guess_playlist = self.guess_playlist()
+        guess_artist = self.guess_artist()
+        return render_template('games.html', guess_artist=guess_artist,
+                               guess_playlist=guess_playlist, guess_song=guess_song)
 
     def post(self):
         pass
