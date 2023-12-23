@@ -36,20 +36,20 @@
         <form action="/games", method="post">
         <p>Which artist is in your top 10?:</p>
 
-        <input type="radio" id="{{guess_artist['right']}}" name="artist" value="{{guess_artist['right']}}">
-        <label for="{{guess_artist['right']}}">{{guess_artist['right']}}</label><br>
+        <input type="radio" id="{{guess_artist[0]}}" name="artist" value="{{guess_artist[0]}}">
+        <label for="{{guess_artist[0]}}">{{guess_artist[0]}}</label><br>
 
-        <input type="radio" id="option2" name="artist" value="2">
-        <label for="option2">Option 2</label><br>
+        <input type="radio" id="{{guess_artist[1]}}" name="artist" value="{{guess_artist[1]}}">
+        <label for="{{guess_artist[1]}}">{{guess_artist[1]}}</label><br>
 
-        <input type="radio" id="option3" name="artist" value="3">
-        <label for="option3">Option 3</label><br>
+        <input type="radio" id="{{guess_artist[2]}}" name="artist" value="{{guess_artist[2]}}">
+        <label for="{{guess_artist[2]}}">{{guess_artist[2]}}</label><br>
 
-        <input type="radio" id="option4" name="artist" value="4">
-        <label for="option4">Option 4</label><br>
+        <input type="radio" id="{{guess_artist[3]}}" name="artist" value="{{guess_artist[3]}}">
+        <label for="{{guess_artist[3]}}">{{guess_artist[3]}}</label><br>
 
-        <input type="radio" id="option5" name="artist" value="5">
-        <label for="option5">Option 5</label><br>
+        <input type="radio" id="{{guess_artist[4]}}" name="artist" value="{{guess_artist[4]}}">
+        <label for="{{guess_artist[4]}}">{{guess_artist[4]}}</label><br>
 
         <!-- Submit Button -->
         <input type="submit" value="Submit">

@@ -131,17 +131,16 @@ class GamePage(MethodView):
         return guess
 
     def get(self):
-        # self.song_game = list[self.guess_song()['false']]
-        # self.playlist_game = self.guess_playlist()
-        # self.artist_game = self.guess_artist()
-        form = RecommendForm()
-        return self.song_game
-        # return render_template('games.html', guess_artist=self.artist_game,
-        #                        guess_playlist=self.playlist_game, song_game=self.song_game)
+        self.artist_game_dict = self.guess_artist()
+        self.artist_game = [self.artist_game_dict['right']] + self.artist_game_dict['false']
+        r.shuffle(self.artist_game)
+        song_game = self.guess_song()
+        playlist_game = self.guess_playlist()
+        return render_template('games.html', guess_artist=self.artist_game)
 
     def post(self):
         selected_option = request.form.get('artist')
-        return render_template('games.html', option=selected_option, guess_artist=self.guess_artist())
+        return render_template('games.html', option=selected_option, guess_artist=self.guess_song())
 
 
 class HomePage(MethodView):
