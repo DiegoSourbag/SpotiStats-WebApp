@@ -1,40 +1,70 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <link rel="stylesheet" href="static/style.css">
-    <script src="static/script.js"></script>
-
+    <script src="static/script.js" defer></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Spotify Game App</title>
+    <title>Homepage - Spotistats</title>
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
 </head>
 <body>
     <nav class="navbar navbar-expand-lg navbar-light bg-light">
-        <a class="navbar-brand" href="/">Spotistats</a>
+        <a class="navbar-brand" href="/Homepage">Spotistats</a>
         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav">
                 <li class="nav-item">
-                    <a class="nav-link" href="/user-stats">Mijn Statistieken</a>
+                    <a class="nav-link" href="/Mystats">My Statistics</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="/get-recommendations">Aanbevelingen</a>
+                    <a class="nav-link" href="/get-recommendations">Recommendations</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="/guess-song">Raad het Liedje</a>
+                    <a class="nav-link" href="/login">Guess the song</a>
                 </li>
-                <!-- Voeg meer links toe zoals nodig -->
             </ul>
         </div>
     </nav>
 
     <div class="container mt-4">
+<<<<<<< HEAD
+        <h1>Welcome to Spotitats</h1>
+        <div class="row">
+            <!-- Top Tracks Section -->
+            <div class="col-md-6">
+                <h2>Top Tracks</h2>
+                <div id="top-tracks">
+                    <!-- Top tracks will be loaded here by script.js -->
+                </div>
+            </div>
+
+            <!-- Trending Artists Section -->
+            <div class="col-md-6">
+                <h2>Trending Artists</h2>
+                <div id="trending-artists">
+                    <!-- Trending artists will be loaded here by script.js -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Billboard Section -->
+        <div class="row">
+            <div class="col-12">
+                <h2>Now Playing</h2>
+                <div id="billboard">
+                    <!-- Billboard content will be loaded here by script.js -->
+                </div>
+            </div>
+        </div>
+=======
         <h1>Welkom bij de Spotitails Homepage</h1>
         <p>{{info}}</p>
         <!-- Inhoud van de hoofdpagina -->
+>>>>>>> 8bf8a67929a18f60c5026d1dfd2c5b55c7947bc8
     </div>
 
     <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
