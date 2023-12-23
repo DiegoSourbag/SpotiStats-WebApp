@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 function fetchTopTracks() {
-    fetch('/get-tracks') // Your Flask route for top tracks
+    fetch('/get_page') // Your Flask route for top tracks
         .then(response => response.json())
         .then(tracks => {
             const tracksHtml = tracks.map(track => `<p>${track.name}</p>`).join('');
