@@ -2,9 +2,10 @@ document.addEventListener('DOMContentLoaded', function() {
     fetchTopTracks();
     fetchTopArtists();
     fetchUserStats();
-    startBillboardrotation();
+    var lastSelectedForm = localStorage.getItem('selectedForm') || 'form1';
+    showForm(lastSelectedForm); // Use the last selected form or default to 'form1'
+    document.getElementById("formSelector").value = lastSelectedForm; // Update dropdown
 });
-
 function fetchTopTracks() {
     fetch('/get_page') // Your Flask route for top tracks
         .then(response => response.json())
@@ -71,4 +72,19 @@ function updateBillboard(song) {
         content.style.top = '-100%';
     }, 2900);
 }
+function showForm(defaultFormId) {
+    var selectedForm = defaultFormId || document.getElementById("formSelector").value;
+    localStorage.setItem('selectedForm', selectedForm); // Save to localStorage
+
+    var forms = ["form1", "form2", "form3"];
+
+    forms.forEach(function(form) {
+        document.getElementById(form).style.display = "none";
+    });
+
+    if (selectedForm) {
+        document.getElementById(selectedForm).style.display = "block";
+    }
+}
+
 

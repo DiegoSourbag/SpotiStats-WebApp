@@ -136,27 +136,50 @@ class GamePage(MethodView):
     def get(self):
         session['streak'] = 0
         guess_artist = self.guess_artist()
-        session['artist_game_dict'] = guess_artist
+        session['guess_artist_dict'] = guess_artist
         guess_artist = [guess_artist['right']] + guess_artist['false']
         r.shuffle(guess_artist)
-        song_game = self.guess_song()
+        session['guess_artist'] = guess_artist
+
+        guess_song = self.guess_song()
+        session['guess_song_dict'] = guess_song
+        guess_song = [guess_song['right']] + guess_song['false']
+        r.shuffle(guess_song)
+        session['guess_song'] = guess_song
         playlist_game = self.guess_playlist()
         return render_template('games.html', guess_artist=guess_artist,
+                               guess_song=guess_song,
                                streak=session.get('streak'))
 
     def post(self):
-        selected_option = request.form.get('artist')
-        right = session.get('artist_game_dict', ['test'])['right']
-        if selected_option == right:
-            session['streak'] = session.get('streak', 0) + 1
-        else:
-            session['streak'] = 0
-        guess_artist = self.guess_artist()
-        session['artist_game_dict'] = guess_artist
-        guess_artist = [guess_artist['right']] + guess_artist['false']
-        r.shuffle(guess_artist)
+        selected_option = request.form.get('answer')
+
+        if request.form['form_type'] == 'artist':
+            guess_song = session.get('guess_song')
+            right = session.get('guess_artist_dict', ['test'])['right']
+            if selected_option == right:
+                session['streak'] = session.get('streak', 0) + 1
+            else:
+                session['streak'] = 0
+            guess_artist = self.guess_artist()
+            session['guess_artist_dict'] = guess_artist
+            guess_artist = [guess_artist['right']] + guess_artist['false']
+            r.shuffle(guess_artist)
+
+        elif request.form['form_type'] == 'song':
+            guess_artist = session.get('guess_artist')
+            right = session.get('guess_song_dict', ['test'])['right']
+            if selected_option == right:
+                session['streak'] = session.get('streak', 0) + 1
+            else:
+                session['streak'] = 0
+            guess_song = self.guess_song()
+            session['guess_song_dict'] = guess_song
+            guess_song = [guess_song['right']] + guess_song['false']
+            r.shuffle(guess_song)
         return render_template('games.html', option=selected_option,
                                guess_artist=guess_artist,
+                               guess_song=guess_song,
                                right=right,
                                streak=session.get('streak'))
 
