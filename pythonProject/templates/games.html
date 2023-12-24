@@ -31,8 +31,7 @@
     </nav>
 
     <div class="container mt-4">
-        <h1>Welkom bij de Spotitails Games</h1>
-        <p>{{guess_artist}}</p>
+        <h1>Spotitails Games</h1>
         <form action="/games", method="post">
         <p>Which artist is in your top 10?:</p>
 
@@ -54,7 +53,13 @@
         <!-- Submit Button -->
         <input type="submit" value="Submit">
     </form>
-        <p>{{option}}</p>
+        <p>
+            you chose: {{option}}
+            <br>
+            right answer: {{right}}
+            <br>
+            score: {{streak}}
+        </p>
     </div>
 
     <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
