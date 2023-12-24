@@ -1,5 +1,5 @@
 from spotify_api import SpotifyAPI
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, session
 from flask.views import MethodView
 from game import Game
 import random as r
@@ -112,7 +112,10 @@ class GamePage(MethodView):
         for i in range(50):
             artist = artist_info['items'][i]['name']
             artists.append(artist)
-        guess = Game(artists).guess_artist()
+        self.artist_game = Game(artists)
+        guess = self.artist_game.guess_artist()
+        randomlist = [guess['right']] + guess['false']
+        r.shuffle(randomlist)
         return guess
 
     def guess_playlist(self):
@@ -131,14 +134,31 @@ class GamePage(MethodView):
         return guess
 
     def get(self):
-        guess_song = self.guess_song()
-        guess_playlist = self.guess_playlist()
+        session['streak'] = 0
         guess_artist = self.guess_artist()
+        session['artist_game_dict'] = guess_artist
+        guess_artist = [guess_artist['right']] + guess_artist['false']
+        r.shuffle(guess_artist)
+        song_game = self.guess_song()
+        playlist_game = self.guess_playlist()
         return render_template('games.html', guess_artist=guess_artist,
-                               guess_playlist=guess_playlist, guess_song=guess_song)
+                               streak=session.get('streak'))
 
     def post(self):
-        pass
+        selected_option = request.form.get('artist')
+        right = session.get('artist_game_dict', ['test'])['right']
+        if selected_option == right:
+            session['streak'] = session.get('streak', 0) + 1
+        else:
+            session['streak'] = 0
+        guess_artist = self.guess_artist()
+        session['artist_game_dict'] = guess_artist
+        guess_artist = [guess_artist['right']] + guess_artist['false']
+        r.shuffle(guess_artist)
+        return render_template('games.html', option=selected_option,
+                               guess_artist=guess_artist,
+                               right=right,
+                               streak=session.get('streak'))
 
 
 class HomePage(MethodView):

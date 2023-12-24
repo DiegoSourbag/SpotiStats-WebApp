@@ -31,9 +31,35 @@
     </nav>
 
     <div class="container mt-4">
-        <h1>Welkom bij de Spotitails Games</h1>
-        <p>{{guess_artist}}</p>
-        <!-- Inhoud van de hoofdpagina -->
+        <h1>Spotitails Games</h1>
+        <form action="/games", method="post">
+        <p>Which artist is in your top 10?:</p>
+
+        <input type="radio" id="{{guess_artist[0]}}" name="artist" value="{{guess_artist[0]}}">
+        <label for="{{guess_artist[0]}}">{{guess_artist[0]}}</label><br>
+
+        <input type="radio" id="{{guess_artist[1]}}" name="artist" value="{{guess_artist[1]}}">
+        <label for="{{guess_artist[1]}}">{{guess_artist[1]}}</label><br>
+
+        <input type="radio" id="{{guess_artist[2]}}" name="artist" value="{{guess_artist[2]}}">
+        <label for="{{guess_artist[2]}}">{{guess_artist[2]}}</label><br>
+
+        <input type="radio" id="{{guess_artist[3]}}" name="artist" value="{{guess_artist[3]}}">
+        <label for="{{guess_artist[3]}}">{{guess_artist[3]}}</label><br>
+
+        <input type="radio" id="{{guess_artist[4]}}" name="artist" value="{{guess_artist[4]}}">
+        <label for="{{guess_artist[4]}}">{{guess_artist[4]}}</label><br>
+
+        <!-- Submit Button -->
+        <input type="submit" value="Submit">
+    </form>
+        <p>
+            you chose: {{option}}
+            <br>
+            right answer: {{right}}
+            <br>
+            score: {{streak}}
+        </p>
     </div>
 
     <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
