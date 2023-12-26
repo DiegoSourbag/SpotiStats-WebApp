@@ -129,7 +129,7 @@ class GamePage(MethodView):
         for i in range(50):
             song = song_info['items'][i]['name']
             songs.append(song)
-        guess = Game(songs).guess_songs()
+        guess = Game(songs).guess_items()
         return guess
 
     def guess_artist(self):

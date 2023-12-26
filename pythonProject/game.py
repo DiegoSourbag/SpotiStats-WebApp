@@ -27,7 +27,7 @@ class Game():
         self.playlist = list
         self.answers = list
 
-    def guess_songs(self):
+    def guess_items(self):
         '''
         This function picks one song from the top 10 favorite songs
         and four from the rest of the top 50 songs.
