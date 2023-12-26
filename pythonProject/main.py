@@ -50,7 +50,7 @@ class UserPage(MethodView):
         recent_songs = {}
         sp = spotifyapi.get_info()
         track_info = sp.current_user_recently_played(limit=50)
-        for i in range(0, 50):
+        for i in range(len(track_info['items'])):
             recent_songs[i] = [track_info['items'][i]['track']['name'],
                                track_info['items'][i]['track']['artists'][0]['name']]
         return recent_songs
@@ -66,7 +66,7 @@ class UserPage(MethodView):
         sp = spotifyapi.get_info()
         track_info = sp.current_user_top_tracks(limit=50, time_range='long_term')
         artist_info = sp.current_user_top_artists(limit=50, time_range='long_term')
-        for i in range(0, 50):
+        for i in range(len(track_info['items'])):
             songs[i] = [track_info['items'][i]['name'],
                         track_info['items'][i]['artists'][0]['name']]
             artists[i] = artist_info['items'][i]['name']
@@ -89,7 +89,7 @@ class UserPage(MethodView):
             track_info = sp.recommendations(limit=10, seed_artists=[artist])
         else:
             track_info = sp.recommendations(limit=10, seed_artists=[artist], seed_tracks=[track])
-        for i in range(0, 10):
+        for i in range(len(track_info['tracks'])):
             recommendation[i] = [track_info['tracks'][i]['name'],
                         track_info['tracks'][i]['artists'][0]['name']]
         return recommendation
@@ -125,7 +125,7 @@ class GamePage(MethodView):
         songs = []
         sp = spotifyapi.get_info()
         song_info = sp.current_user_top_tracks(limit=50, time_range='long_term')
-        for i in range(50):
+        for i in range(len(song_info['items'])):  
             song = song_info['items'][i]['name']
             songs.append(song)
         song_game = Game(songs)
@@ -142,7 +142,7 @@ class GamePage(MethodView):
         artists = []
         sp = spotifyapi.get_info()
         artist_info = sp.current_user_top_artists(limit=50, time_range='long_term')
-        for i in range(50):
+        for i in range(len(artist_info['items'])):
             artist = artist_info['items'][i]['name']
             artists.append(artist)
         artist_game = Game(artists)
