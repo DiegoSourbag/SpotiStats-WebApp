@@ -47,7 +47,6 @@ class UserPage(MethodView):
         :return:
             recent_songs (dict): dictionary with 50 last played songs and their artists
         '''
-
         recent_songs = {}
         sp = spotifyapi.get_info()
         track_info = sp.current_user_recently_played(limit=50)
@@ -129,7 +128,8 @@ class GamePage(MethodView):
         for i in range(50):
             song = song_info['items'][i]['name']
             songs.append(song)
-        guess = Game(songs).guess_songs()
+        song_game = Game(songs)
+        guess = song_game.guess_item()
         return guess
 
     def guess_artist(self):
@@ -145,10 +145,8 @@ class GamePage(MethodView):
         for i in range(50):
             artist = artist_info['items'][i]['name']
             artists.append(artist)
-        self.artist_game = Game(artists)
-        guess = self.artist_game.guess_artist()
-        randomlist = [guess['right']] + guess['false']
-        r.shuffle(randomlist)
+        artist_game = Game(artists)
+        guess = artist_game.guess_item()
         return guess
 
     def guess_playlist(self):

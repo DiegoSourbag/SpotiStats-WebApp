@@ -6,70 +6,38 @@ class Game():
     A class for games based on user spotify data.
 
     :parameter:
-        songs (list): top 50 songs of user
-        artist (list): top 50 artists of user
-        playlist (list): all playlists of user
-        answers (dictionary): input from games
+        item (list): containing input for the game
     '''
 
     def __init__(self, list):
         '''
-        Initializes variables for Game.
+        Initializes variable for Game.
 
         :param list:
-            songs (list): top 50 songs of user
-            artist (list): top 50 artists of user
-            playlist (list): all playlists of user
-            answers (dictionary): input from games
+            item (list): containing input for the game
         '''
-        self.songs = list
-        self.artist = list
-        self.playlist = list
-        self.answers = list
+        self.item = list
 
-    def guess_songs(self):
+    def guess_item(self):
         '''
-        This function picks one song from the top 10 favorite songs
-        and four from the rest of the top 50 songs.
+        This function picks one item from the top 10 favorite items
+        and four from the rest of the top 50 items.
 
         :return:
             guess (dict): dictionary with the right and wrong choices
         '''
         guess = {}
-        guess_songs = []
+        guess_items = []
         x = r.randint(0, 9)
-        top_song = self.songs[x]
-        guess['right'] = top_song
-        while len(guess_songs) != 4:
+        top_item = self.item[x]
+        guess['right'] = top_item
+        while len(guess_items) != 4:
             y = r.randint(10, 49)
-            other_song = self.songs[y]
-            if other_song not in guess_songs:
-                guess_songs.append(other_song)
-        r.shuffle(guess_songs)
-        guess['false'] = guess_songs
-        return guess
-
-    def guess_artist(self):
-        '''
-        This function picks one artist from the top 10 favorite artists
-        and four from the rest of the top 50 artists.
-
-        :return:
-            guess (dict): dictionary with the right and wrong choices
-        '''
-        guess = {}
-        guess_artists = []
-        x = r.randint(0, 9)
-        top_artist = self.artist[x]
-        guess['right'] = top_artist
-        while len(guess_artists) != 4:
-            y = r.randint(11, 49)
-            y = r.randint(10, 49)
-            other_artist = self.artist[y]
-            if other_artist not in guess_artists:
-                guess_artists.append(other_artist)
-        r.shuffle(guess_artists)
-        guess['false'] = guess_artists
+            other_song = self.item[y]
+            if other_song not in guess_items:
+                guess_items.append(other_song)
+        r.shuffle(guess_items)
+        guess['false'] = guess_items
         return guess
 
     def guess_playlist(self):
@@ -81,9 +49,9 @@ class Game():
         '''
         playlists = []
         playlist_options = []
-        for x in range(len(self.playlist['items'])):
-            playlists.append([self.playlist['items'][x]['name'], self.playlist['items'][x]['id']])
-            playlist_options.append(self.playlist['items'][x]['name'])
+        for x in range(len(self.item['items'])):
+            playlists.append([self.item['items'][x]['name'], self.item['items'][x]['id']])
+            playlist_options.append(self.item['items'][x]['name'])
         y = r.randint(0, len(playlists)-1)
         playlist = playlists[y]
         return [playlist, playlist_options]
@@ -95,6 +63,6 @@ class Game():
         :return:
             boolean: if the correct answer is chosen or not
         '''
-        if self.answers['answer'] == self.answers['right']:
+        if self.item['answer'] == self.item['right']:
             return True
         return False
