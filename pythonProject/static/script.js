@@ -5,6 +5,12 @@ document.addEventListener('DOMContentLoaded', function() {
     var lastSelectedForm = localStorage.getItem('selectedForm') || 'form1';
     showForm(lastSelectedForm); // Use the last selected form or default to 'form1'
     document.getElementById("formSelector").value = lastSelectedForm; // Update dropdown
+    
+    var form = document.getElementById('recommendation-form');
+    form.onsubmit = function(e) {
+        e.preventDefault();
+        alert('Form submitted. Replace this alert with actual form handling.');
+    };
 });
 function fetchTopTracks() {
     fetch('/get_page') // Your Flask route for top tracks

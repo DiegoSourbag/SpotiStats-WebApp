@@ -1,8 +1,8 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href= "static/style.css"> 
+    <script src="staic/script.js" defer></script> 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>User Statistics - Spotistats</title>
@@ -35,44 +35,62 @@
         <div class="user-stats-section">
             <h2>Listening Overview</h2>
             <div id="listening-overview">
-                <!-- Dynamic content: user's listening stats -->
-                <p>Loading your listening stats...</p>
+                <p class="data-text">1. <br>
+                    </p>            
             </div>
         </div>
 
         <div class="user-stats-section">
             <h2>Top Genres</h2>
             <div id="top-genres">
-                <!-- Dynamic content: user's top genres -->
-                <p>Loading your top genres...</p>
+                <!-- Hardcoded content for design purposes -->
+                <p class="data-text">1. Rock<br>
+                    2. Pop<br>
+                    3. Jazz
+                </p>
             </div>
         </div>
 
         <div class="user-stats-section">
             <h2>Recent Activity</h2>
             <div id="recent-activity">
-                <!-- Dynamic content: user's recent listening activity -->
-                <p>Loading your recent activity...</p>
+                <p class="data-text">1. {{current_played[0][0]}}<br>
+                    {{current_played[0][1]}}</p>
+                <p class="data-text">2. {{current_played[1][0]}}<br>
+                    {{current_played[1][1]}}</p>
+                <p class="data-text">3. {{current_played[2][0]}}<br>
+                    {{current_played[2][1]}}</p>
+                <p class="data-text">4. {{current_played[3][0]}}<br>
+                    {{current_played[3][1]}}</p>
+                <p class="data-text">5. {{current_played[4][0]}}<br>
+                    {{current_played[4][1]}}</p>    
             </div>
         </div>
 
         <div class="row">
             <div class="col-12">
-                <h2>Recommendations</h2>
-                <div id="recommendations">
-                    <p>
-                    <form action="/user", method="post">
-                    {{form.artist.label}}  {{form.artist}}
-                    <br>
-                    {{form.track.label}}  {{form.track}}
-                    {{form.button}}
-                </form>
-                    recommendation = {{recommendations}}
-                    </p>
+                <h2>My preferences</h2>
+                <div id="recommendation-form">
+                    <form action="/user" method="post">
+                        <div class="form-group">
+                            <label for="artist">Artist:</label>
+                            {{form.artist}}
+                        </div>
+                        <div class="form-group">
+                            <label for="track">Track:</label>
+                            {{form.track}}
+                        </div>
+                        <div class="form-group">
+                            {{form.button}}
+                        </div>
+                    </form>
                 </div>
+                <div id="recommendation-results">
+                    <h2>Recommendations</h2>
+                    <p>{{recommendations}}</p>
+                </div>                
             </div>
         </div>
-
     </div>
 
     <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>

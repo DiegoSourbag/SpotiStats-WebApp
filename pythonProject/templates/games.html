@@ -32,11 +32,13 @@
 
     <div class="container mt-4">
         <h1>Spotitails Games</h1>
-        <select id="formSelector" onchange="showForm()">
-            <option value="form1">Top Artist</option>
-            <option value="form2">Top Song</option>
-            <option value="form3">Playlist game</option>
-        </select>
+        <div class="game-selector">
+            <select id="formSelector" onchange="showForm()" class="game-dropdown">
+                <option value="form1">Top Artist</option>
+                <option value="form2">Top Song</option>
+                <option value="form3">Playlist Game</option>
+            </select>
+        </div>
 
         <form id="form1" action="/games" method="post" style="display: block;">
             <p>Which artist is in your top 10?:</p>
@@ -59,7 +61,6 @@
             <input type="hidden" name="form_type" value="artist">
 
         </form>
-
         <form id="form2" action="/games" method="post" style="display: block;">
             <p>Which song is in your top 10?:</p>
 
@@ -86,13 +87,11 @@
             <!-- Content of Form 3 -->
         </form>
 
-        <p>
-            you chose: {{option}}
-            <br>
-            right answer: {{right}}
-            <br>
-            streak: {{streak}}
-        </p>
+        <div class="feedback-section">
+            <p>You chose: <span id="chosenOption">{{option}}</span></p>
+            <p>Right answer: <span id="correctAnswer">{{right}}</span></p>
+            <p>Streak: <span id="streakCounter">{{streak}}</span></p>
+        </div>
     </div>
 
     <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
