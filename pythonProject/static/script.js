@@ -86,5 +86,3 @@ function showForm(defaultFormId) {
         document.getElementById(selectedForm).style.display = "block";
     }
 }
-
-
