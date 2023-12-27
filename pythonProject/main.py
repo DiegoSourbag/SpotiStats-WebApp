@@ -47,12 +47,12 @@ class HomePage(MethodView):
         song_info = DataSheet('files/spotify-2023.csv')
         top_songs = song_info.get_top_list([song_info.get_columns()[0],
                                             song_info.get_columns()[1],
-                                            song_info.get_columns()[8]])
+                                            song_info.get_columns()[2]])
 
 
-        artist_info.sort(artist_info.get_columns()[9])
+        artist_info.sort(artist_info.get_columns()[2])
         top_followed = artist_info.get_top_list([artist_info.get_columns()[1],
-                                                artist_info.get_columns()[8]])
+                                                artist_info.get_columns()[2]])
         info = {'top_artist': top_artist, 'top_songs': top_songs, 'top_followed': top_followed}
         return info
 
