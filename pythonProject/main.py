@@ -88,6 +88,7 @@ class UserPage(MethodView):
         if track == "":
             track_info = sp.recommendations(limit=10, seed_artists=[artist])
         else:
+            track = sp.search(q=track, type='track')['tracks']['items'][0]['id']
             track_info = sp.recommendations(limit=10, seed_artists=[artist], seed_tracks=[track])
         for i in range(len(track_info['tracks'])):
             recommendation[i] = [track_info['tracks'][i]['name'],
@@ -101,16 +102,24 @@ class UserPage(MethodView):
         return render_template('user_dashboard.html',
                                current_played=current_played,
                                user_top_stats=user_top_stats,
-                               form=form)
+                               form=form,
+                               username=spotifyapi.get_info().me()['display_name'])
 
     def post(self):
         form = RecommendForm(request.form)
         artist = form.artist.data
         track = form.track.data
         recommendations = self.recommendations(artist=artist, track=track)
+
+        current_played = self.current_tracks()
+        user_top_stats = self.user_top_stats()
+
         return render_template('user_dashboard.html',
+                               current_played=current_played,
+                               user_top_stats=user_top_stats,
                                recommendations=recommendations,
-                               form=form)
+                               form=form,
+                               username=spotifyapi.get_info().me()['display_name'])
 
 
 class GamePage(MethodView):
@@ -160,7 +169,7 @@ class GamePage(MethodView):
         '''
         guess = {}
         sp = spotifyapi.get_info()
-        user_playlist = sp.user_playlists(user=sp.me()['display_name'])
+        user_playlist = sp.user_playlists(user=sp.me()['id'])
         if len(user_playlist['items']) > 10:
             offset = r.randint(0, len(user_playlist['items'])-10)
         else:
@@ -188,7 +197,8 @@ class GamePage(MethodView):
         playlist_game = self.guess_playlist()
         return render_template('games.html', guess_artist=guess_artist,
                                guess_song=guess_song,
-                               streak=session.get('streak'))
+                               streak=session.get('streak'),
+                               username=spotifyapi.get_info().me()['display_name'])
 
     def post(self):
         selected_option = request.form.get('answer')
@@ -220,7 +230,8 @@ class GamePage(MethodView):
                                guess_artist=guess_artist,
                                guess_song=guess_song,
                                right=right,
-                               streak=session.get('streak'))
+                               streak=session.get('streak'),
+                               username=spotifyapi.get_info().me()['display_name'])
 
 
 class HomePage(MethodView):
@@ -243,7 +254,13 @@ class HomePage(MethodView):
 
     def get(self):
         info = self.home()
-        return render_template(template_name_or_list='home.html', info=info)
+        try:
+            username = spotifyapi.get_info().me()['display_name']
+        except:
+            username = 'login'
+        return render_template(template_name_or_list='home.html',
+                               info=info,
+                               username=username)
 
     def post(self):
         pass
@@ -278,7 +295,7 @@ spodetails.add_url_rule(rule='/user', view_func=UserPage.as_view('user_page'))
 
 
 if __name__ == "__main__":
-    spodetails.run(debug=True)
+    spodetails.run(debug=False)
 
 
 
