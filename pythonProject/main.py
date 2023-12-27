@@ -91,7 +91,8 @@ class RecommendationPage(MethodView):
             track_info = sp.recommendations(limit=10, seed_artists=[artist], seed_tracks=[track])
         for i in range(len(track_info['tracks'])):
             recommendation[i] = [track_info['tracks'][i]['name'],
-                        track_info['tracks'][i]['artists'][0]['name']]
+                                 track_info['tracks'][i]['artists'][0]['name'],
+                                 track_info['tracks'][i]['album']['images']]
         return recommendation
 
     def get(self):
