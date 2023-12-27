@@ -48,11 +48,8 @@ class SpotifyAPI():
 
     def get_user_info(self):
         try:
-            # get the token info from the session
             token_info = self.get_token()
         except:
-            # if the token info is not found, redirect the user to the login route
-            print('User not logged in')
             return redirect("/")
         sp = spotipy.Spotify(auth=token_info['access_token'])
         return sp

@@ -1,5 +1,5 @@
 from spotify_api import SpotifyAPI
-from flask import Flask, render_template, request, session
+from flask import Flask, render_template, request, session, redirect
 from flask.views import MethodView
 from game import Game
 import random as r
@@ -158,35 +158,16 @@ class UserPage(MethodView):
         stats['songs'], stats['artists'] = songs, artists
         return stats
 
-    def recommendations(self, artist='drake', track=""):
-        '''
-        This function creates a list of recommendations bases on artist and track input
-
-        :param artist (str): input string of artist name
-        :param track (str): input string of track name
-        :return:
-            recommendation (dict): dictionary with 10 recommendations
-        '''
-        recommendation = {}
-        sp = spotifyapi.get_info()
-        artist = sp.search(q=artist, type='artist')['artists']['items'][0]['id']
-        if track == "":
-            track_info = sp.recommendations(limit=10, seed_artists=[artist])
-        else:
-            track = sp.search(q=track, type='track')['tracks']['items'][0]['id']
-            track_info = sp.recommendations(limit=10, seed_artists=[artist], seed_tracks=[track])
-        for i in range(len(track_info['tracks'])):
-            recommendation[i] = [track_info['tracks'][i]['name'],
-                        track_info['tracks'][i]['artists'][0]['name']]
-        return recommendation
-
     def get(self):
-        current_played = self.current_tracks()
-        user_top_stats = self.user_top_stats()
-        return render_template('user_dashboard.html',
-                               current_played=current_played,
-                               user_top_stats=user_top_stats,
-                               username=spotifyapi.get_user_info().me()['display_name'])
+        try:
+            current_played = self.current_tracks()
+            user_top_stats = self.user_top_stats()
+            return render_template('user_dashboard.html',
+                                   current_played=current_played,
+                                   user_top_stats=user_top_stats,
+                                   username=spotifyapi.get_user_info().me()['display_name'])
+        except:
+            return redirect("/login")
 
     def post(self):
         current_played = self.current_tracks()
@@ -258,23 +239,26 @@ class GamePage(MethodView):
         return guess
 
     def get(self):
-        session['streak'] = 0
-        guess_artist = self.guess_artist()
-        session['guess_artist_dict'] = guess_artist
-        guess_artist = [guess_artist['right']] + guess_artist['false']
-        r.shuffle(guess_artist)
-        session['guess_artist'] = guess_artist
+        try:
+            session['streak'] = 0
+            guess_artist = self.guess_artist()
+            session['guess_artist_dict'] = guess_artist
+            guess_artist = [guess_artist['right']] + guess_artist['false']
+            r.shuffle(guess_artist)
+            session['guess_artist'] = guess_artist
 
-        guess_song = self.guess_song()
-        session['guess_song_dict'] = guess_song
-        guess_song = [guess_song['right']] + guess_song['false']
-        r.shuffle(guess_song)
-        session['guess_song'] = guess_song
-        playlist_game = self.guess_playlist()
-        return render_template('games.html', guess_artist=guess_artist,
-                               guess_song=guess_song,
-                               streak=session.get('streak'),
-                               username=spotifyapi.get_user_info().me()['display_name'])
+            guess_song = self.guess_song()
+            session['guess_song_dict'] = guess_song
+            guess_song = [guess_song['right']] + guess_song['false']
+            r.shuffle(guess_song)
+            session['guess_song'] = guess_song
+            playlist_game = self.guess_playlist()
+            return render_template('games.html', guess_artist=guess_artist,
+                                   guess_song=guess_song,
+                                   streak=session.get('streak'),
+                                   username=spotifyapi.get_user_info().me()['display_name'])
+        except:
+            return redirect("/login")
 
     def post(self):
         selected_option = request.form.get('answer')
