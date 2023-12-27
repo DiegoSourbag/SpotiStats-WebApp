@@ -38,30 +38,48 @@
     </nav>
 
     <div class="container mt-4">
-        <h1>Your Spotify Statistics</h1>
+        <h1>Your Spotify Statistics </h1>
 
         <div class="user-stats-section">
-            <h2>Listening Overview</h2>
-            <div id="listening-overview">
-                <p class="data-text">1. <br>
-                    </p>            
+            <h2>My Top Songs</h2>
+            <div id="top-tracks">
+                <p class="data-text">1. {{user_top_stats['songs'][0][0]}}<br>
+                    {{user_top_stats['songs'][0][1]}}
+                    </p> 
+                <p class="data-text">2. {{user_top_stats['songs'][1][0]}}<br>
+                    {{user_top_stats['songs'][1][1]}}
+                    </p>
+                <p class="data-text">3. {{user_top_stats['songs'][2][0]}}<br>
+                    {{user_top_stats['songs'][2][1]}}
+                    </p> 
+                <p class="data-text">4. {{user_top_stats['songs'][3][0]}}<br>
+                    {{user_top_stats['songs'][3][1]}}
+                    </p>
+                <p class="data-text">5. {{user_top_stats['songs'][4][0]}}<br>
+                    {{user_top_stats['songs'][4][1]}}
+                    </p>                   
             </div>
         </div>
 
         <div class="user-stats-section">
-            <h2>Top Genres</h2>
-            <div id="top-genres">
-                <!-- Hardcoded content for design purposes -->
-                <p class="data-text">1. Rock<br>
-                    2. Pop<br>
-                    3. Jazz
-                </p>
+            <h2>My Top artists</h2>
+            <div id="trending-artists">
+                <p class="data-text">1. {{user_top_stats['artists'][0][0]}}<br>
+                    </p>   
+                <p class="data-text">2. {{user_top_stats['artists'][1][0]}}<br>
+                    </p>   
+                <p class="data-text">3. {{user_top_stats['artists'][2][0]}}<br>
+                    </p>   
+                <p class="data-text">4. {{user_top_stats['artists'][3][0]}}<br>
+                    </p>
+                <p class="data-text">5. {{user_top_stats['artists'][4][0]}}<br>
+                    </p>     
             </div>
         </div>
 
         <div class="user-stats-section">
             <h2>Recent Activity</h2>
-            <div id="recent-activity">
+            <div id="top-tracks">
                 <p class="data-text">1. {{current_played[0][0]}}<br>
                     {{current_played[0][1]}}</p>
                 <p class="data-text">2. {{current_played[1][0]}}<br>

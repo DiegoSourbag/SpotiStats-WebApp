@@ -1,4 +1,9 @@
 /* Overall background and text */
+:root {
+    --gradient-start: #6eed72;
+    --gradient-end: #0fb12d;
+}
+
 body {
     font-family: Arial, sans-serif;
     background-color: #121212; /* Dark background */
@@ -165,12 +170,41 @@ button:hover, .btn:hover {
     margin-bottom: 20px;
 }
 
+.game-selector {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px 0;
+    padding: 20px;
+    background-image: linear-gradient(to right, var(--gradient-start), var(--gradient-end));
+    border-radius: 10px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Stijlen voor de dropdown */
 .game-dropdown {
     padding: 10px 20px;
-    border-radius: 4px;
+    background-image: linear-gradient(to right, var(--gradient-start), var(--gradient-end));
+    border-radius: 5px;
     border: 1px solid #ddd;
-    margin-bottom: 20px;
     font-size: 16px;
+    color: white;
+    cursor: pointer;
+    -webkit-appearance: none; /* Voor Safari en Chrome */
+    -moz-appearance: none;    /* Voor Firefox */
+    appearance: none;
+}
+
+/* Hover en focus stijlen voor de dropdown */
+.game-dropdown:hover, .game-dropdown:focus {
+    border-color: #bbb;
+    box-shadow: 0px 0px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Stijlen voor de opties binnen de dropdown */
+.game-dropdown option {
+    background-color: white; /* Zorgt dat de opties leesbaar zijn */
+    color: black; /* Zwarte tekst voor contrast */
 }
 
 .feedback-section {
@@ -185,14 +219,45 @@ button:hover, .btn:hover {
 input[type="radio"] {
     -webkit-appearance: none;
     appearance: none;
-    width: 20px;
+    width: 40px;
     height: 20px;
     border: 2px solid #ddd;
     border-radius: 50%;
     outline: none;
-    margin-right: 10px;
+    align-items: center;
 }
 
 input[type="radio"]:checked {
     background-color: #1DB954;
+}
+
+input[type="submit"] {
+    background-color: #1DB954;
+    border: 0;
+    border-radius: 5px;
+    cursor: pointer;
+    color:#f4f4f4;
+    font-size: 15px;
+    font-weight: bold;
+    text-align: center;
+    width: 140px;
+    height: 50px;
+}
+
+
+.game-text {
+    font-family: 'Courier New', monospace; /* Monospace lettertype voor data */
+    font-size: 16px;                      /* Grootte van de tekst */
+    color: #000000;                       /* Kleur van de tekst */
+    background-color: #f4f4f4;            /* Achtergrondkleur */
+    padding: 10px;                        /* Padding rond de tekst */
+    border-radius: 5px;                   /* Afgeronde hoeken */
+    border: 1px solid #ddd;               /* Rand rond de tekst */
+}
+
+.game-question {
+    text-align: center;
+    font-size: 30px;                      /* Grootte van de tekst */
+    color: #f4f4f4;                       /* Kleur van de tekst */
+    padding: 10px;                        /* Padding rond de tekst */
 }

@@ -160,15 +160,13 @@ class UserPage(MethodView):
         return stats
 
     def get(self):
-        try:
-            current_played = self.current_tracks()
-            user_top_stats = self.user_top_stats()
-            return render_template('user_dashboard.html',
-                                   current_played=current_played,
-                                   user_top_stats=user_top_stats,
-                                   username=spotifyapi.get_user_info().me()['display_name'])
-        except:
-            return redirect("/login")
+        current_played = self.current_tracks()
+        user_top_stats = self.user_top_stats()
+        return render_template('user_dashboard.html',
+                                current_played=current_played,
+                                user_top_stats=user_top_stats,
+                                username=spotifyapi.get_user_info().me()['display_name'])
+
 
     def post(self):
         current_played = self.current_tracks()
@@ -327,7 +325,7 @@ spodetails.add_url_rule(rule='/get-recommendations', view_func=RecommendationPag
 
 
 if __name__ == "__main__":
-    spodetails.run(debug=False)
+    spodetails.run(debug=True)
 
 
 

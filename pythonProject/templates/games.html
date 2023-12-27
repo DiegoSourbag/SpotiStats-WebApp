@@ -48,57 +48,59 @@
             </select>
         </div>
 
-        <form id="form1" action="/games" method="post" style="display: block;">
-            <p>Which artist is in your top 10?:</p>
+        <div id = "top-tracks">
+            <form id="form1" action="/games" method="post" style="display: block;">
+                <p class = "game-question">Which artist is in your top 10?:</p>
 
-            <input type="radio" id="{{guess_artist[0]}}" name="answer" value="{{guess_artist[0]}}">
-            <label for="{{guess_artist[0]}}">{{guess_artist[0]}}</label><br>
+                <input type="radio" id="{{guess_artist[0]}}" name="answer" value="{{guess_artist[0]}}">
+                <label for="{{guess_artist[0]}}">{{guess_artist[0]}}</label><br>
 
-            <input type="radio" id="{{guess_artist[1]}}" name="answer" value="{{guess_artist[1]}}">
-            <label for="{{guess_artist[1]}}">{{guess_artist[1]}}</label><br>
+                <input type="radio" id="{{guess_artist[1]}}" name="answer" value="{{guess_artist[1]}}">
+                <label for="{{guess_artist[1]}}">{{guess_artist[1]}}</label><br>
 
-            <input type="radio" id="{{guess_artist[2]}}" name="answer" value="{{guess_artist[2]}}">
-            <label for="{{guess_artist[2]}}">{{guess_artist[2]}}</label><br>
+                <input type="radio" id="{{guess_artist[2]}}" name="answer" value="{{guess_artist[2]}}">
+                <label for="{{guess_artist[2]}}">{{guess_artist[2]}}</label><br>
 
-            <input type="radio" id="{{guess_artist[3]}}" name="answer" value="{{guess_artist[3]}}">
-            <label for="{{guess_artist[3]}}">{{guess_artist[3]}}</label><br>
+                <input type="radio" id="{{guess_artist[3]}}" name="answer" value="{{guess_artist[3]}}">
+                <label for="{{guess_artist[3]}}">{{guess_artist[3]}}</label><br>
 
-            <input type="radio" id="{{guess_artist[4]}}" name="answer" value="{{guess_artist[4]}}">
-            <label for="{{guess_artist[4]}}">{{guess_artist[4]}}</label><br>
-            <input type="submit" value="Submit">
-            <input type="hidden" name="form_type" value="artist">
+                <input type="radio" id="{{guess_artist[4]}}" name="answer" value="{{guess_artist[4]}}">
+                <label for="{{guess_artist[4]}}">{{guess_artist[4]}}</label><br>
+                <input type="submit" value="Submit">
+                <input type="hidden" name="form_type" value="artist">
 
-        </form>
-        <form id="form2" action="/games" method="post" style="display: block;">
-            <p>Which song is in your top 10?:</p>
+            </form>
+            <form id="form2" action="/games" method="post" style="display: block;">
+                <p class = "game-question">Which song is in your top 10?:</p>
 
-            <input type="radio" id="{{guess_song[0]}}" name="answer" value="{{guess_song[0]}}">
-            <label for="{{guess_song[0]}}">{{guess_song[0]}}</label><br>
+                <input type="radio" id="{{guess_song[0]}}" name="answer" value="{{guess_song[0]}}">
+                <label for="{{guess_song[0]}}">{{guess_song[0]}}</label><br>
 
-            <input type="radio" id="{{guess_song[1]}}" name="answer" value="{{guess_song[1]}}">
-            <label for="{{guess_song[1]}}">{{guess_song[1]}}</label><br>
+                <input type="radio" id="{{guess_song[1]}}" name="answer" value="{{guess_song[1]}}">
+                <label for="{{guess_song[1]}}">{{guess_song[1]}}</label><br>
 
-            <input type="radio" id="{{guess_song[2]}}" name="answer" value="{{guess_song[2]}}">
-            <label for="{{guess_song[2]}}">{{guess_song[2]}}</label><br>
+                <input type="radio" id="{{guess_song[2]}}" name="answer" value="{{guess_song[2]}}">
+                <label for="{{guess_song[2]}}">{{guess_song[2]}}</label><br>
 
-            <input type="radio" id="{{guess_song[3]}}" name="answer" value="{{guess_song[3]}}">
-            <label for="{{guess_song[3]}}">{{guess_song[3]}}</label><br>
+                <input type="radio" id="{{guess_song[3]}}" name="answer" value="{{guess_song[3]}}">
+                <label for="{{guess_song[3]}}">{{guess_song[3]}}</label><br>
 
-            <input type="radio" id="{{guess_song[4]}}" name="answer" value="{{guess_song[4]}}">
-            <label for="{{guess_song[4]}}">{{guess_song[4]}}</label><br>
-            <input type="hidden" name="form_type" value="song">
-            <input type="submit" value="Submit">
+                <input type="radio" id="{{guess_song[4]}}" name="answer" value="{{guess_song[4]}}">
+                <label for="{{guess_song[4]}}">{{guess_song[4]}}</label><br>
+                <input type="hidden" name="form_type" value="song">
+                <input type="submit" value="Submit">
 
-        </form>
+            </form>
 
-        <form id="form3" style="display: none;">
-            <!-- Content of Form 3 -->
-        </form>
+            <form id="form3" style="display: none;">
+                <!-- Content of Form 3 -->
+            </form>
 
-        <div class="feedback-section">
-            <p>You chose: <span id="chosenOption">{{option}}</span></p>
-            <p>Right answer: <span id="correctAnswer">{{right}}</span></p>
-            <p>Streak: <span id="streakCounter">{{streak}}</span></p>
+            <div class="feedback-section">
+                <p class = "game-text">You chose: <span id="chosenOption">{{option}}</span> <br>
+                    Right answer: <span id="correctAnswer">{{right}}</span> <br>
+                    Streak: <span id="streakCounter">{{streak}}</span></p>
+            </div>
         </div>
     </div>
 
