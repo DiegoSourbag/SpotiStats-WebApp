@@ -1,7 +1,7 @@
 import time
 from flask import request, url_for, redirect, session
 import spotipy
-from spotipy.oauth2 import SpotifyOAuth
+from spotipy.oauth2 import SpotifyOAuth, SpotifyClientCredentials
 
 
 class SpotifyAPI():
@@ -19,7 +19,7 @@ class SpotifyAPI():
             raise Exception('exception')
         now = int(time.time())
         is_expired = token_info['expires_at'] - now < 60
-        if (is_expired):
+        if is_expired:
             sp_oauth = self.create_spotify_oath()
             token_info = sp_oauth.refresh_access_token(token_info['refresh_token'])
         return token_info
@@ -46,7 +46,7 @@ class SpotifyAPI():
         session[self.token_info] = token_info
         return redirect(url_for(self.redirectdef, _external=True))
 
-    def get_info(self):
+    def get_user_info(self):
         try:
             # get the token info from the session
             token_info = self.get_token()
@@ -57,6 +57,11 @@ class SpotifyAPI():
         sp = spotipy.Spotify(auth=token_info['access_token'])
         return sp
 
+    def get_info(self):
+        client_credentials_manager = SpotifyClientCredentials(client_id=self.client_id,
+                                                              client_secret=self.client_secret)
+        sp = spotipy.Spotify(client_credentials_manager=client_credentials_manager)
+        return sp
 
 
 

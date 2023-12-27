@@ -38,6 +38,88 @@ spodetails.secret_key = "ONcs92894fhno"
 spodetails.config['SESSION_COOKIE_NAME'] = 'SpotistatsCookie'
 
 
+class HomePage(MethodView):
+    def home(self):
+        artist_info = DataSheet('files/spotify_artist_data.csv')
+        top_artist = artist_info.get_top_list([artist_info.get_columns()[1],
+                                               artist_info.get_columns()[2]])
+
+        song_info = DataSheet('files/spotify-2023.csv')
+        top_songs = song_info.get_top_list([song_info.get_columns()[0],
+                                            song_info.get_columns()[1],
+                                            song_info.get_columns()[8]])
+
+
+        artist_info.sort(artist_info.get_columns()[9])
+        top_followed = artist_info.get_top_list([artist_info.get_columns()[1],
+                                                artist_info.get_columns()[8]])
+        info = {'top_artist': top_artist, 'top_songs': top_songs, 'top_followed': top_followed}
+        return info
+
+    def get(self):
+        info = self.home()
+        try:
+            username = spotifyapi.get_user_info().me()['display_name']
+        except:
+            username = 'login'
+        return render_template(template_name_or_list='home.html',
+                               info=info,
+                               username=username)
+
+    def post(self):
+        pass
+
+
+class RecommendationPage(MethodView):
+
+    def recommendations(self, artist='drake', track=""):
+        '''
+        This function creates a list of recommendations bases on artist and track input
+
+        :param artist (str): input string of artist name
+        :param track (str): input string of track name
+        :return:
+            recommendation (dict): dictionary with 10 recommendations
+        '''
+        recommendation = {}
+        sp = spotifyapi.get_info()
+        artist = sp.search(q=artist, type='artist')['artists']['items'][0]['id']
+        if track == "":
+            track_info = sp.recommendations(limit=10, seed_artists=[artist])
+        else:
+            track = sp.search(q=track, type='track')['tracks']['items'][0]['id']
+            track_info = sp.recommendations(limit=10, seed_artists=[artist], seed_tracks=[track])
+        for i in range(len(track_info['tracks'])):
+            recommendation[i] = [track_info['tracks'][i]['name'],
+                        track_info['tracks'][i]['artists'][0]['name']]
+        return recommendation
+
+    def get(self):
+        form = RecommendForm()
+        try:
+            username = spotifyapi.get_user_info().me()['display_name']
+        except:
+            username = 'login'
+        return render_template('recommendation.html',
+                               form=form,
+                               username=username)
+
+    def post(self):
+        form = RecommendForm(request.form)
+        artist = form.artist.data
+        track = form.track.data
+        try:
+            username = spotifyapi.get_user_info().me()['display_name']
+        except:
+            username = 'login'
+        recommendations = self.recommendations(artist=artist, track=track)
+        return render_template('recommendation.html',
+                               recommendations=recommendations,
+                               form=form,
+                               username=username)
+
+
+
 class UserPage(MethodView):
 
     def current_tracks(self):
@@ -48,11 +130,12 @@ class UserPage(MethodView):
             recent_songs (dict): dictionary with 50 last played songs and their artists
         '''
         recent_songs = {}
-        sp = spotifyapi.get_info()
+        sp = spotifyapi.get_user_info()
         track_info = sp.current_user_recently_played(limit=50)
         for i in range(len(track_info['items'])):
             recent_songs[i] = [track_info['items'][i]['track']['name'],
-                               track_info['items'][i]['track']['artists'][0]['name']]
+                               track_info['items'][i]['track']['artists'][0]['name'],
+                               track_info['items'][0]['track']['album']['images']]
         return recent_songs
 
     def user_top_stats(self):
@@ -63,13 +146,15 @@ class UserPage(MethodView):
             stats (dict): Dicionary with 50 user top songs (with artist) and 50 user top artists
         '''
         stats, songs, artists = {}, {}, {}
-        sp = spotifyapi.get_info()
+        sp = spotifyapi.get_user_info()
         track_info = sp.current_user_top_tracks(limit=50, time_range='long_term')
         artist_info = sp.current_user_top_artists(limit=50, time_range='long_term')
         for i in range(len(track_info['items'])):
             songs[i] = [track_info['items'][i]['name'],
-                        track_info['items'][i]['artists'][0]['name']]
-            artists[i] = artist_info['items'][i]['name']
+                        track_info['items'][i]['artists'][0]['name'],
+                        track_info['items'][0]['album']['images']]
+            artists[i] = [artist_info['items'][i]['name'],
+                          artist_info['items'][i]['images']]
         stats['songs'], stats['artists'] = songs, artists
         return stats
 
@@ -98,28 +183,19 @@ class UserPage(MethodView):
     def get(self):
         current_played = self.current_tracks()
         user_top_stats = self.user_top_stats()
-        form = RecommendForm()
         return render_template('user_dashboard.html',
                                current_played=current_played,
                                user_top_stats=user_top_stats,
-                               form=form,
-                               username=spotifyapi.get_info().me()['display_name'])
+                               username=spotifyapi.get_user_info().me()['display_name'])
 
     def post(self):
-        form = RecommendForm(request.form)
-        artist = form.artist.data
-        track = form.track.data
-        recommendations = self.recommendations(artist=artist, track=track)
-
         current_played = self.current_tracks()
         user_top_stats = self.user_top_stats()
 
         return render_template('user_dashboard.html',
                                current_played=current_played,
                                user_top_stats=user_top_stats,
-                               recommendations=recommendations,
-                               form=form,
-                               username=spotifyapi.get_info().me()['display_name'])
+                               username=spotifyapi.get_user_info().me()['display_name'])
 
 
 class GamePage(MethodView):
@@ -132,7 +208,7 @@ class GamePage(MethodView):
             guess (dict): dictionary with 'right' and 'false' options
         '''
         songs = []
-        sp = spotifyapi.get_info()
+        sp = spotifyapi.get_user_info()
         song_info = sp.current_user_top_tracks(limit=50, time_range='long_term')
         for i in range(len(song_info['items'])):  
             song = song_info['items'][i]['name']
@@ -149,7 +225,7 @@ class GamePage(MethodView):
             guess (dict): dictionary with 'right' and 'false' options
         '''
         artists = []
-        sp = spotifyapi.get_info()
+        sp = spotifyapi.get_user_info()
         artist_info = sp.current_user_top_artists(limit=50, time_range='long_term')
         for i in range(len(artist_info['items'])):
             artist = artist_info['items'][i]['name']
@@ -168,7 +244,7 @@ class GamePage(MethodView):
             guess (dict): Dictionary with chosen track and playlist, and all options
         '''
         guess = {}
-        sp = spotifyapi.get_info()
+        sp = spotifyapi.get_user_info()
         user_playlist = sp.user_playlists(user=sp.me()['id'])
         if len(user_playlist['items']) > 10:
             offset = r.randint(0, len(user_playlist['items'])-10)
@@ -198,7 +274,7 @@ class GamePage(MethodView):
         return render_template('games.html', guess_artist=guess_artist,
                                guess_song=guess_song,
                                streak=session.get('streak'),
-                               username=spotifyapi.get_info().me()['display_name'])
+                               username=spotifyapi.get_user_info().me()['display_name'])
 
     def post(self):
         selected_option = request.form.get('answer')
@@ -231,45 +307,15 @@ class GamePage(MethodView):
                                guess_song=guess_song,
                                right=right,
                                streak=session.get('streak'),
-                               username=spotifyapi.get_info().me()['display_name'])
+                               username=spotifyapi.get_user_info().me()['display_name'])
 
 
-class HomePage(MethodView):
-    def home(self):
-        artist_info = DataSheet('files/spotify_artist_data.csv')
-        top_artist = artist_info.get_top_list([artist_info.get_columns()[1],
-                                               artist_info.get_columns()[2]])
-
-        song_info = DataSheet('files/spotify-2023.csv')
-        top_songs = song_info.get_top_list([song_info.get_columns()[0],
-                                            song_info.get_columns()[1],
-                                            song_info.get_columns()[8]])
-
-
-        artist_info.sort(artist_info.get_columns()[9])
-        top_followed = artist_info.get_top_list([artist_info.get_columns()[1],
-                                                artist_info.get_columns()[8]])
-        info = {'top_artist': top_artist, 'top_songs': top_songs, 'top_followed': top_followed}
-        return info
-
-    def get(self):
-        info = self.home()
-        try:
-            username = spotifyapi.get_info().me()['display_name']
-        except:
-            username = 'login'
-        return render_template(template_name_or_list='home.html',
-                               info=info,
-                               username=username)
-
-    def post(self):
-        pass
 
 
 def update_dataset():
     source = DataSheet('files/spotify_artist_data.csv')
     datasheet = source.extract_data()
-    sp = spotifyapi.get_info()
+    sp = spotifyapi.get_user_info()
     followers_list = []
     popularity_list = []
     for n in range(len(datasheet[source.get_columns()[0]])):
@@ -292,6 +338,7 @@ spodetails.add_url_rule(rule='/redirect', view_func=spotifyapi.redirectPage)
 spodetails.add_url_rule(rule='/', view_func=HomePage.as_view('home_page'))
 spodetails.add_url_rule(rule='/games', view_func=GamePage.as_view('games_page'))
 spodetails.add_url_rule(rule='/user', view_func=UserPage.as_view('user_page'))
+spodetails.add_url_rule(rule='/get-recommendations', view_func=RecommendationPage.as_view('recommendation_page'))
 
 
 if __name__ == "__main__":
