@@ -60,61 +60,64 @@
                 </div>
                 <div id="recommendation-results">
                     <h2>Recommendations</h2>
-                    <div class="recommendation-container">
-                        <div class="recommendation-text">
-                            <h4>1.</h4>
-                            <p>Song: {{recommendations[0][0]}}<br>
-                                Artist: {{recommendations[0][1]}}
-                            </p>
-                        </div>
-                        <div class="recommendation-image">
-                            <img src="{{recommendations[0][2][0]['url']}}" alt="Album Cover">
-                        </div>    
-                    </div>
-                    <div class="recommendation-container">
-                        <div class="recommendation-text">
-                            <h4>2.</h4>
-                            <p> Song: {{recommendations[1][0]}}<br>
-                                Artist: {{recommendations[1][1]}}
-                            </p>
-                        </div>
-                        <div class="recommendation-image">
-                            <img src="{{recommendations[1][2][0]['url']}}" alt="Album Cover">
-                        </div>
-                    </div>
-                    <div class="recommendation-container">
-                        <div class="recommendation-text">
-                            <h4>3.</h4>
-                            <p> Song: {{recommendations[2][0]}}<br>
-                                Artist: {{recommendations[2][1]}}
-                            </p>
-                        </div>
-                        <div class="recommendation-image">
-                            <img src="{{recommendations[2][2][0]['url']}}" alt="Album Cover">
-                        </div>
-                    </div>
-                    <div class="recommendation-container">
-                        <div class="recommendation-text">
-                            <h4>4.</h4>
-                            <p> Song: {{recommendations[3][0]}}<br>
-                                Artist: {{recommendations[3][1]}}
-                            </p>
-                        </div>
-                        <div class="recommendation-image">
-                            <img src="{{recommendations[3][2][0]['url']}}" alt="Album Cover">
-                        </div>
-                    </div>
-                    <div class="recommendation-container">
-                        <div class="recommendation-text">
-                            <h4>5.</h4>
-                            <p> Song: {{recommendations[4][0]}}<br>
-                                Artist: {{recommendations[4][1]}}
-                            </p>
-                        </div>
-                        <div class="recommendation-image">
-                            <img src="{{recommendations[4][2][0]['url']}}" alt="Album Cover">
-                        </div>
-                    </div>
+                    {% if recommendations %}
+                            <div class="recommendation-container">
+                                <div class="recommendation-text">
+                                    <h4>1.</h4>
+                                    <p>Song: {{recommendations[0][0]}}<br>
+                                        Artist: {{recommendations[0][1]}}
+                                    </p>
+                                </div>
+                                <div class="recommendation-image">
+                                    <img src="{{recommendations[0][2][0]['url']}}" alt="Album Cover">
+                                </div>    
+                            </div>
+                            <div class="recommendation-container">
+                                <div class="recommendation-text">
+                                    <h4>2.</h4>
+                                    <p> Song: {{recommendations[1][0]}}<br>
+                                        Artist: {{recommendations[1][1]}}
+                                    </p>
+                                </div>
+                                <div class="recommendation-image">
+                                    <img src="{{recommendations[1][2][0]['url']}}" alt="Album Cover">
+                                </div>
+                            </div>
+                            <div class="recommendation-container">
+                                <div class="recommendation-text">
+                                    <h4>3.</h4>
+                                    <p> Song: {{recommendations[2][0]}}<br>
+                                        Artist: {{recommendations[2][1]}}
+                                    </p>
+                                </div>
+                                <div class="recommendation-image">
+                                    <img src="{{recommendations[2][2][0]['url']}}" alt="Album Cover">
+                                </div>
+                            </div>
+                            <div class="recommendation-container">
+                                <div class="recommendation-text">
+                                    <h4>4.</h4>
+                                    <p> Song: {{recommendations[3][0]}}<br>
+                                        Artist: {{recommendations[3][1]}}
+                                    </p>
+                                </div>
+                                <div class="recommendation-image">
+                                    <img src="{{recommendations[3][2][0]['url']}}" alt="Album Cover">
+                                </div>
+                            </div>
+                            <div class="recommendation-container">
+                                <div class="recommendation-text">
+                                    <h4>5.</h4>
+                                    <p> Song: {{recommendations[4][0]}}<br>
+                                        Artist: {{recommendations[4][1]}}
+                                    </p>
+                                </div>
+                                <div class="recommendation-image">
+                                    <img src="{{recommendations[4][2][0]['url']}}" alt="Album Cover">
+                                </div>
+                            </div>
+                    {% else %}
+                    {% endif %}
                 </div>                
             </div>
         </div>
