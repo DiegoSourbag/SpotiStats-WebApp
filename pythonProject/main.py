@@ -159,13 +159,15 @@ class UserPage(MethodView):
         return stats
 
     def get(self):
-        current_played = self.current_tracks()
-        user_top_stats = self.user_top_stats()
-        return render_template('user_dashboard.html',
-                                current_played=current_played,
-                                user_top_stats=user_top_stats,
-                                username=spotifyapi.get_user_info().me()['display_name'])
-
+        try:
+            current_played = self.current_tracks()
+            user_top_stats = self.user_top_stats()
+            return render_template('user_dashboard.html',
+                                    current_played=current_played,
+                                    user_top_stats=user_top_stats,
+                                    username=spotifyapi.get_user_info().me()['display_name'])
+        except:
+            return redirect('/login')
 
     def post(self):
         current_played = self.current_tracks()
@@ -250,8 +252,12 @@ class GamePage(MethodView):
             guess_song = [guess_song['right']] + guess_song['false']
             r.shuffle(guess_song)
             session['guess_song'] = guess_song
-            playlist_game = self.guess_playlist()
+            guess_playlist = self.guess_playlist()
+            session['guess_playlist'] = guess_playlist
+            playlist_game = guess_playlist['options']
+            r.shuffle(playlist_game)
             return render_template('games.html', guess_artist=guess_artist,
+                                   guess_playlist=guess_playlist,
                                    guess_song=guess_song,
                                    streak=session.get('streak'),
                                    username=spotifyapi.get_user_info().me()['display_name'])
@@ -284,9 +290,24 @@ class GamePage(MethodView):
             session['guess_song_dict'] = guess_song
             guess_song = [guess_song['right']] + guess_song['false']
             r.shuffle(guess_song)
+
+        elif request.form['form_type'] == 'playlist':
+            guess_artist = session.get('guess_artist')
+            guess_song = session.get('get_song')
+            right = session.get('guess_playlist')['playlist']
+            if selected_option == right:
+                session['streak'] = session.get('streak', 0) + 1
+            else:
+                session['streak'] = 0
+            guess_playlist = self.guess_playlist()
+            session['guess_playlist'] = guess_playlist
+            playlist_game = guess_playlist['options']
+            r.shuffle(playlist_game)
+
         return render_template('games.html', option=selected_option,
                                guess_artist=guess_artist,
                                guess_song=guess_song,
+                               guess_playlist=guess_playlist,
                                right=right,
                                streak=session.get('streak'),
                                username=spotifyapi.get_user_info().me()['display_name'])
@@ -324,7 +345,7 @@ spodetails.add_url_rule(rule='/get-recommendations', view_func=RecommendationPag
 
 
 if __name__ == "__main__":
-    spodetails.run(debug=True)
+    spodetails.run(debug=False)
 
 
 

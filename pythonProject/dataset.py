@@ -14,7 +14,7 @@ class DataSheet:
         return columns
 
 
-    def get_top_list(self, column_list, top_num=15):
+    def get_top_list(self, column_list, top_num=25):
         sheet = self.extract_data()
         list = []
         for item in range(min(len(sheet[column_list[0]]), top_num)):
