@@ -334,22 +334,6 @@ def update_dataset():
     source.update(datasheet)
     return 'updated'
 
-@spotitails.route('/update')
-def dataset_add_covers():
-    source = DataSheet('files/spotify-2023.csv')
-    datasheet = source.extract_data()
-    sp = spotifyapi.get_user_info()
-    images_list = []
-    for n in range(len(datasheet[source.get_columns()[0]])):
-        artist_name = datasheet['track_name'][n]
-        if len(sp.search(q="{}".format(artist_name), type='track')['tracks']['items']) == 0:
-            print(artist_name)
-        image = sp.search(q="{}".format(artist_name),
-                          type='track')['tracks']['items'][0]['album']['image'][0]['url']
-        images_list.append(str(image))
-    datasheet['images'] = images_list
-    source.update(datasheet)
-    return 'updated'
 
 spotitails.add_url_rule(rule='/login', view_func=spotifyapi.login)
 spotitails.add_url_rule(rule='/redirect', view_func=spotifyapi.redirectPage)
