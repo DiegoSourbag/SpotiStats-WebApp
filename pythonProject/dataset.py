@@ -30,8 +30,10 @@ class DataSheet:
     def update(self, dataframe):
         dataframe.to_csv(self.filepath, encoding='UTF-8', index=False)
 
-    def sort(self, column):
+    def sort(self, column, ascending=False):
         data = self.extract_data()
-        data.sort_values(column)
+        return data.sort_values(by=column, ascending=ascending)
+
+
 
 
