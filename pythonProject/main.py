@@ -42,12 +42,15 @@ class HomePage(MethodView):
     def home(self):
         artist_info = DataSheet('files/spotify_artist_data.csv')
         top_artist = artist_info.get_top_list([artist_info.get_columns()[1],
-                                               artist_info.get_columns()[2]])
+                                               artist_info.get_columns()[2],
+                                               artist_info.get_columns()[7]])
 
         song_info = DataSheet('files/spotify-2023.csv')
         top_songs = song_info.get_top_list([song_info.get_columns()[0],
                                             song_info.get_columns()[1],
-                                            song_info.get_columns()[2]])
+                                            song_info.get_columns()[2],
+                                            song_info.get_columns()[3],
+                                            ])
 
 
         artist_info.sort(artist_info.get_columns()[2])
