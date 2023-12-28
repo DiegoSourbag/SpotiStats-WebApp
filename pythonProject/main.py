@@ -318,8 +318,6 @@ class GamePage(MethodView):
                                username=spotifyapi.get_user_info().me()['display_name'])
 
 
-
-
 def update_dataset():
     source = DataSheet('files/spotify_artist_data.csv')
     datasheet = source.extract_data()
@@ -346,6 +344,8 @@ spotitails.add_url_rule(rule='/', view_func=HomePage.as_view('home_page'))
 spotitails.add_url_rule(rule='/games', view_func=GamePage.as_view('games_page'))
 spotitails.add_url_rule(rule='/user', view_func=UserPage.as_view('user_page'))
 spotitails.add_url_rule(rule='/get-recommendations', view_func=RecommendationPage.as_view('recommendation_page'))
+spotitails.add_url_rule(rule='/logout', view_func=spotifyapi.delete_token)
+
 
 
 if __name__ == "__main__":

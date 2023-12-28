@@ -24,6 +24,9 @@ class SpotifyAPI():
             token_info = sp_oauth.refresh_access_token(token_info['refresh_token'])
         return token_info
 
+    def delete_token(self):
+        [session.pop(key) for key in list(session.keys())]
+        return redirect('http://accounts.spotify.com/logout')
 
     def create_spotify_oath(self):
         return SpotifyOAuth(
@@ -42,7 +45,7 @@ class SpotifyAPI():
         sp_oauth = self.create_spotify_oath()
         session.clear()
         code = request.args.get('code')
-        token_info = sp_oauth.get_access_token(code)
+        token_info = sp_oauth.get_access_token(code, check_cache=False)
         session[self.token_info] = token_info
         return redirect(url_for(self.redirectdef, _external=True))
 
