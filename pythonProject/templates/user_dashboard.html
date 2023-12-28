@@ -40,7 +40,8 @@
     <div class="container mt-4">
         <h1>Your Spotify Statistics </h1>
 
-        <div class="user-stats-section">
+        <!-- Top Songs section-->
+        <div class="user-top-songs">
             <h2>My Top Songs</h2>
             <div class="song-container">
                 <div class="song-text">
@@ -93,54 +94,102 @@
                 </div>                
             </div>
         </div>
-
-        <div class="user-stats-section">
+        <!-- Top Artists section-->
+        <div class="user-top-artists">
             <h2>My Top artists</h2>
             <div class="song-container">
                 <div class="song-text">
-                    <p class="data-text">1. {{user_top_stats['artists'][0][0]}}<br>
+                    <p class="data-text">1. {{user_top_stats['artists'][0][0]}}
                         </p>
+                </div>
+                <div class="song-images">
+                    <img src="{{user_top_stats['artists'][0][1][0]['url']}}" class="song-image">
+                </div>  
+            </div>
+            <div class="song-container">
+                <div class="song-text">   
+                    <p class="data-text">2. {{user_top_stats['artists'][1][0]}}
+                        </p>
+                </div>
+                <div class="song-images">
+                    <img src="{{user_top_stats['artists'][1][1][0]['url']}}" class="song-image">
                 </div>
             </div>
             <div class="song-container">
                 <div class="song-text">   
-                    <p class="data-text">2. {{user_top_stats['artists'][1][0]}}<br>
+                    <p class="data-text">3. {{user_top_stats['artists'][2][0]}}
                         </p>
+                </div>
+                <div class="song-images">
+                    <img src="{{user_top_stats['artists'][2][1][0]['url']}}" class="song-image">
                 </div>
             </div>
             <div class="song-container">
                 <div class="song-text">   
-                    <p class="data-text">3. {{user_top_stats['artists'][2][0]}}<br>
+                    <p class="data-text">4. {{user_top_stats['artists'][3][0]}}
                         </p>
                 </div>
-            </div>
-            <div class="song-container">
-                <div class="song-text">   
-                    <p class="data-text">4. {{user_top_stats['artists'][3][0]}}<br>
-                        </p>
+                <div class="song-images">
+                    <img src="{{user_top_stats['artists'][3][1][0]['url']}}" class="song-image">
                 </div>
             </div>
             <div class="song-container">
                 <div class="song-text">  
-                    <p class="data-text">5. {{user_top_stats['artists'][4][0]}}<br>
+                    <p class="data-text">5. {{user_top_stats['artists'][4][0]}}
                         </p> 
+                </div>
+                <div class="song-images">
+                    <img src="{{user_top_stats['artists'][4][1][0]['url']}}" class="song-image">
                 </div>    
             </div>
         </div>
-
-        <div class="user-stats-section">
+        <!-- Recent Activity-->
+        <div class="user-recent-activity">
             <h2>Recent Activity</h2>
-            <div id="top-tracks">
-                <p class="data-text">1. {{current_played[0][0]}}<br>
-                    {{current_played[0][1]}}</p>
-                <p class="data-text">2. {{current_played[1][0]}}<br>
-                    {{current_played[1][1]}}</p>
-                <p class="data-text">3. {{current_played[2][0]}}<br>
-                    {{current_played[2][1]}}</p>
-                <p class="data-text">4. {{current_played[3][0]}}<br>
-                    {{current_played[3][1]}}</p>
-                <p class="data-text">5. {{current_played[4][0]}}<br>
-                    {{current_played[4][1]}}</p>    
+            <div class="song-container">
+                <div class="song-text">
+                    <p class="data-text">1. {{current_played[0][0]}}<br>
+                        {{current_played[0][1]}}</p>
+                </div>
+                <div class="song-images">
+                    <img src="{{current_played[0][2][0]['url']}}" class="song-image">
+                </div>
+            </div>
+            <div class="song-container">
+                <div class="song-text">
+                    <p class="data-text">2. {{current_played[1][0]}}<br>
+                        {{current_played[1][1]}}</p>
+                </div>
+                <div class="song-images">
+                    <img src="{{current_played[1][2][0]['url']}}" class="song-image">
+                </div>
+            </div>
+            <div class="song-container">
+                <div class="song-text">
+                    <p class="data-text">3. {{current_played[2][0]}}<br>
+                        {{current_played[2][1]}}</p>
+                </div>
+                <div class="song-images">
+                    <img src="{{current_played[2][2][0]['url']}}" class="song-image">
+                </div>
+            </div>
+            <div class="song-container">
+                <div class="song-text">
+                    <p class="data-text">4. {{current_played[3][0]}}<br>
+                        {{current_played[3][1]}}</p>
+                </div>
+                <div class="song-images">
+                    <img src="{{current_played[3][2][0]['url']}}" class="song-image">
+                </div>
+            </div>
+            <div class="song-container">
+                <div class="song-text">
+                    <p class="data-text">5. {{current_played[4][0]}}<br>
+                        {{current_played[4][1]}}</p>
+                </div>
+                <div class="song-images">
+                    <img src="{{current_played[4][2][0]['url']}}" class="song-image">
+                </div>
             </div>
         </div>
     </div>
