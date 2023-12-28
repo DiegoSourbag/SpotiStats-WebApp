@@ -7,7 +7,34 @@
 body {
     font-family: Arial, sans-serif;
     background-color: #121212; /* Dark background */
-    color: #FFFFFF; /* Light text for readability */
+    color: #def5be; /* Light text for readability */
+}
+
+.song-container {
+    display: flex;
+    align-items: center;
+    background-color: #525252; /* Slightly lighter black for section backgrounds */
+    color: #FFFFFF; /* White text for visibility */
+    padding: 20px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.song-text{
+    flex: 1;
+}
+
+.song-images{
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.song-image {
+    width: 100px;
+    height: 100px;
+    border-radius: 10px;
 }
 
 .data-text {
