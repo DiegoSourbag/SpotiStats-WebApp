@@ -120,7 +120,6 @@ class RecommendationPage(MethodView):
                                username=username)
 
 
-
 class UserPage(MethodView):
 
     def current_tracks(self):
