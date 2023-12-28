@@ -72,7 +72,7 @@ class HomePage(MethodView):
 
 class RecommendationPage(MethodView):
 
-    def recommendations(self, artist='drake', track=""):
+    def recommendations(self, artist, track=''):
         '''
         This function creates a list of recommendations bases on artist and track input
 
@@ -136,7 +136,7 @@ class UserPage(MethodView):
         for i in range(len(track_info['items'])):
             recent_songs[i] = [track_info['items'][i]['track']['name'],
                                track_info['items'][i]['track']['artists'][0]['name'],
-                               track_info['items'][0]['track']['album']['images']]
+                               track_info['items'][i]['track']['album']['images']]
         return recent_songs
 
     def user_top_stats(self):
@@ -153,7 +153,7 @@ class UserPage(MethodView):
         for i in range(len(track_info['items'])):
             songs[i] = [track_info['items'][i]['name'],
                         track_info['items'][i]['artists'][0]['name'],
-                        track_info['items'][0]['album']['images']]
+                        track_info['items'][i]['album']['images']]
             artists[i] = [artist_info['items'][i]['name'],
                           artist_info['items'][i]['images']]
         stats['songs'], stats['artists'] = songs, artists
