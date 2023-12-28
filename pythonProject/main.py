@@ -6,7 +6,7 @@ import random as r
 from dataset import DataSheet
 from recommendation_form import RecommendForm
 
-spodetails = Flask(__name__)
+spotitails = Flask(__name__)
 spotifyapi = SpotifyAPI(token_info='token_info',
                         client_id="0a42b7551e884023ba2c5a87046349cd",
                         client_secret="a4df7ba3401246e0bb1a5cb991ba38f4",
@@ -34,8 +34,8 @@ spotifyapi = SpotifyAPI(token_info='token_info',
                                         ]))
 spotifyapi.redirectdef = 'user_page'
 
-spodetails.secret_key = "ONcs92894fhno"
-spodetails.config['SESSION_COOKIE_NAME'] = 'SpotistatsCookie'
+spotitails.secret_key = "ONcs92894fhno"
+spotitails.config['SESSION_COOKIE_NAME'] = 'spotitailsCOOKIE'
 
 
 class HomePage(MethodView):
@@ -331,21 +331,35 @@ def update_dataset():
         followers_list.append(str(followers))
     datasheet['follows'] = followers_list
     datasheet['popularity'] = popularity_list
-    print(datasheet['popularity'])
     source.update(datasheet)
     return 'updated'
 
+@spotitails.route('/update')
+def dataset_add_covers():
+    source = DataSheet('files/spotify_artist_data.csv')
+    datasheet = source.extract_data()
+    sp = spotifyapi.get_user_info()
+    images_list = []
+    for n in range(len(datasheet[source.get_columns()[0]])):
+        artist_name = datasheet['Artist Name'][n]
+        image = sp.search(q=artist_name,
+                               type='artist')['artists']['items'][0]['images'][0]['url']
+        images_list.append(str(image))
+    datasheet['images'] = images_list
+    print(datasheet['images'])
+    source.update(datasheet)
+    return 'updated'
 
-spodetails.add_url_rule(rule='/login', view_func=spotifyapi.login)
-spodetails.add_url_rule(rule='/redirect', view_func=spotifyapi.redirectPage)
-spodetails.add_url_rule(rule='/', view_func=HomePage.as_view('home_page'))
-spodetails.add_url_rule(rule='/games', view_func=GamePage.as_view('games_page'))
-spodetails.add_url_rule(rule='/user', view_func=UserPage.as_view('user_page'))
-spodetails.add_url_rule(rule='/get-recommendations', view_func=RecommendationPage.as_view('recommendation_page'))
+spotitails.add_url_rule(rule='/login', view_func=spotifyapi.login)
+spotitails.add_url_rule(rule='/redirect', view_func=spotifyapi.redirectPage)
+spotitails.add_url_rule(rule='/', view_func=HomePage.as_view('home_page'))
+spotitails.add_url_rule(rule='/games', view_func=GamePage.as_view('games_page'))
+spotitails.add_url_rule(rule='/user', view_func=UserPage.as_view('user_page'))
+spotitails.add_url_rule(rule='/get-recommendations', view_func=RecommendationPage.as_view('recommendation_page'))
 
 
 if __name__ == "__main__":
-    spodetails.run(debug=False)
+    spotitails.run(debug=False)
 
 
 
