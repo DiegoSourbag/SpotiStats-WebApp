@@ -13,7 +13,7 @@ body {
 .song-container {
     display: flex;
     align-items: center;
-    background-color: #525252; /* Slightly lighter black for section backgrounds */
+    background-color: #e9e9e9; /* Slightly lighter black for section backgrounds */
     color: #FFFFFF; /* White text for visibility */
     padding: 20px;
     border-radius: 5px;
@@ -74,8 +74,8 @@ body {
 }
 /* Top Tracks and Artists sections */
 #top-tracks, #trending-artists {
-    background-color: #282828; /* Slightly lighter black for section backgrounds */
-    color: #FFFFFF; /* White text for visibility */
+    background-color: #e9e9e9; /* Slightly lighter black for section backgrounds */
+    color: #000; /* White text for visibility */
     padding: 20px;
     border-radius: 5px;
     margin-bottom: 20px;
@@ -277,10 +277,11 @@ input[type="radio"] {
     appearance: none;
     width: 40px;
     height: 20px;
-    border: 2px solid #ddd;
+    border: 2px solid #000;
     border-radius: 50%;
     outline: none;
     align-items: center;
+    color: #ddd;
 }
 
 input[type="radio"]:checked {
@@ -305,7 +306,7 @@ input[type="submit"] {
     font-family: 'Courier New', monospace; /* Monospace lettertype voor data */
     font-size: 16px;                      /* Grootte van de tekst */
     color: #000000;                       /* Kleur van de tekst */
-    background-color: #f4f4f4;            /* Achtergrondkleur */
+    background-color: #ddd;            /* Achtergrondkleur */
     padding: 10px;                        /* Padding rond de tekst */
     border-radius: 5px;                   /* Afgeronde hoeken */
     border: 1px solid #ddd;               /* Rand rond de tekst */
@@ -314,6 +315,6 @@ input[type="submit"] {
 .game-question {
     text-align: center;
     font-size: 30px;                      /* Grootte van de tekst */
-    color: #f4f4f4;                       /* Kleur van de tekst */
+    color: #000;                       /* Kleur van de tekst */
     padding: 10px;                        /* Padding rond de tekst */
 }
