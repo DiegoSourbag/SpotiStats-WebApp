@@ -87,7 +87,7 @@ class RecommendationPage(MethodView):
             recommendation (dict): dictionary with 10 recommendations
         '''
         recommendation = {}
-        sp = spotifyapi.get_info()
+        sp = spotifyapi.get_spotify_info()
         artist = sp.search(q=artist, type='artist')['artists']['items'][0]['id']
         if track == "":
             track_info = sp.recommendations(limit=10, seed_artists=[artist])
