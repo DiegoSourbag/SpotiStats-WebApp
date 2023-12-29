@@ -92,3 +92,33 @@ function showForm(defaultFormId) {
         document.getElementById(selectedForm).style.display = "block";
     }
 }
+function showOverview() {
+    var selectedOverview = document.getElementById("overviewSelector").value;
+    localStorage.setItem('selectedOverview', selectedOverview); // Save to localStorage
+
+    // Dynamically find all overview elements
+    var overviews = document.querySelectorAll('.overview');
+
+    // Hide all overviews
+    overviews.forEach(function(overview) {
+        overview.style.display = "none";
+    });
+
+    // Show the selected overview
+    var overviewToShow = document.getElementById(selectedOverview);
+    if (overviewToShow) {
+        overviewToShow.style.display = "block";
+    }
+}
+
+// Initialize the view with the last selected overview or a default
+document.addEventListener('DOMContentLoaded', function() {
+    var lastSelectedOverview = localStorage.getItem('selectedOverview');
+    if (lastSelectedOverview && document.getElementById(lastSelectedOverview)) {
+        showOverview(); // Show last selected if it exists
+    } else {
+        document.getElementById('overviewSelector').value = 'defaultOverviewId'; // Set to default
+        showOverview();
+    }
+});
+

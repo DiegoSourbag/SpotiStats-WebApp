@@ -143,7 +143,7 @@ class UserPage(MethodView):
                                track_info['items'][i]['track']['album']['images']]
         return recent_songs
 
-    def user_top_stats(self):
+    def user_top_stats(self, time_range):
         '''
         This function gets the 50 top songs (with artist) and 50 top artists from the user.
 
@@ -152,8 +152,8 @@ class UserPage(MethodView):
         '''
         stats, songs, artists = {}, {}, {}
         sp = spotifyapi.get_user_info()
-        track_info = sp.current_user_top_tracks(limit=50, time_range='long_term')
-        artist_info = sp.current_user_top_artists(limit=50, time_range='long_term')
+        track_info = sp.current_user_top_tracks(limit=50, time_range=time_range)
+        artist_info = sp.current_user_top_artists(limit=50, time_range=time_range)
         for i in range(len(track_info['items'])):
             songs[i] = [track_info['items'][i]['name'],
                         track_info['items'][i]['artists'][0]['name'],
@@ -166,22 +166,20 @@ class UserPage(MethodView):
     def get(self):
         try:
             current_played = self.current_tracks()
-            user_top_stats = self.user_top_stats()
+            user_top_stats = self.user_top_stats('long_term')
+            user_medium_stats = self.user_top_stats('medium_term')
+            user_short_stats = self.user_top_stats('short_term')
             return render_template('user_dashboard.html',
                                     current_played=current_played,
                                     user_top_stats=user_top_stats,
+                                    user_short_stats=user_short_stats,
+                                    user_medium_stats=user_medium_stats,
                                     username=spotifyapi.get_user_info().me()['display_name'])
         except:
             return redirect('/login')
 
     def post(self):
-        current_played = self.current_tracks()
-        user_top_stats = self.user_top_stats()
-
-        return render_template('user_dashboard.html',
-                               current_played=current_played,
-                               user_top_stats=user_top_stats,
-                               username=spotifyapi.get_user_info().me()['display_name'])
+        pass
 
 
 class GamePage(MethodView):
