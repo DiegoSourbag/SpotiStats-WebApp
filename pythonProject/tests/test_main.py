@@ -103,7 +103,7 @@ class TestMain(TestCase):
         mock_spotifyapi.get_user_info.return_value.current_user_top_tracks.return_value = mock_track_info
         mock_spotifyapi.get_user_info.return_value.current_user_top_artists.return_value = mock_artist_info
         user_page = UserPage()
-        result = user_page.user_top_stats()
+        result = user_page.user_top_stats('long_term')
         self.assertEqual(len(result['songs']), 50)
         self.assertEqual(len(result['artists']), 50)
         self.assertIn('song0', result['songs'][0])
