@@ -309,6 +309,7 @@ class GamePage(MethodView):
             playlist_game = guess_playlist['options']
             r.shuffle(playlist_game)
 
+
         return render_template('games.html', option=selected_option,
                                guess_artist=guess_artist,
                                guess_song=guess_song,
