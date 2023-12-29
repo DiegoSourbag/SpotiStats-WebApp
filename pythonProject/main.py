@@ -77,7 +77,7 @@ class HomePage(MethodView):
 
 class RecommendationPage(MethodView):
 
-    def recommendations(self, artist, track=''):
+    def get_recommendations(self, artist, track=''):
         '''
         This function creates a list of recommendations bases on artist and track input
 
@@ -118,7 +118,7 @@ class RecommendationPage(MethodView):
             username = spotifyapi.get_user_info().me()['display_name']
         except:
             username = 'login'
-        recommendations = self.recommendations(artist=artist, track=track)
+        recommendations = self.get_recommendations(artist=artist, track=track)
         return render_template('recommendation.html',
                                recommendations=recommendations,
                                form=form,

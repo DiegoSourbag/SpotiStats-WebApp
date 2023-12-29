@@ -60,16 +60,14 @@ class TestMain(TestCase):
             template_rendered.disconnect(record, self.app)
 
     @patch('main.spotifyapi')
-    def test_recommendations(self, mock_spotifyapi):
-        print('XXXXXXXX')
-        mock_spotifyapi.get_info.return_value.search.side_effect = [{'artists': {'items': [{'id': 'artist_id'}]}},
+    def test_get_recommendations(self, mock_spotifyapi):
+        mock_spotifyapi.get_spotify_info.return_value.search.side_effect = [{'artists': {'items': [{'id': 'artist_id'}]}},
                                                                     {'tracks': {'items': [{'id': 'track_id'}]}}]
         mock_recommendations = {'tracks': [{'name': f'Track{i}', 'artists': [{'name': f'Artist{i}'}],
                                             'album': {'images': [f'Image{i}']}} for i in range(10)]}
-        mock_spotifyapi.get_info.return_value.recommendations.return_value = mock_recommendations
-        user_page = RecommendationPage()
-        result_artist = user_page.recommendations('Artist1', '')
-        print('RESULT ARTIST: ', result_artist)
+        mock_spotifyapi.get_spotify_info.return_value.recommendations.return_value = mock_recommendations
+        recommendation_page = RecommendationPage()
+        result_artist = recommendation_page.get_recommendations('Artist', '')
         self.assertEqual(len(result_artist), 10)
 
     def test_get_recommendations(self):
