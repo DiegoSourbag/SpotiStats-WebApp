@@ -154,7 +154,7 @@ class UserPage(MethodView):
         sp = spotifyapi.get_user_info()
         track_info = sp.current_user_top_tracks(limit=50, time_range=time_range)
         artist_info = sp.current_user_top_artists(limit=50, time_range=time_range)
-        for i in range(len(track_info['items'])):
+        for i in range(min(len(track_info['items']), len(artist_info))):
             songs[i] = [track_info['items'][i]['name'],
                         track_info['items'][i]['artists'][0]['name'],
                         track_info['items'][i]['album']['images']]
@@ -349,7 +349,7 @@ spotitails.add_url_rule(rule='/logout', view_func=spotifyapi.delete_token)
 
 
 if __name__ == "__main__":
-    spotitails.run(debug=True)
+    spotitails.run(debug=False)
 
 
 
