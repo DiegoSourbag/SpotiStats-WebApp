@@ -70,11 +70,11 @@ class TestMain(TestCase):
         result_artist = recommendation_page.get_recommendations('Artist', '')
         self.assertEqual(len(result_artist), 10)
 
-    def test_get_recommendations(self):
+    def test_get_recommendations_page(self):
         response = self.client.get('/recommend')
         self.assertEqual(response.status_code, 500)
 
-    def test_post_recommendations(self):
+    def test_post_recommendations_page(self):
         form_data = {'artist': 'Artist1', 'track': 'Track1'}
         response = self.client.post('/recommend', data=form_data)
         self.assertEqual(response.status_code, 500)
