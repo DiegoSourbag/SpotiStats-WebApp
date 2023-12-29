@@ -271,6 +271,7 @@ class GamePage(MethodView):
         selected_option = request.form.get('answer')
 
         if request.form['form_type'] == 'artist':
+            guess_playlist = session.get('guess_playlist')
             guess_song = session.get('guess_song')
             right = session.get('guess_artist_dict', ['test'])['right']
             if selected_option == right:
@@ -283,6 +284,7 @@ class GamePage(MethodView):
             r.shuffle(guess_artist)
 
         elif request.form['form_type'] == 'song':
+            guess_playlist = session.get('guess_playlist')
             guess_artist = session.get('guess_artist')
             right = session.get('guess_song_dict', ['test'])['right']
             if selected_option == right:
@@ -347,7 +349,7 @@ spotitails.add_url_rule(rule='/logout', view_func=spotifyapi.delete_token)
 
 
 if __name__ == "__main__":
-    spotitails.run(debug=False)
+    spotitails.run(debug=True)
 
 
 
