@@ -37,7 +37,6 @@ class DataSheet:
         columns = self.extract_data().columns
         return columns
 
-
     def get_top_list(self, column_list, top_num=25):
         '''
         Retrieves the top N rows from specified columns.
