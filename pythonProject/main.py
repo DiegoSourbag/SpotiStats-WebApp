@@ -347,7 +347,6 @@ spotitails.add_url_rule(rule='/get-recommendations', view_func=RecommendationPag
 spotitails.add_url_rule(rule='/logout', view_func=spotifyapi.delete_token)
 
 
-
 if __name__ == "__main__":
     spotitails.run(debug=False)
 
