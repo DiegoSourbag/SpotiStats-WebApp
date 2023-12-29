@@ -10,6 +10,19 @@ body {
     color: #def5be; /* Light text for readability */
 }
 
+.track-item, .artist-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.track-image, .artist-image {
+    width: 100px; /* Aanpasbaar naar wens */
+    height: 100px; /* Aanpasbaar naar wens */
+    margin-right: 20px;
+    border-radius: 10px;
+}
+
 .song-container {
     display: flex;
     align-items: center;
@@ -19,6 +32,9 @@ body {
     border-radius: 5px;
     margin-bottom: 20px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+.artist-text, .track-text{
+    flex-grow: 1;
 }
 
 .song-text{
@@ -38,7 +54,7 @@ body {
 }
 
 .data-text {
-    font-family: 'Courier New', monospace; /* Monospace lettertype voor data */
+    font-family: 'Arial', monospace; /* Monospace lettertype voor data */
     font-size: 16px;                      /* Grootte van de tekst */
     color: #0056b3;                       /* Kleur van de tekst */
     background-color: #f4f4f4;            /* Achtergrondkleur */
@@ -80,6 +96,7 @@ body {
     border-radius: 5px;
     margin-bottom: 20px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    width: 100%;
 }
 
 /* Billboard section */
