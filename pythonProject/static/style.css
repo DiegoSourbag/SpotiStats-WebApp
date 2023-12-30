@@ -7,7 +7,7 @@
     overflow: visible;
     height: 100%;
 }
-#top-tracks-carousel{
+#top-tracks-carousel, #top-artist-carousel{
     display: flex;
     align-items: center;
     background-color: #cffca7; /* Slightly lighter black for section backgrounds */
