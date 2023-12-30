@@ -132,6 +132,15 @@ body {
     height: auto;
 }
 
+#game-question-container{
+    background-color: #e9e9e9; /* Slightly lighter black for section backgrounds */
+    color: #000; /* White text for visibility */
+    padding: 20px;
+    border-radius: 5px;
+    margin: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    height: auto; 
+}
 /* Billboard section */
 #billboard {
     background-color: #1DB954; /* Spotify green */
