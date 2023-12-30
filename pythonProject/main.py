@@ -71,10 +71,6 @@ class HomePage(MethodView):
                                info=info,
                                username=username)
 
-    def post(self):
-        pass
-
-
 class RecommendationPage(MethodView):
 
     def get_recommendations(self, artist, track=''):
