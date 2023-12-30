@@ -12,8 +12,8 @@
     --gradient-end:  #CBDDD1;
 }
 body {
-    background-color: #D3D3D3; /* Correct light grey color */
-    color: #1F5014; /* Light text for readability */
+    background-color: #eeebe1;
+    color: #1F5014;
 }
 
 .carousel-inner{
@@ -99,7 +99,7 @@ nav{
 }
 
 .data-text {
-    font-family: DM Serif Display;
+    font: DM Serif Display;
     font-size: 20px;                      /* Grootte van de tekst */
     color: #1F5014;                       /* Kleur van de tekst */
     background-color: #CBDDD1;            /* Achtergrondkleur */
@@ -111,7 +111,7 @@ nav{
 
 
 .container.mt-4 {
-    background-color: lighter grey;
+    background-color: #eeebe1;
 }
 nav.navbar.navbar-expand-lg.navbar-light.bg-light {
     background-color: #CBDDD1 !important;
