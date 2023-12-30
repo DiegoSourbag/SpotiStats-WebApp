@@ -38,8 +38,21 @@ spotitails.secret_key = "ONcs92894fhno"
 spotitails.config['SESSION_COOKIE_NAME'] = 'spotitailsCOOKIE'
 
 
+
 class HomePage(MethodView):
+    """
+    HomePage class is the class for the home page in a web application.
+
+    This class is responsible for handling all the functions which provide the functionalities
+    for the home page of the application. It uses MethodeView of flask as a parent class.
+    """
     def home(self):
+        """
+        Function to create the info for Home page.
+
+        This function is responsible for rendering the top lists of the
+        web application.
+        """
         artist_info = DataSheet('files/spotify_artist_data.csv')
         top_artist = artist_info.get_top_list([artist_info.get_columns()[0],
                                                artist_info.get_columns()[1],
@@ -62,6 +75,13 @@ class HomePage(MethodView):
         return info
 
     def get(self):
+        """
+        Handles the GET request for the home_page.
+
+        This method is responsible for processing GET requests. It retrieves data,
+        and returns it to the user by rendering the home.html by using variables
+        info and username which are called in the html.
+        """
         info = self.home()
         try:
             username = spotifyapi.get_user_info().me()['display_name']
@@ -71,8 +91,17 @@ class HomePage(MethodView):
                                info=info,
                                username=username)
 
-class RecommendationPage(MethodView):
 
+
+class RecommendationPage(MethodView):
+    """
+    RecommendationPage class is the class for the recommendation page
+    in a web application.
+
+    This class deals with creation and processing for recommend data
+    on the recommendation page. It includes handling user inputs,
+    generating recommendations, and displaying them to the user in html.
+    """
     def get_recommendations(self, artist, track=''):
         '''
         This function creates a list of recommendations bases on artist and track input
@@ -97,6 +126,13 @@ class RecommendationPage(MethodView):
         return recommendation
 
     def get(self):
+        """
+        Handles the GET request of the recommendation_page.
+
+        This method is responsible for processing GET requests. It retrieves data,
+        and returns it to the user by rendering the recommendation.html by using variables
+        from and username which are called in the html.
+        """
         form = RecommendForm()
         try:
             username = spotifyapi.get_user_info().me()['display_name']
@@ -107,6 +143,14 @@ class RecommendationPage(MethodView):
                                username=username)
 
     def post(self):
+        """
+        Handles the POST request of the recommendation_page.
+
+        This method deals with processing POST requests, which include
+        form-data submission of the user. It processes the submitted data and
+        return a dictionary with the recommendations which are called in the
+        rendered template recommendation.html.
+        """
         form = RecommendForm(request.form)
         artist = form.artist.data
         track = form.track.data
@@ -122,6 +166,13 @@ class RecommendationPage(MethodView):
 
 
 class UserPage(MethodView):
+    """
+    UserPage class is the class for managing the user_page in the web-application.
+
+    It handles the display and management of user-specific data,
+    like personal details, preferences, and history. This class
+    interacts with the user-profile within the web-application.
+    """
 
     def current_tracks(self):
         '''
@@ -160,6 +211,14 @@ class UserPage(MethodView):
         return stats
 
     def get(self):
+        """
+        Handles the GET request for the user_page.
+
+        This method manages GET requests for the user_page. It retrieves user-specific
+        information, such as top_songs and top_artist,and returns a render of the
+        user_dashboard.html template with these variables. If not logged in it will
+        return a redirection to the login_page.
+        """
         try:
             current_played = self.current_tracks()
             user_top_stats = self.user_top_stats('long_term')
@@ -174,12 +233,16 @@ class UserPage(MethodView):
         except:
             return redirect('/login')
 
-    def post(self):
-        pass
 
 
 class GamePage(MethodView):
+    """
+    GamePage class is made for the games with user-data of the web application.
 
+    It manages the functionalities of to the game feature in the
+    web-application, such as game initiation, process options, and user
+    interaction within the game.
+    """
     def guess_song(self):
         '''
         This function creates a list of the users 50 favorite songs.
@@ -240,6 +303,19 @@ class GamePage(MethodView):
         return guess
 
     def get(self):
+        """
+        Handles the GET request for the games_page.
+
+        This method is responsible for processing GET requests on the games page.
+        It initializes the user's game streak to 0 and generates three different guessing games:
+        guess_artist, guess_song, and guess_playlist. For each game, it retrieves the data,
+        and stores them in the session. The method then renders the 'games.html' template with
+        the game data stored in variables when the user is not logged in, it redirects to the login_page.
+
+        Returns:
+            - A rendered template of 'games.html' with the game data stored in variables.
+            - A redirection to the login page if an exception occurs.
+        """
         try:
             session['streak'] = 0
             guess_artist = self.guess_artist()
@@ -266,6 +342,15 @@ class GamePage(MethodView):
             return redirect("/login")
 
     def post(self):
+        """
+        Manages POST requests on the games_page.
+
+        Updates the game streak of the user based on their answer's correctness for the games.
+        Retrieves new game data and renders the variables in 'games.html' with the updated information.
+
+        Returns:
+            A rendered 'games.html' with new game data, streak.
+        """
         selected_option = request.form.get('answer')
 
         if request.form['form_type'] == 'artist':
@@ -315,6 +400,12 @@ class GamePage(MethodView):
 
 
 def update_dataset():
+    """
+    Updates the dataset used by the web-application home_page.
+
+    This function updates the underlying dataset
+    that the application uses with data of the SpotifyAPI.
+    """
     source = DataSheet('files/spotify_artist_data.csv')
     datasheet = source.extract_data()
     sp = spotifyapi.get_user_info()
