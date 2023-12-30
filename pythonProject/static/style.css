@@ -411,7 +411,7 @@ input[type="submit"] {
 .game-question {
     text-align: center;
     font-size: 30px;                      /* Grootte van de tekst */
-    background-color: #fff;
+    background-color: #CBDDD1;
     color: #1F5014;                       /* Kleur van de tekst */
     padding: 10px;                        /* Padding rond de tekst */
     border-radius: 25px;
