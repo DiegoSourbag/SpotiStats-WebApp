@@ -230,11 +230,11 @@ class GamePage(MethodView):
         guess = {}
         sp = spotifyapi.get_user_info()
         user_playlist = sp.user_playlists(user=sp.me()['id'])
-        if len(user_playlist['items']) > 10:
-            offset = r.randint(0, len(user_playlist['items'])-10)
+        if len(user_playlist['items']) > 5:
+            offset = r.randint(0, len(user_playlist['items'])-5)
         else:
             offset = 0
-        playlist_info = sp.current_user_playlists(limit=10, offset=offset)
+        playlist_info = sp.current_user_playlists(limit=5, offset=offset)
         guess_options = Game(playlist_info).guess_playlist()
         random = r.randint(0, len(sp.playlist_tracks(playlist_id=guess_options[0][1])['items'])-1)
         track = sp.playlist_tracks(playlist_id=guess_options[0][1])['items'][random]['track']['name']
