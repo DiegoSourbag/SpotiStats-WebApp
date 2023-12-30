@@ -236,9 +236,11 @@ class GamePage(MethodView):
             offset = 0
         playlist_info = sp.current_user_playlists(limit=5, offset=offset)
         guess_options = Game(playlist_info).guess_playlist()
+        options = guess_options[1]
+        r.shuffle(options)
         random = r.randint(0, len(sp.playlist_tracks(playlist_id=guess_options[0][1])['items'])-1)
         track = sp.playlist_tracks(playlist_id=guess_options[0][1])['items'][random]['track']['name']
-        guess['right'], guess['playlist'], guess['options'] = track, guess_options[0][0], guess_options[1]
+        guess['right'], guess['playlist'], guess['options'] = track, guess_options[0][0], options
         return guess
 
     def get(self):
@@ -255,10 +257,10 @@ class GamePage(MethodView):
             guess_song = [guess_song['right']] + guess_song['false']
             r.shuffle(guess_song)
             session['guess_song'] = guess_song
+
             guess_playlist = self.guess_playlist()
             session['guess_playlist'] = guess_playlist
-            playlist_game = guess_playlist['options']
-            r.shuffle(playlist_game)
+
             return render_template('games.html', guess_artist=guess_artist,
                                    guess_playlist=guess_playlist,
                                    guess_song=guess_song,
@@ -306,9 +308,6 @@ class GamePage(MethodView):
                 session['streak'] = 0
             guess_playlist = self.guess_playlist()
             session['guess_playlist'] = guess_playlist
-            playlist_game = guess_playlist['options']
-            r.shuffle(playlist_game)
-
 
         return render_template('games.html', option=selected_option,
                                guess_artist=guess_artist,
