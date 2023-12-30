@@ -63,7 +63,7 @@ class TestSpotifyAPI(unittest.TestCase):
     @patch('spotify_api.SpotifyClientCredentials')
     def test_get_info(self, mock_spotify_client_credentials):
         with self.app.test_request_context('/'):
-            sp = self.spotify_api.get_info()
+            sp = self.spotify_api.get_spotify_info()
             mock_spotify_client_credentials.assert_called_with(client_id=self.client_id, client_secret=self.client_secret)
 
 
