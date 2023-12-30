@@ -3,11 +3,39 @@
     --gradient-start: #6eed72;
     --gradient-end: #0fb12d;
 }
-
+.carousel-inner{
+    overflow: visible;
+    height: 1000px;
+}
+#top-tracks-carousel{
+    display: flex;
+    align-items: center;
+    background-color: #cffca7; /* Slightly lighter black for section backgrounds */
+    color: #FFFFFF; /* White text for visibility */
+    padding: 20px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    height: 1050px;
+}
+.carousel-slide{
+    height: 900px;
+    background-color: #e5f0a5;
+}
 body {
     font-family: Arial, sans-serif;
     background-color: #000000; /* Dark background */
     color: #def5be; /* Light text for readability */
+}
+
+.carousel-item {
+    min-height: 400px; /* Increase the minimum height as needed */
+}
+
+.carousel-inner .track-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
 }
 
 .track-item, .artist-item {
@@ -21,6 +49,7 @@ body {
     height: 100px; /* Aanpasbaar naar wens */
     margin-right: 20px;
     border-radius: 10px;
+    object-fit: cover;
 }
 
 .song-container {
@@ -94,9 +123,10 @@ body {
     color: #000; /* White text for visibility */
     padding: 20px;
     border-radius: 5px;
-    margin-bottom: 20px;
+    margin: 20px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
-    width: 100%;
+    width: 90%;
+    height: auto;
 }
 
 /* Billboard section */
