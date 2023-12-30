@@ -23,7 +23,7 @@ body {
 #top-tracks-carousel, #top-artist-carousel{
     display: flex;
     align-items: center;
-    background-color: #bcbcbc;
+    background-color: #acbcb1;
     color: #CBDDD1;
     padding: 20px;
     border-radius: 5px;
