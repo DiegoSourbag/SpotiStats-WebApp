@@ -289,13 +289,13 @@ button:hover, .btn:hover {
 .recommendation-container {
     color: light grey;
     background-color: light grey;
-    display
     display: flex;
     align-items: center;
     margin-bottom: 20px;
 }
 
 .recommendation-text {
+    font-size: 20px;
     flex: 1;
 }
 
