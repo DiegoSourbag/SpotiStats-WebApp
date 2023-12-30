@@ -13,7 +13,8 @@ class TestSpotifyAPI(unittest.TestCase):
         self.client_secret = 'client_secret'
         self.redirect_uri = 'http://redirect_uri'
         self.scope = 'user-read-private'
-        self.spotify_api = SpotifyAPI(self.token_info_key, self.client_id, self.client_secret, self.redirect_uri, self.scope)
+        self.spotify_api = SpotifyAPI(self.token_info_key, self.client_id,
+                                      self.client_secret, self.redirect_uri, self.scope)
 
     @patch('spotify_api.session')
     def test_get_token_no_token(self, mock_session):
@@ -64,7 +65,8 @@ class TestSpotifyAPI(unittest.TestCase):
     def test_get_info(self, mock_spotify_client_credentials):
         with self.app.test_request_context('/'):
             sp = self.spotify_api.get_spotify_info()
-            mock_spotify_client_credentials.assert_called_with(client_id=self.client_id, client_secret=self.client_secret)
+            mock_spotify_client_credentials.assert_called_with(client_id=self.client_id,
+                                                               client_secret=self.client_secret)
 
 
 if __name__ == '__main__':

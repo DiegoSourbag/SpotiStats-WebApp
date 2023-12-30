@@ -15,10 +15,10 @@ class TestRecommendForm(unittest.TestCase):
         self.assertEqual(form.track.data, "")
 
     def test_form_submission(self):
-        form_data = {'artist': 'Nirvana', 'track': 'Smells Like Teen Spirit'}
+        form_data = {'artist': 'Drake', 'track': 'One Dance'}
         form = RecommendForm(data=form_data)
-        self.assertEqual(form.artist.data, 'Nirvana')
-        self.assertEqual(form.track.data, 'Smells Like Teen Spirit')
+        self.assertEqual(form.artist.data, 'Drake')
+        self.assertEqual(form.track.data, 'One Dance')
 
 
 if __name__ == '__main__':
