@@ -11,7 +11,7 @@
     --gradient-start: #CBDDD1;
     --gradient-end:  #CBDDD1;
 }
-body {
+html body {
     background-color: #eeebe1;
     color: #1F5014;
 }
