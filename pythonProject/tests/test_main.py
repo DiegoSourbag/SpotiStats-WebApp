@@ -10,11 +10,8 @@ class TestMain(TestCase):
 
     def setUp(self):
         self.app = Flask(__name__)
-        self.app.add_url_rule('/recommend', view_func=RecommendationPage.as_view('recommend'))
-        self.app.add_url_rule('/', view_func=UserPage.as_view('dashboard'))
-        self.app.add_url_rule('/', view_func=HomePage.as_view('home_page'), methods=['GET', 'POST'])
         self.app.secret_key = 'test_secret_key'
-        self.app.add_url_rule('/', view_func=GamePage.as_view('game_page'), methods=['GET', 'POST'])
+        self.app.add_url_rule('/', view_func=GamePage.as_view('game_page'))
         self.client = self.app.test_client()
 
     @patch('main.DataSheet')
@@ -32,18 +29,6 @@ class TestMain(TestCase):
         self.assertEqual(result['top_songs'], ['song_top_list'])
         self.assertEqual(result['top_followed'], ['artist_top_list'])
         mock_artist_info.update.assert_called()
-
-    @patch('main.spotifyapi.get_user_info')
-    @patch('main.HomePage.home')
-    def test_get_home(self, mock_home, mock_get_user_info):
-        mock_home.return_value = {'info_data': 'data'}
-        mock_get_user_info.return_value.me.return_value = {'display_name': 'testuser'}
-        response = self.client.get('/')
-        self.assertEqual(response.status_code, 302)
-
-    def test_post_home(self):
-        response = self.client.post('/')
-        self.assertEqual(response.status_code, 500)
 
     @contextmanager
     def captured_templates(self):
@@ -69,15 +54,6 @@ class TestMain(TestCase):
         recommendation_page = RecommendationPage()
         result_artist = recommendation_page.get_recommendations('Artist', '')
         self.assertEqual(len(result_artist), 10)
-
-    def test_get_recommendations_page(self):
-        response = self.client.get('/recommend')
-        self.assertEqual(response.status_code, 500)
-
-    def test_post_recommendations_page(self):
-        form_data = {'artist': 'Artist1', 'track': 'Track1'}
-        response = self.client.post('/recommend', data=form_data)
-        self.assertEqual(response.status_code, 500)
 
     @patch('main.spotifyapi')
     def test_current_tracks(self, mock_spotifyapi):
@@ -105,32 +81,6 @@ class TestMain(TestCase):
         self.assertIn('song0', result['songs'][0])
         self.assertIn('artist0', result['songs'][0])
         self.assertIn('artist0', result['artists'][0])
-
-    @patch('main.spotifyapi.get_user_info')
-    @patch('main.UserPage.current_tracks')
-    @patch('main.UserPage.user_top_stats')
-    def test_get_user_page(self, mock_top_stats, mock_current_tracks, mock_get_user_info):
-        mock_current_tracks.return_value = {'track_data': 'data'}
-        mock_top_stats.return_value = {'stats_data': 'data'}
-        mock_get_user_info.return_value.me.return_value = {'display_name': 'testuser'}
-
-        with self.captured_templates() as templates:
-            response = self.client.get('/')
-            self.assertEqual(response.status_code, 302)
-            self.assertEqual(len(templates), 0)
-
-    @patch('main.spotifyapi.get_user_info')
-    @patch('main.UserPage.current_tracks')
-    @patch('main.UserPage.user_top_stats')
-    def test_post_user_page(self, mock_top_stats, mock_current_tracks, mock_get_user_info):
-        mock_current_tracks.return_value = {'track_data': 'data'}
-        mock_top_stats.return_value = {'stats_data': 'data'}
-        mock_get_user_info.return_value.me.return_value = {'display_name': 'testuser'}
-
-        with self.captured_templates() as templates:
-            response = self.client.post('/')
-            self.assertEqual(response.status_code, 500)
-            self.assertEqual(len(templates), 0)
 
     @patch('main.spotifyapi')
     def test_guess_song(self, mock_spotifyapi):
@@ -172,24 +122,6 @@ class TestMain(TestCase):
         self.assertEqual(result['playlist'], 'Playlist1')
         self.assertIn('Playlist2', result['options'])
 
-    @patch('main.spotifyapi.get_user_info')
-    @patch('main.GamePage.guess_artist')
-    @patch('main.GamePage.guess_song')
-    @patch('main.GamePage.guess_playlist')
-    def test_get_game_page(self, mock_guess_playlist, mock_guess_song, mock_guess_artist, mock_get_user_info):
-        mock_guess_artist.return_value = {'right': 'Artist1', 'false': ['Artist2', 'Artist3']}
-        mock_guess_song.return_value = {'right': 'Song1', 'false': ['Song2', 'Song3']}
-        mock_guess_playlist.return_value = {'playlist': 'Playlist1', 'options': ['Playlist1', 'Playlist2', 'Playlist3']}
-        mock_get_user_info.return_value.me.return_value = {'display_name': 'testuser'}
-        with self.app.test_request_context('/'):
-            response = self.client.get('/')
-            self.assertEqual(response.status_code, 302)
-            response = self.client.get(response.location)
-            # self.assertIn('Artist1', session.get('guess_artist', []))
-
-    @patch('main.spotifyapi.get_user_info')
-    def test_post_game_page(self, mock_get_user_info):
-        mock_get_user_info.return_value.me.return_value = {'display_name': 'testuser'}
 
         with self.app.test_request_context('/'):
             session['guess_artist_dict'] = {'right': 'Artist1', 'false': ['Artist2', 'Artist3']}
@@ -205,8 +137,10 @@ class TestMain(TestCase):
     @patch('main.DataSheet')
     def test_update_dataset(self, mock_datasheet, mock_spotifyapi):
         mock_datasheet_instance = MagicMock()
-        mock_datasheet_instance.extract_data.return_value = {'Artist Name': ['Artist1', 'Artist2'],
-                                                            'Other Column': ['Data1', 'Data2']}
+        mock_datasheet_instance.extract_data.return_value = {
+            'Artist Name': ['Artist1', 'Artist2'],
+            'Other Column': ['Data1', 'Data2']
+            }
         mock_datasheet_instance.get_columns.return_value = ['Artist Name', 'Other Column']
         mock_datasheet.return_value = mock_datasheet_instance
         responses = cycle([

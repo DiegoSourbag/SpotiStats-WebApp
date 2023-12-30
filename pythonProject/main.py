@@ -92,7 +92,6 @@ class HomePage(MethodView):
                                username=username)
 
 
-
 class RecommendationPage(MethodView):
     """
     RecommendationPage class is the class for the recommendation page
