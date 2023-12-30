@@ -379,7 +379,7 @@ class GamePage(MethodView):
 
         elif request.form['form_type'] == 'playlist':
             guess_artist = session.get('guess_artist')
-            guess_song = session.get('get_song')
+            guess_song = session.get('guess_song')
             right = session.get('guess_playlist')['playlist']
             if selected_option == right:
                 session['streak'] = session.get('streak', 0) + 1
