@@ -1,8 +1,21 @@
-/* Overall background and text */
-:root {
-    --gradient-start: #cffca7;
-    --gradient-end: #64ff81;
+
+* {
+    font-family: DM Serif Display, fallback-font; /* Replace 'YourFontName' with your chosen font */
+    color: #1F5014;
 }
+.btn, .navbar, .nav-link, .dropdown-item {
+    font-family: DM Serif Display, fallback-font;
+    font-size: 20px;
+}
+:root {
+    --gradient-start: #CBDDD1;
+    --gradient-end:  #CBDDD1;
+}
+body {
+    background-color: #D3D3D3; /* Correct light grey color */
+    color: #1F5014; /* Light text for readability */
+}
+
 .carousel-inner{
     overflow: visible;
     height: 100%;
@@ -10,8 +23,8 @@
 #top-tracks-carousel, #top-artist-carousel{
     display: flex;
     align-items: center;
-    background-color: #cffca7; /* Slightly lighter black for section backgrounds */
-    color: #FFFFFF; /* White text for visibility */
+    background-color: #bcbcbc;
+    color: #CBDDD1;
     padding: 20px;
     border-radius: 5px;
     margin-bottom: 20px;
@@ -23,12 +36,12 @@
 }
 .carousel-slide{
     height: 900px;
-    background-color: #e5f0a5;
+    background-color: #CBDDD1;
 }
-body {
-    font-family: Arial, sans-serif;
-    background-color: #000000; /* Dark background */
-    color: #def5be; /* Light text for readability */
+nav{
+    background-color: #CBDDD1;
+    color: #1F5014;
+
 }
 
 .carousel-item {
@@ -58,8 +71,8 @@ body {
 .song-container {
     display: flex;
     align-items: center;
-    background-color: #e9e9e9; /* Slightly lighter black for section backgrounds */
-    color: #FFFFFF; /* White text for visibility */
+    background-color: #CBDDD1; /* Slightly lighter black for section backgrounds */
+    color: #1F5014; /* White text for visibility */
     padding: 20px;
     border-radius: 5px;
     margin-bottom: 20px;
@@ -86,44 +99,62 @@ body {
 }
 
 .data-text {
-    font-family: 'Arial', monospace; /* Monospace lettertype voor data */
-    font-size: 16px;                      /* Grootte van de tekst */
-    color: #0056b3;                       /* Kleur van de tekst */
-    background-color: #f4f4f4;            /* Achtergrondkleur */
-    padding: 10px;                        /* Padding rond de tekst */
+    font-family: DM Serif Display;
+    font-size: 20px;                      /* Grootte van de tekst */
+    color: #1F5014;                       /* Kleur van de tekst */
+    background-color: #CBDDD1;            /* Achtergrondkleur */
+    padding: 0px;                        /* Padding rond de tekst */
     border-radius: 5px;                   /* Afgeronde hoeken */
     border: 1px solid #ddd;               /* Rand rond de tekst */
 }
 
+
+
+.container.mt-4 {
+    background-color: lighter grey;
+}
+nav.navbar.navbar-expand-lg.navbar-light.bg-light {
+    background-color: #CBDDD1 !important;
+
+}
+nav.navbar.navbar-expand-lg.navbar-light.bg-light,
+nav.navbar.navbar-expand-lg.navbar-light.bg-light .navbar-brand,
+nav.navbar.navbar-expand-lg.navbar-light.bg-light .nav-link {
+    color: #1F5014;
+}
+
 /* Navbar styling */
 .navbar {
-    background-color: #1DB954; /* Spotify green */
+    background-color: #CBDDD1; /* Spotify green */
+    color: #CBDDD1;
     margin-bottom: 20px;
 }
 
 .navbar-brand, .navbar-nav .nav-link {
-    color: #FFFFFF; /* White text for contrast */
+    color:  #CBDDD1; /* White text for contrast */
 }
 
 .navbar-brand:hover, .navbar-nav .nav-link:hover {
-    color: #000000; /* Dark text on hover for visibility */
+    color: #1F5014; /* Dark text on hover for visibility */
 }
 
 /* Container and section titles */
 .container h1{
+    background-color: light grey;
     text-align: center;
     margin-bottom: 30px;
-    color: #000; /* black text for readability */
+    color: #1F5014; /* black text for readability */
 }
 .container h2{
+    background-color: light grey;
     text-align: center;
     margin-bottom: 30px;
-    color: #000;
+    color: #1F5014;
 }
 /* Top Tracks and Artists sections */
 #top-tracks, #trending-artists {
-    background-color: #e9e9e9; /* Slightly lighter black for section backgrounds */
-    color: #000; /* White text for visibility */
+    background-color: #CBDDD1; /* Slightly lighter black for section backgrounds */
+    color: #CBDDD1; /* White text for visibility */
     padding: 20px;
     border-radius: 5px;
     margin: 20px;
@@ -133,18 +164,18 @@ body {
 }
 
 #game-question-container{
-    background-color: #e9e9e9; /* Slightly lighter black for section backgrounds */
-    color: #000; /* White text for visibility */
+    background-color: #CBDDD1;
+    color: #1F5014; /* White text for visibility */
     padding: 20px;
     border-radius: 5px;
     margin: 20px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
-    height: auto; 
+    height: auto;
 }
 /* Billboard section */
 #billboard {
-    background-color: #1DB954; /* Spotify green */
-    color: #000000; /* Black text for contrast */
+    background-color: #CBDDD1; /* Spotify green */
+    color: #1F5014; /* Black text for contrast */
     padding: 15px;
     border-radius: 5px;
     text-align: center;
@@ -168,46 +199,46 @@ body {
     justify-content: center;
 }
 .carousel-item {
-    height: 400px; 
+    height: 400px;
 }
 
 .carousel-item img {
-    object-fit: cover; 
+    object-fit: cover;
 }
 
 .carousel-caption h5 {
-    background-color: transparent; 
+    background-color: light grey;
     padding: 10px;
 }
 
 .billboard-text{
-    font-family: 'Courier New', monospace; 
-    font-size: 40px;                      
-    color: #cffca7;                   
-    background-color: #000;            
-    padding: 10px;                        
-    border-radius: 5px;                      
+    font-family: 'Courier New', monospace;
+    font-size: 40px;
+    color: #1F5014;
+    background-color: #000;
+    padding: 10px;
+    border-radius: 5px;
 }
 
 
 /* Buttons and links for a cohesive look */
 button, .btn, .navbar-toggler {
-    background-color: #cffca7;
+    background-color: #d3d3d3;
     border: none;
-    color: #000000;
+    color: #1F5014;
     object-fit: cover;
 }
 
 button:hover, .btn:hover {
-    background-color: #cffca7;
-    color: #121212;
+    background-color: grey;
+    color: #1F5014;
 }
 
 #recommendation-form {
-    background-color: #fff;
+    background-color: #CBDDD1;
     padding: 20px;
     border-radius: 10px;
-    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
     max-width: 600px;
     margin: auto;
     text-align: center;
@@ -218,33 +249,35 @@ button:hover, .btn:hover {
 }
 
 .form-group label {
+    color: #1F5014;
+    font-size: 20px;
     display: block;
     margin-bottom: 5px;
-    font-weight: bold;
 }
 
 .form-group input[type="text"], .form-group input[type="submit"] {
     width: 100%;
     padding: 12px 20px;
-    border: 1px solid #ddd;
+    border: 1px solid #1F5014;
     border-radius: 25px;
     box-sizing: border-box;
 }
 
 .form-group input[type="submit"] {
-    color: rgb(0, 0, 0);
+    color: rgb(31, 80, 20);
     font-weight: bold;
     border: none;
     cursor: pointer;
 }
 
 .form-group input[type="submit"]:hover {
-    background-color: #cffca7;
-    color: #000000;
+    background-color: #CBDDD1;
+    border-color: #1F5014;
+    color: #1F5014;
 }
 
 #recommendation-results {
-    background-color: #e9e9e9;
+    background-color: #CBDDD1;
     padding: 20px;
     border-radius: 10px;
     box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
@@ -254,6 +287,9 @@ button:hover, .btn:hover {
 }
 
 .recommendation-container {
+    color: light grey;
+    background-color: light grey;
+    display
     display: flex;
     align-items: center;
     margin-bottom: 20px;
@@ -264,8 +300,8 @@ button:hover, .btn:hover {
 }
 
 .recommendation-image img {
-    width: 100px; 
-    height: 100px; 
+    width: 100px;
+    height: 100px;
     border-radius: 10px;
     margin-left: 20px;
 }
@@ -273,7 +309,7 @@ button:hover, .btn:hover {
 /* Game design */
 
 .game-container {
-    background-color: #fff;
+    color: #CBDDD1;
     padding: 20px;
     border-radius: 5px;
     box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
@@ -283,7 +319,7 @@ button:hover, .btn:hover {
 }
 
 .game-title {
-    color: #1DB954; 
+    color: #1F5014;
     margin-bottom: 20px;
 }
 
@@ -303,29 +339,29 @@ button:hover, .btn:hover {
     padding: 10px 20px;
     background-image: linear-gradient(to right, var(--gradient-start), var(--gradient-end));
     border-radius: 5px;
-    border: 1px solid #ddd;
+    border: 1px solid #1F5014;
     font-size: 16px;
-    color: rgb(0, 0, 0);
+    color: rgb(31, 80, 20);
     cursor: pointer;
-    -webkit-appearance: none; 
-    -moz-appearance: none;    
+    -webkit-appearance: none;
+    -moz-appearance: none;
     appearance: none;
 }
 
 .game-dropdown:hover, .game-dropdown:focus {
-    border-color: #bbb;
-    box-shadow: 0px 0px 8px rgba(0, 0, 0, 0.1);
+    border-color: #1F5014;
+    box-shadow: 0px 0px 8px rgba(0, 0, 0, 1);
 }
 
 .game-dropdown option {
-    background-color: white; 
-    color: black; 
+    background-color: light grey;
+    color: black;
 }
 
 .feedback-section {
     margin-top: 20px;
     padding: 10px;
-    background-color: #f4f4f4;
+    background-color: #CBDDD1;
     border-radius: 4px;
     text-align: left;
 }
@@ -336,23 +372,23 @@ input[type="radio"] {
     appearance: none;
     width: 40px;
     height: 20px;
-    border: 2px solid #000;
+    border: 2px solid #1F5014;
     border-radius: 50%;
     outline: none;
     align-items: center;
-    color: #ddd;
+    color: #1F5014;
 }
 
 input[type="radio"]:checked {
-    background-color: #cffca7;
+    background-color: #1F5014;
 }
 
 input[type="submit"] {
-    background-color: #cffca7;
+    background-color: light grey;
     border: 0;
     border-radius: 5px;
     cursor: pointer;
-    color:#000000;
+    color:#1F5014;
     font-size: 15px;
     font-weight: bold;
     text-align: center;
@@ -362,24 +398,27 @@ input[type="submit"] {
 
 
 .game-text {
-    font-family: 'Courier New', monospace; /* Monospace lettertype voor data */
-    font-size: 16px;                      /* Grootte van de tekst */
-    color: #000000;                       /* Kleur van de tekst */
-    background-color: #ddd;            /* Achtergrondkleur */
+    font-family: DM Serif Display;
+    font-size: 20px;                      /* Grootte van de tekst */
+    color: #1F5014;                       /* Kleur van de tekst */
+    background-color: #fff;            /* Achtergrondkleur */
     padding: 10px;                        /* Padding rond de tekst */
     border-radius: 5px;                   /* Afgeronde hoeken */
-    border: 1px solid #ddd;               /* Rand rond de tekst */
+    border: 10px;               /* Rand rond de tekst */
+    border-radius: 25px
 }
 
 .game-question {
     text-align: center;
     font-size: 30px;                      /* Grootte van de tekst */
-    color: #000;                       /* Kleur van de tekst */
+    background-color: #fff;
+    color: #1F5014;                       /* Kleur van de tekst */
     padding: 10px;                        /* Padding rond de tekst */
+    border-radius: 25px;
 }
 
 .recommendation-button {
-    color: #000000;
+    color: #d3d3d3;
     width: 100%;
     border-radius: 25px;
     margin-top: 5px;
