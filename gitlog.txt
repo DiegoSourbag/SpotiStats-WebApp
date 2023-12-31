@@ -1,0 +1,1078 @@
+commit 947699a0864187965116fb36b35f2d2f70aeb225
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Sun Dec 31 09:34:05 2023 +0100
+
+    Deleting the unnecessary scopes (rights of the user profile)
+
+commit f898345d4f563793319774a0a0c56826b3452bd0
+Author: Chris Vijn <chris.vijn0406@gmail.com>
+Date:   Sun Dec 31 01:19:52 2023 +0100
+
+    Cleaned the frontend {+Phi}
+
+commit 7663fb246055c107a42e6907d1e50478d8c17fb3
+Author: “s3609987” <“s3609987@vuw.leiduniv.nl”>
+Date:   Sun Dec 31 00:09:36 2023 +0100
+
+    white changes
+
+commit 7762ad58e87c2a940fe10af1e56acce58e163d68
+Author: “s3609987” <“s3609987@vuw.leiduniv.nl”>
+Date:   Sun Dec 31 00:07:15 2023 +0100
+
+    added and adjusted logo, changes in design
+
+commit 35c1d9661c2bd9db4326b9a312377829584ffaac
+Author: P.P.P. Pham <p.p.p.pham@umail.leidenuniv.nl>
+Date:   Sat Dec 30 23:48:18 2023 +0100
+
+    Upload New File
+
+commit 09f6ec467ffbeac25d928666f302c31abd2c0f9b
+Author: “s3609987” <“s3609987@vuw.leiduniv.nl”>
+Date:   Sat Dec 30 23:47:37 2023 +0100
+
+    logo update
+
+commit 0c2fbb04748f985f26b64f0b01ee316772cb65de
+Author: “s3609987” <“s3609987@vuw.leiduniv.nl”>
+Date:   Sat Dec 30 23:46:34 2023 +0100
+
+    id tbh
+
+commit aca6ffdc0e649054d7f48f0db33f2df5d9fb202f
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Sat Dec 30 23:37:27 2023 +0100
+
+    Deleting the : after the song title when playing the playlist game
+
+commit 2d323744851a6e9ab391fa3b6227ddbf90eb72c3
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Sat Dec 30 23:35:37 2023 +0100
+
+    Creating a allround aestethic which matches the logo and renewing the login methode in the home and recommendation screen
+
+commit 385954d64cc226dede47015fcfeef447cd69141b
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Sat Dec 30 23:23:03 2023 +0100
+
+    Creating a allround aestethic which matches the logo
+
+commit f0695838f17401209b3a779fc566e2e65f96fed0
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Sat Dec 30 23:09:20 2023 +0100
+
+    Creating a allround aestethic which matches the logo
+
+commit ee7cdc9478123d42070c18ccfb2ea83f135a6869
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Sat Dec 30 23:01:35 2023 +0100
+
+    Creating a allround aestethic which matches the logo
+
+commit 1dc4c4ddbcbb03e8866adf68f04576723a5fe0c3
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Sat Dec 30 22:59:27 2023 +0100
+
+    Creating a allround aestethic which matches the logo
+
+commit 2f188f6ffbee62849ab772d71bc1ed38b6d4299c
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Sat Dec 30 21:02:24 2023 +0100
+
+    debugging the gaming page: guess_song not updating when playing the playlist game
+
+commit 1ae67e31c4d1c07c75ed2edd597b49f43ab80f41
+Author: reinier_bos <s3703177@vuw.leidenuniv.nl>
+Date:   Sat Dec 30 18:19:08 2023 +0100
+
+    Changed some unit tests for main.py
+
+commit d6e06de0c5eb906c8a93d3ce193f0c5d0db7a885
+Author: reinier_bos <s3703177@vuw.leidenuniv.nl>
+Date:   Sat Dec 30 16:57:20 2023 +0100
+
+    Fixed issue with test_spotify_api.py
+
+commit 8a5cdc5b7085ad2b399136607ecfd953d855a949
+Author: Diego Sourbag <s3699420@vuw.leidenuniv.nl>
+Date:   Sat Dec 30 16:53:32 2023 +0100
+
+    adding the last parts of the documentation of the main.py
+
+commit 558d3c510fa8f73c9862da15cb65be7ea4440c72
+Author: Diego Sourbag <s3699420@vuw.leidenuniv.nl>
+Date:   Sat Dec 30 16:46:48 2023 +0100
+
+    adding the last parts of the documentation of the main.py
+
+commit 72ee00b068a338d4e656ff254cb6132fd61ea32a
+Author: Diego Sourbag <s3699420@vuw.leidenuniv.nl>
+Date:   Sat Dec 30 16:04:51 2023 +0100
+
+    Deleting the post function for the homepage because we only need a get
+
+commit a3c23f5460b807df242eaaa5a014110456bc8ab5
+Author: Diego Sourbag <s3699420@vuw.leidenuniv.nl>
+Date:   Sat Dec 30 15:31:12 2023 +0100
+
+    shuffeling the options so the options are randomized
+
+commit 6ddb9ddba928993dc099094568ec4e5611eeb814
+Author: reinier_bos <s3703177@vuw.leidenuniv.nl>
+Date:   Sat Dec 30 15:27:49 2023 +0100
+
+    Fixed bug in guess playlist game
+
+commit 96a79337cc07c0a79c4d1e4710191c8e0c46adf5
+Author: reinier_bos <s3703177@vuw.leidenuniv.nl>
+Date:   Sat Dec 30 14:52:50 2023 +0100
+
+    Made extra unit tests for dataset.py
+
+commit 262247d39ec23d404542fa79cf0c15d192e36aa5
+Author: “s3609987” <“s3609987@vuw.leiduniv.nl”>
+Date:   Sat Dec 30 12:00:53 2023 +0100
+
+    Logout dropdown
+
+commit 048a85c906b5c09b69a511b3c0e7e0a863e25b7f
+Merge: e1e81ec 0869bf7
+Author: Chris Vijn <chris.vijn0406@gmail.com>
+Date:   Sat Dec 30 11:58:48 2023 +0100
+
+    Merge branch 'main' of https://git.liacs.nl/spotistats/spotistats
+
+commit e1e81ec502df5139ec3748c78d257cfc0a695271
+Author: Chris Vijn <chris.vijn0406@gmail.com>
+Date:   Sat Dec 30 11:58:43 2023 +0100
+
+    color changes {+Phi}
+
+commit 0869bf76816410584d2578e4ccb1e72a975ab36b
+Author: reinier_bos <s3703177@vuw.leidenuniv.nl>
+Date:   Sat Dec 30 11:56:29 2023 +0100
+
+    Fixed bug in test_spotify_api.py
+
+commit 681f853b8a38929adb1d711863b39ca46e5824c9
+Author: “s3609987” <“s3609987@vuw.leiduniv.nl”>
+Date:   Sat Dec 30 11:32:01 2023 +0100
+
+    game-container adjustments
+
+commit ca8ba4471f551100ca14a7b14dc92a4f5315272f
+Author: “s3609987” <“s3609987@vuw.leiduniv.nl”>
+Date:   Sat Dec 30 11:26:00 2023 +0100
+
+    user dashboard overview bugfixes
+
+commit 80c30356173a2f3e0223cf3179e8aeaa359a796a
+Author: Chris Vijn <chris.vijn0406@gmail.com>
+Date:   Sat Dec 30 11:21:22 2023 +0100
+
+    user_dashboard updated
+
+commit 77fd7db390ec541b86de16e23a4f4fdce4f9a554
+Author: Chris Vijn <chris.vijn0406@gmail.com>
+Date:   Sat Dec 30 11:07:29 2023 +0100
+
+    Homepage done {+Phi}
+
+commit 0dd051f516d88075cea33898a25269b2d48ee231
+Author: Chris Vijn <chris.vijn0406@gmail.com>
+Date:   Sat Dec 30 10:55:22 2023 +0100
+
+    carousel updated
+
+commit 872c7df43630d512d4a982d376e559141ae0c6de
+Author: “s3609987” <“s3609987@vuw.leiduniv.nl”>
+Date:   Sat Dec 30 10:37:41 2023 +0100
+
+    trending artists carousel
+
+commit 7e31603b2ff58127956c6b35c2feed21e4802609
+Author: “s3609987” <“s3609987@vuw.leiduniv.nl”>
+Date:   Sat Dec 30 10:17:58 2023 +0100
+
+    idk tbh
+
+commit 41d830f3a38197565c3f3fcdece0021b2f7e950a
+Author: Chris Vijn <chris.vijn0406@gmail.com>
+Date:   Sat Dec 30 01:13:48 2023 +0100
+
+    homepage almost done with carousel {+Phi}
+
+commit f2e442e2b57ea306289b16df32348568b01260ae
+Author: Chris Vijn <chris.vijn0406@gmail.com>
+Date:   Sat Dec 30 00:17:19 2023 +0100
+
+    Deleted redundant information on user dashboard
+
+commit b2721146329fa6b08c5e82c2ca59172b2f414998
+Author: Chris Vijn <chris.vijn0406@gmail.com>
+Date:   Fri Dec 29 23:41:08 2023 +0100
+
+    Game colours adjusted
+
+commit 70f85a76e167f680d3f05af45d8d461d3c9f80d5
+Author: Chris Vijn <chris.vijn0406@gmail.com>
+Date:   Fri Dec 29 23:18:11 2023 +0100
+
+    Billboard updated
+
+commit 2a650e42310f21e45779627681ccf02caca83814
+Merge: 2521d85 316e58e
+Author: reinier_bos <s3703177@vuw.leidenuniv.nl>
+Date:   Fri Dec 29 20:37:58 2023 +0100
+
+    Merge branch 'Testcases'
+
+commit 316e58ececcdd51b3b227f4933902afc069b44a9
+Author: reinier_bos <s3703177@vuw.leidenuniv.nl>
+Date:   Fri Dec 29 20:37:09 2023 +0100
+
+    Added unit tests for spotify api and recommendation form
+
+commit c6c5e26a951f5f0113b3a577924246b73ebacb75
+Author: reinier_bos <s3703177@vuw.leidenuniv.nl>
+Date:   Fri Dec 29 19:52:02 2023 +0100
+
+    Added dataset unit tests
+
+commit 2521d85d7ab5e305fd4a716d50e640d4aa545f0d
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Fri Dec 29 17:53:46 2023 +0100
+
+    debugging the test_get_recommendations test which took fk 2h!
+
+commit 3df8cdc17b7060a1e973222cdb7d30e687be207f
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Fri Dec 29 17:53:13 2023 +0100
+
+    debugging the test_get_recommendations test which took fk 2h!
+
+commit 22b85d2e3e4a0b32426629d37c57ec19dfb683a2
+Author: reinier_bos <s3703177@vuw.leidenuniv.nl>
+Date:   Fri Dec 29 16:17:38 2023 +0100
+
+    Changed some bugs in unit tests
+
+commit f983c238cf5904bbbc065a13e03ff6bcec123dba
+Author: reinier_bos <s3703177@vuw.leidenuniv.nl>
+Date:   Fri Dec 29 15:48:27 2023 +0100
+
+    Fixed bug in user top stats test function'
+
+commit ea1b389084cb9268019221d03c3c0791bae1af74
+Author: reinier_bos <s3703177@vuw.leidenuniv.nl>
+Date:   Fri Dec 29 15:00:52 2023 +0100
+
+    Fixed bug in user_top_stats function
+
+commit fe7069d72d007c125cb135fe6914c300a92435d6
+Merge: e07cfe6 ce86542
+Author: reinier_bos <s3703177@vuw.leidenuniv.nl>
+Date:   Fri Dec 29 14:34:58 2023 +0100
+
+    Merge branch 'main' of git.liacs.nl:spotistats/spotistats
+
+commit ce86542152b646b83bfe2030ecf5bccb0824c355
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Fri Dec 29 14:31:06 2023 +0100
+
+    debugging the crash when nothing is filled in in the recommendation page
+
+commit e07cfe66b6c8b35c756ab5750b6a8837584d93d8
+Merge: f83afb5 9549dfe
+Author: reinier_bos <s3703177@vuw.leidenuniv.nl>
+Date:   Fri Dec 29 14:30:10 2023 +0100
+
+    Merge branch 'Testcases'
+
+commit 9549dfe3deea8219328da13c70a1ae352ea8276d
+Author: reinier_bos <s3703177@vuw.leidenuniv.nl>
+Date:   Fri Dec 29 14:28:25 2023 +0100
+
+    Added unit tests for main.py
+
+commit f83afb51264b381a9499bec0d15334e08f086891
+Merge: 844de9b e466d6b
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Fri Dec 29 14:10:07 2023 +0100
+
+    Merge branch 'main' of git.liacs.nl:spotistats/spotistats
+
+commit 844de9bb6b3149ba5b34770c017cb81286bcce30
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Fri Dec 29 14:08:35 2023 +0100
+
+    adding documentation for the recommendation_form.py library
+
+commit cba4918628fb6a422fdcc6f8c2ce6209cf9272e1
+Merge: 09229d0 ef1333f
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Fri Dec 29 14:00:12 2023 +0100
+
+    Merge branch 'spotify_api'
+
+commit 09229d0282c7fcf8d92076a4dd33495007415dab
+Merge: cf78627 38e9242
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Fri Dec 29 13:59:01 2023 +0100
+
+    Merge branch 'documentation_dataset'
+
+commit ef1333f85faf16c27d4017d477dcd97a052b5b64
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Fri Dec 29 13:58:03 2023 +0100
+
+    adding documentation for the spotify_api library
+
+commit e466d6b9b1a991a695df145f70ef4bd2c1ece99b
+Author: “s3609987” <“s3609987@vuw.leiduniv.nl”>
+Date:   Fri Dec 29 13:35:20 2023 +0100
+
+    streams
+
+commit cf786270735da1cf54a899a4fd78b5593f81c575
+Merge: fba1309 f0f94ee
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Fri Dec 29 13:27:27 2023 +0100
+
+    Merge branch 'images_homepage'
+
+commit 38e9242f0b204fc01ce018de8d7255ab7486ed27
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Fri Dec 29 13:25:11 2023 +0100
+
+    adding documentation for the dataset.py
+
+commit f0f94eef1ec5c3e757531893ce78ac5abef25c88
+Author: “s3609987” <“s3609987@vuw.leiduniv.nl”>
+Date:   Fri Dec 29 13:11:49 2023 +0100
+
+    Top followers added to homepage
+
+commit fba130945ccc20c4c3779b965c2ce9033239e1ca
+Author: Diego Sourbag <s3699420@vuw.leidenuniv.nl>
+Date:   Fri Dec 29 12:42:43 2023 +0100
+
+    Debugging the error which occurs because the guess_playlist variable wasn't included in the post function of the game_page when another game was played
+
+commit 4c75d48d21adc6daa68984095b72c4f21a8d1538
+Merge: a419fa7 28d31f3
+Author: Diego Sourbag <s3699420@vuw.leidenuniv.nl>
+Date:   Fri Dec 29 12:35:00 2023 +0100
+
+    Merge remote-tracking branch 'origin/main'
+
+commit a419fa7ff302f6f8d616685feb8cbda97acc874b
+Author: Diego Sourbag <s3699420@vuw.leidenuniv.nl>
+Date:   Fri Dec 29 12:34:47 2023 +0100
+
+    Adding a feature to switch timeperiode within the user statics
+
+commit 351df333e8e3a95d3514e487632afb17eb7bd22d
+Author: Diego Sourbag <s3699420@vuw.leidenuniv.nl>
+Date:   Fri Dec 29 12:31:31 2023 +0100
+
+    Adding a feature to switch timeperiode within the user statics
+
+commit 28d31f3dc032d82d3c59a4c9f9e2f083a802087b
+Author: C. Vijn <c.vijn@umail.leidenuniv.nl>
+Date:   Fri Dec 29 10:58:32 2023 +0100
+
+    Update README.md
+
+commit 48c24273665a57993f403eb98e1b51620f226560
+Author: Diego Sourbag <s3699420@vuw.leidenuniv.nl>
+Date:   Thu Dec 28 23:46:03 2023 +0100
+
+    Adding a feature to easily logout to make it possible to use the app easily with different accounts
+
+commit 88c091202d7a0c15c44a580cb8bfa8a6e2721ae6
+Author: Diego Sourbag <s3699420@vuw.leidenuniv.nl>
+Date:   Thu Dec 28 22:50:18 2023 +0100
+
+    Fixing the sort function so we can sort on followers and lead streams to make toplists with out datasets
+
+commit 77c5a6b3761dd855ce817a96640370a38ac300cf
+Author: Diego Sourbag <s3699420@vuw.leidenuniv.nl>
+Date:   Thu Dec 28 22:10:06 2023 +0100
+
+    Making the new images available for the frontend dev
+
+commit ee63aae46b9711547cec55fccfaa757f1c0bb129
+Author: Diego Sourbag <s3699420@vuw.leidenuniv.nl>
+Date:   Thu Dec 28 22:08:00 2023 +0100
+
+    Deleting the one time use function for gathering all the covers
+
+commit bec80b7ba5838c4974a52af30f53ba1e29f1cbca
+Author: Diego Sourbag <s3699420@vuw.leidenuniv.nl>
+Date:   Thu Dec 28 22:02:04 2023 +0100
+
+    Deleting the one time use function for gathering all the covers
+
+commit 525944bcb08fc9318a94fc34b56a4f62fb428942
+Author: Diego Sourbag <s3699420@vuw.leidenuniv.nl>
+Date:   Thu Dec 28 22:00:32 2023 +0100
+
+    Extending the spotify tracks datasheet with the url to the image of the artist by using a loop and search function of the spotifyapi
+
+commit a235c244623a2faaee1145c6cedbfd307ac873ef
+Author: Diego Sourbag <s3699420@vuw.leidenuniv.nl>
+Date:   Thu Dec 28 21:13:11 2023 +0100
+
+    Extending the artist datasheet with the url to the image of the artist by using a loop and search function of the spotifyapi
+
+commit 3634aedb726680d1b21077a6872a473a8e9c8281
+Author: Diego Sourbag <s3699420@vuw.leidenuniv.nl>
+Date:   Thu Dec 28 20:28:15 2023 +0100
+
+    Making the playlist game available in the frontend game page
+
+commit 1e0fb0c1f92c93ca21fe30158a9e60c1bf3a4470
+Author: reinier_bos <s3703177@vuw.leidenuniv.nl>
+Date:   Thu Dec 28 16:07:55 2023 +0100
+
+    Added unittests for main and game
+
+commit 8d72c1d99bb185e9f30943be88ef71cc692be9c8
+Author: “s3609987” <“s3609987@vuw.leiduniv.nl”>
+Date:   Thu Dec 28 14:14:31 2023 +0100
+
+    Album covers right to left
+
+commit 27345b50142ac27e5d3376f522f5e45ae579aa25
+Author: “s3609987” <“s3609987@vuw.leiduniv.nl”>
+Date:   Thu Dec 28 14:01:54 2023 +0100
+
+    small css changes
+
+commit e123a0045fb741903c8f9526cd8b198fccfe16e8
+Author: “s3609987” <“s3609987@vuw.leiduniv.nl”>
+Date:   Thu Dec 28 13:52:06 2023 +0100
+
+    bugfix if recommendation was empty
+
+commit 219ae10306cc87a249156a27bb8e6998b501c692
+Author: “s3609987” <“s3609987@vuw.leiduniv.nl”>
+Date:   Thu Dec 28 13:35:23 2023 +0100
+
+    Dashboard en Recommendation form design updated
+
+commit e2cc0ec8a4c847fe00228ee1899ae29b500c5f8f
+Merge: 9817aef d77ffa5
+Author: reinier_bos <s3703177@vuw.leidenuniv.nl>
+Date:   Thu Dec 28 12:31:20 2023 +0100
+
+    Merge branch 'main' of git.liacs.nl:spotistats/spotistats
+
+commit 9817aef1aa2b7a5fc61f7e90e8be1db9bc7dc9c5
+Author: reinier_bos <s3703177@vuw.leidenuniv.nl>
+Date:   Thu Dec 28 12:30:56 2023 +0100
+
+    Fixed issue in current tracks
+
+commit d77ffa5caa98126685ca01909608522bba4a23cd
+Author: “s3609987” <“s3609987@vuw.leiduniv.nl”>
+Date:   Thu Dec 28 12:28:26 2023 +0100
+
+    My statistics update with images design
+
+commit 853667c5d28c611cda68c8830e549ccfd28f7aaa
+Author: “s3609987” <“s3609987@vuw.leiduniv.nl”>
+Date:   Thu Dec 28 11:25:07 2023 +0100
+
+    KLeine name changes
+
+commit aafad99d68fffd3dce09a1312ce0fcc98c437ac6
+Author: Chris Vijn <chris.vijn0406@gmail.com>
+Date:   Wed Dec 27 23:52:29 2023 +0100
+
+    mystats and games updated {+Phi}
+
+commit 5daae9c090bec4ee3c5222a0f4e62a484dcbbef1
+Author: Chris Vijn <chris.vijn0406@gmail.com>
+Date:   Wed Dec 27 21:54:23 2023 +0100
+
+    small namechanges
+
+commit 0896d00c59df44742e64054436aeee7f04b36653
+Author: Chris Vijn <chris.vijn0406@gmail.com>
+Date:   Wed Dec 27 21:41:32 2023 +0100
+
+    small namechanges
+
+commit c8897cd68c6c9429a7d4aca96b5dadb48d54b67b
+Author: Diego Sourbag <s3699420@vuw.leidenuniv.nl>
+Date:   Wed Dec 27 21:00:32 2023 +0100
+
+    Adding the urls of the album cover of the recommendated tracks
+
+commit a872f588022869c7ce3c1553cdec4d7122637d7b
+Author: Diego Sourbag <s3699420@vuw.leidenuniv.nl>
+Date:   Wed Dec 27 20:49:21 2023 +0100
+
+    adding the new cleaned datasheets where the unused rows are deleted using pandas with a one time use script
+
+commit a555c6af5b12b0b0b0dc2365deabfb9e76bd7631
+Author: Diego Sourbag <s3699420@vuw.leidenuniv.nl>
+Date:   Wed Dec 27 20:47:20 2023 +0100
+
+    adding the new cleaned datasheets where the unused rows are deleted using pandas with a one time use script
+
+commit 0d9becd516f831c978845c1136344b1841207b14
+Author: Diego Sourbag <s3699420@vuw.leidenuniv.nl>
+Date:   Wed Dec 27 20:34:43 2023 +0100
+
+    Fixing the error when some user_specific url is clicked while not logged in
+
+commit 73190e81d3a6bfdb2369308ccd69687e211bbf38
+Author: Diego Sourbag <s3699420@vuw.leidenuniv.nl>
+Date:   Wed Dec 27 20:16:37 2023 +0100
+
+    Creating a separate recommendation page and adding a interactive login/username button
+
+commit 9650e19c97922212d6db6c421cae5671147bc635
+Author: Diego Sourbag <s3699420@vuw.leidenuniv.nl>
+Date:   Wed Dec 27 18:14:47 2023 +0100
+
+    Adding a username to the frontend pages and solve a few errors
+
+commit 2d61790efb537860d09b24b574713c10a0acd9c2
+Author: Chris Vijn <chris.vijn0406@gmail.com>
+Date:   Tue Dec 26 17:42:29 2023 +0100
+
+    Games/Statistics worked being worked on {+Phi}
+
+commit 1c7f87ceeec824807106b7ec9a789cf6d62b1178
+Author: Chris Vijn <chris.vijn0406@gmail.com>
+Date:   Tue Dec 26 15:17:11 2023 +0100
+
+    Homepage done +{Phi}
+
+commit 2c22215ab325de45f9f203aacc5c8d1350f74e60
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Tue Dec 26 13:25:22 2023 +0100
+
+    Adding testcases for the game library
+
+commit f8a78791f6429f4232ad62bcc019acc86a04f6bc
+Merge: 72cf83f befdfa5
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Tue Dec 26 13:03:38 2023 +0100
+
+    Adding testcases for the game library
+
+commit befdfa57ca680f3adb0ccd0514f6f4ef22aa0ae3
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Tue Dec 26 12:59:32 2023 +0100
+
+    Adding testcases for the game library
+
+commit 72cf83fb77154764e7ec9bcb9b457eb32187ac18
+Author: reinier_bos <s3703177@vuw.leidenuniv.nl>
+Date:   Tue Dec 26 12:55:55 2023 +0100
+
+    Merged the guess_game and guess_artist games
+
+commit 316d816d701ae080e8f7ccb8decc560a201b6eb9
+Merge: a82acc4 85dc1fb
+Author: reinier_bos <s3703177@vuw.leidenuniv.nl>
+Date:   Mon Dec 25 13:42:20 2023 +0100
+
+    Fixes issues with merging + added documentation
+
+commit a82acc4fed04b3dc66a62ee5f1fc5af1b172b8fa
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Sun Dec 24 14:56:04 2023 +0100
+
+    implementing a menu in the front and backend to choose which game you want to play and only making that game visible
+
+commit 3a9a1433e1027ecaa18d0ac071b4f82395b4ce01
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Sun Dec 24 14:00:00 2023 +0100
+
+    Working on implementing the games into the frontend
+
+commit 107b7f9ab5d916a624d3917e1a94e1d4254fe459
+Merge: ace1332 99f1e65
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Sun Dec 24 13:59:23 2023 +0100
+
+    Merge branch 'games'
+
+commit 99f1e6552cf04aef821dd3887cf787ecab1e6769
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Sun Dec 24 13:58:48 2023 +0100
+
+    Working on implementing the games into the frontend
+
+commit 26e83c23a2a2e9c3b1e9e81cd64cb14719feebcf
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Sat Dec 23 21:38:15 2023 +0100
+
+    Working on implementing the games into the frontend
+
+commit 0196a18f4cca6f3c37165ad7596dd95c921b5780
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Sat Dec 23 20:49:04 2023 +0100
+
+    Working on implementing the games into the frontend
+
+commit ace1332b22ad37e667932ff6134f05c0b9a88022
+Author: “s3609987” <“s3609987@vuw.leiduniv.nl”>
+Date:   Sat Dec 23 20:05:21 2023 +0100
+
+    Dataset connected with html,
+    top tracks and artists filled in
+
+commit 539a7472ea2477bad06894c3f4d5a4bdb7f407a1
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Sat Dec 23 19:20:26 2023 +0100
+
+    updating the recommendation feature of our app by intoducing a form on the frond-end
+
+commit 85dc1fb30475b0eac54a6e14b213b2b60011a321
+Author: reinier_bos <s3703177@vuw.leidenuniv.nl>
+Date:   Sat Dec 23 18:56:17 2023 +0100
+
+    Added code documentation
+
+commit 192f693dcd5d06b9f60cf56d88802ea42f8e99f9
+Author: Chris Vijn <chris.vijn0406@gmail.com>
+Date:   Sat Dec 23 16:10:00 2023 +0100
+
+    navbar works(kind off)
+
+commit 434acb2e040e986cb6d2d6a186a506c78b72d77c
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Sat Dec 23 15:14:24 2023 +0100
+
+    Adding the front-end updates which Phi has made part 2
+
+commit 1c27598c93ece233ae3da778804e0dac4318eb94
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Sat Dec 23 15:05:01 2023 +0100
+
+    Adding the front-end updates which Phi has made
+
+commit b1a937fd8c7c1e95be429b7828721ac9af5e2b11
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Sat Dec 23 14:52:58 2023 +0100
+
+    Adding the dictionaries on the user page so it is available for the frond end.
+
+commit 8bf8a67929a18f60c5026d1dfd2c5b55c7947bc8
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Sat Dec 23 14:35:55 2023 +0100
+
+    Adding the dictionaries on the user page so it is available for the frond end.
+
+commit c9c13332371c5383470f96c74796f932fe0f8779
+Author: reinier_bos <s3703177@vuw.leidenuniv.nl>
+Date:   Thu Dec 21 15:20:18 2023 +0100
+
+    updated user_top_stats function
+
+commit 95966027baa152934ebfe199baa92b649f44d6b2
+Author: reinier_bos <s3703177@vuw.leidenuniv.nl>
+Date:   Thu Dec 21 15:07:19 2023 +0100
+
+    Added check function for games
+
+commit 739aaf9005199fc62d2a402ac2fc019740a41d9e
+Author: reinier_bos <s3703177@vuw.leidenuniv.nl>
+Date:   Thu Dec 21 14:59:06 2023 +0100
+
+    Updated the functions for user stats
+
+commit c089395a28251ef7dc9a9a8e2f7e63b73aaaabad
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Mon Dec 18 13:17:41 2023 +0100
+
+    Updating names and files and deleting old testfiles
+
+commit d8e66b41a20e729b660ee40617ac99d758576127
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Mon Dec 18 13:14:23 2023 +0100
+
+    Creating classes for the pages and using get and post functions to send variables between front- and back-end
+
+commit 5dc9314e2e1c471cde59a20f206b472fda2f1b36
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Mon Dec 18 12:56:06 2023 +0100
+
+    Creating classes for the pages and using get and post functions to send variables between front- and back-end
+
+commit fdb820b7be246c3fda36d834e742bfeffcdf8b58
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Mon Dec 18 11:56:20 2023 +0100
+
+    Adding templates so we can connect the frond and back-end
+
+commit e1b8d717f991cc1ba75ddf8aeb8b03c4078ca188
+Author: “s3609987” <“s3609987@vuw.leiduniv.nl”>
+Date:   Mon Dec 18 11:46:04 2023 +0100
+
+    adding frontend
+
+commit fae2094cde46d33ad1f31a530742c2c0bf64ada4
+Merge: b203d0a c223a71
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Mon Dec 18 11:20:48 2023 +0100
+
+    Merge remote-tracking branch 'origin/main'
+
+commit b203d0a38a06f18c22633a02452aa07409b5891c
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Mon Dec 18 11:20:36 2023 +0100
+
+    adding the top-followed list to the homescreen.
+
+commit c223a71ba06c63b735ad64767b4e2effeddcf249
+Author: P.P.P. Pham <p.p.p.pham@umail.leidenuniv.nl>
+Date:   Fri Dec 15 08:38:06 2023 +0100
+
+    Update file classes_main.py
+
+commit 7d4bf9f16cea956f70edf701ab3be07dbebd7607
+Author: P.P.P. Pham <p.p.p.pham@umail.leidenuniv.nl>
+Date:   Fri Dec 15 08:29:11 2023 +0100
+
+    Add new file
+
+commit 8ce424f510ea7ca406fa6e08664a0e7956e05086
+Author: P.P.P. Pham <p.p.p.pham@umail.leidenuniv.nl>
+Date:   Fri Dec 15 08:16:36 2023 +0100
+
+    Update file Home.html
+
+commit 99ba2a9ab2bece11ffa57a964cb9ce9746e20626
+Author: P.P.P. Pham <p.p.p.pham@umail.leidenuniv.nl>
+Date:   Thu Dec 14 19:59:39 2023 +0100
+
+    Upload New File
+
+commit c9c42db69b97d078dace65f18889903c9e00f351
+Author: P.P.P. Pham <p.p.p.pham@umail.leidenuniv.nl>
+Date:   Thu Dec 14 19:59:23 2023 +0100
+
+    Upload New File
+
+commit 99848d6c541527a2bcd1b196ff48a53cc322e555
+Author: P.P.P. Pham <p.p.p.pham@umail.leidenuniv.nl>
+Date:   Thu Dec 14 19:56:17 2023 +0100
+
+    Add new file
+
+commit 7992652ee3ff8a7c88a23075b86cd13342e2fb0f
+Author: reinier_bos <s3703177@vuw.leidenuniv.nl>
+Date:   Thu Dec 14 12:24:58 2023 +0100
+
+    Changed get-recommendations function
+
+commit 1302d1c19058e06ca0b7c1cefb753b4d9d0da6a0
+Author: reinier_bos <s3703177@vuw.leidenuniv.nl>
+Date:   Thu Dec 14 12:17:41 2023 +0100
+
+    Changed return type into dictionary
+
+commit 8f4938d5088b79481c37752b850a45e67910bbb0
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Mon Dec 11 23:16:11 2023 +0100
+
+    adding the top-followed list to the homescreen.
+
+commit 901e1c256b0ecdfca2cabc9f7dbb414d36531ad1
+Merge: 1bfa8ad 085e1bd
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Mon Dec 11 22:41:58 2023 +0100
+
+    adding the old downloaded dataset for the app history and adding a function to update the dataset with current data from the spotify-api
+
+commit 085e1bd53a018bdf39507c9813610cc492e6aa51
+Author: Diego Sourbag <s3699420@vuw.leidenuniv.nl>
+Date:   Sun Dec 10 18:25:15 2023 +0100
+
+    Clearing up the data form the database
+
+commit 8c32d2e8ad551cbe77b05f82408099cab2ccbe9c
+Author: Diego Sourbag <s3699420@vuw.leidenuniv.nl>
+Date:   Sun Dec 10 16:49:15 2023 +0100
+
+    we want to update the dataset by using a button so we deleted the url which was executing the function.
+
+commit 7466c4a1885b37c054f1f94665ca20f24c1c5da4
+Merge: 1502857 9362aa7
+Author: Diego Sourbag <s3699420@vuw.leidenuniv.nl>
+Date:   Sun Dec 10 16:46:33 2023 +0100
+
+    Merge branch 'main' of git.liacs.nl:spotistats/spotistats
+
+commit 1bfa8ad0b51c68f637c372efe552c03dff427929
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Fri Dec 8 23:48:06 2023 +0100
+
+    adding the old downloaded dataset for the app history and adding a function to update the dataset with current data from the spotify-api
+
+commit 3bc7ca2e07935029795c3d25107bf93f1c7de5e5
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Fri Dec 8 23:45:02 2023 +0100
+
+    adding the old downloaded dataset for the app history and adding a function to update the dataset with current data from the spotify-api
+
+commit c7a5673a1395c93f4fc40764eb483ae9827af869
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Fri Dec 8 23:41:38 2023 +0100
+
+    deleting pycache
+
+commit 1502857f62749142277b528eb96da5e9e421ff4e
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Fri Dec 8 23:24:49 2023 +0100
+
+    adding the old downloaded dataset for the app history
+
+commit 1bf4bc7a8329b0d7cf6bad2fca91fdd12a9c08b9
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Fri Dec 8 23:22:21 2023 +0100
+
+    Creating a function with can update the dataset with current spotify data.
+
+commit 9362aa72b5553bd46a12a55071b60872d22aeaca
+Author: reinier_bos <s3703177@vuw.leidenuniv.nl>
+Date:   Wed Dec 6 15:22:27 2023 +0100
+
+    fixed issue with guess_songs function
+
+commit 9bd235716456bbe8d225c8b2744afc455294e434
+Author: reinier_bos <s3703177@vuw.leidenuniv.nl>
+Date:   Wed Dec 6 15:04:05 2023 +0100
+
+    improved guess_playlist function
+
+commit 3cfedd39f0038e070fc0020fb07bac6f21b44396
+Author: Diego Sourbag <s3699420@vuw.leidenuniv.nl>
+Date:   Sat Dec 2 10:12:37 2023 +0100
+
+    Saving a demo feature which is able to update the dataset with spotifyAPI data such as followers and popularity ranking of spotify
+
+commit 39eae6826b78c9117e31caec212ea97b6a3a0a7f
+Author: Diego Sourbag <s3699420@vuw.leidenuniv.nl>
+Date:   Fri Dec 1 13:05:54 2023 +0100
+
+    editing dataset and implementing it into the main.py
+
+commit 1b397002702756e3f28b50d1ae0f71a6e7ee3869
+Merge: f0c9c9a a254161
+Author: reinier_bos <s3703177@vuw.leidenuniv.nl>
+Date:   Fri Dec 1 11:25:55 2023 +0100
+
+    Merge branch 'main' of git.liacs.nl:spotistats/spotistats
+
+commit f0c9c9ae38332802ae17431878e115a8ff1bf73b
+Author: reinier_bos <s3703177@vuw.leidenuniv.nl>
+Date:   Fri Dec 1 11:24:48 2023 +0100
+
+    Added guess playlist game
+
+commit a254161843a28426cdf09f57bb2570f16da76271
+Author: Diego Sourbag <s3699420@vuw.leidenuniv.nl>
+Date:   Fri Dec 1 11:03:39 2023 +0100
+
+    adding the datasets and the class to handle the dataset
+
+commit ca8bf40a8cf8611bb65e30fb6cb177c67e786601
+Author: Diego Sourbag <s3699420@vuw.leidenuniv.nl>
+Date:   Fri Dec 1 10:56:19 2023 +0100
+
+    adding the datasets and the class which will deal with the datasets
+
+commit c111a29eb6edf23d89782aee08556f8b605f5c63
+Author: reinier_bos <s3703177@vuw.leidenuniv.nl>
+Date:   Thu Nov 30 14:46:23 2023 +0100
+
+    Added artist guess game
+
+commit b20260bd106da2e47e7daa0ee7fd7a2d9a3af0fe
+Merge: 3ebf96e 249bba7
+Author: reinier_bos <s3703177@vuw.leidenuniv.nl>
+Date:   Thu Nov 30 13:45:04 2023 +0100
+
+    Merge branch 'main' of git.liacs.nl:spotistats/spotistats
+
+commit 3ebf96e1d877c2a72b4fd2832432ed855184726d
+Author: reinier_bos <s3703177@vuw.leidenuniv.nl>
+Date:   Thu Nov 30 13:42:00 2023 +0100
+
+    changed game function
+
+commit 249bba7f1145327be52544e554fc66376186e6e6
+Merge: f842584 5e26735
+Author: R.M.A. Bos <r.m.a.bos@umail.leidenuniv.nl>
+Date:   Wed Nov 29 18:19:33 2023 +0100
+
+    Merge branch 'spotify_game' into 'main'
+    
+    Added guess game
+    
+    See merge request spotistats/spotistats!3
+
+commit 5e2673584dce24188fda0406df8709bc79527a5b
+Author: reinier_bos <s3703177@vuw.leidenuniv.nl>
+Date:   Wed Nov 29 18:18:30 2023 +0100
+
+    Added guess game
+
+commit f84258437b2e7bd61869b4ce52aa1ebe669894db
+Merge: c276460 5592391
+Author: R.M.A. Bos <r.m.a.bos@umail.leidenuniv.nl>
+Date:   Wed Nov 29 15:16:24 2023 +0100
+
+    Merge branch 'adding_features' into 'main'
+    
+    added recommendations function
+    
+    See merge request spotistats/spotistats!2
+
+commit 559239105835497db6871451f062ad1247864220
+Author: reinier_bos <s3703177@vuw.leidenuniv.nl>
+Date:   Wed Nov 29 15:15:38 2023 +0100
+
+    added recommendations function
+
+commit c27646039a006ea6d1b6cae1492c66e0609a2a95
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Wed Nov 29 14:54:13 2023 +0100
+
+    Splitting up the custom 'super class' into 2 simpler classes
+
+commit 1defe3cf044b794ecf42c63f5fb0d17f45be4ed0
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Fri Nov 17 15:15:15 2023 +0100
+
+    Splitting up the custom 'super class' into 2 simpler classes
+
+commit 5bd8ccc67367dde960eb2e7855546b87de1ebe73
+Merge: 2376df9 15d3058
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Fri Nov 17 13:25:07 2023 +0100
+
+    Merge remote-tracking branch 'origin/main'
+
+commit 2376df9a47da20eb37b08b8af7a1c52c009ff6b8
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Fri Nov 17 13:24:39 2023 +0100
+
+    Organize the files of the pythonproject
+
+commit 15d305841a8520bb81945f223e8367e7efc7b3f3
+Merge: 240a8e8 2a82570
+Author: R.M.A. Bos <r.m.a.bos@umail.leidenuniv.nl>
+Date:   Wed Nov 15 16:38:24 2023 +0100
+
+    Merge branch 'adding_features' into 'main'
+    
+    added user top tracks
+    
+    See merge request spotistats/spotistats!1
+
+commit 2a82570a872b1f049790580f4a4ed547619a7c8e
+Author: reinier_bos <s3703177@vuw.leidenuniv.nl>
+Date:   Wed Nov 15 16:36:34 2023 +0100
+
+    added user top tracks
+
+commit 240a8e8f2be4516ffa22db7fb624c52eb0b2d674
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Wed Nov 15 15:04:10 2023 +0100
+
+    add url
+
+commit b299d3ecb33a5cb816ed366628bb671f8853007f
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Fri Nov 10 21:48:16 2023 +0100
+
+    Updating the readme and adding a requirement list for easy installation
+
+commit 97cc62a87079c72fab13f074d7c222ab99f983ad
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Fri Nov 10 21:42:10 2023 +0100
+
+    updating venv
+
+commit a8a0c4257dbcbdef674b0f06e60a600c8ab7d910
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Fri Nov 10 21:40:50 2023 +0100
+
+    Small update for the @ links
+
+commit b5c0cfde6d6093c952620353b3cd492e923ca2bd
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Thu Nov 9 10:59:16 2023 +0100
+
+    BETA Classes
+
+commit df07e15d8987e3e71fe7dd509c1f557b6506bf7a
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Tue Nov 7 22:23:15 2023 +0100
+
+    Finally a fully working API with the right scopes
+
+commit 5c20c72e2057100fbe42e94cd4ac056f0f37924d
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Tue Nov 7 21:43:22 2023 +0100
+
+    update
+
+commit ccd57d217f7f3a5a0fbf0c1ab2ddba0f1bb48e35
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Mon Nov 6 23:34:18 2023 +0100
+
+    commiting removed files
+
+commit f205bbf1b70737311cadd876d4b91d2d1e6d6e9c
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Mon Nov 6 23:30:37 2023 +0100
+
+    Upload right Project directory
+
+commit f53c6e97cf97cff95542e2faa13f9c6ba2ddb9ca
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Mon Nov 6 23:15:18 2023 +0100
+
+    remove old files
+
+commit e50e73048a78d8ddffdb6ae9fb031741bc53aee2
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Mon Nov 6 20:59:46 2023 +0100
+
+    removing app.py because it is in the project repository
+
+commit bfeebafe91bcff34709b014714698240d54becab
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Mon Nov 6 20:58:32 2023 +0100
+
+    changing the name of the directory
+
+commit a515cc61ee7b87f468f00322da7dfc3c8da0ddaa
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Mon Nov 6 20:52:47 2023 +0100
+
+    adding the python project with venv
+
+commit d0d3427cd095ba4daacaf5483365259e5d3bfd9f
+Author: Diego Sourbag <d.sourbag@gmail.com>
+Date:   Tue Oct 31 16:18:55 2023 +0100
+
+    Upload python file
+
+commit 2ec3ecdf52dfb552a5840406264517f74d95dab0
+Author: D.J. Sourbag <d.j.sourbag@umail.leidenuniv.nl>
+Date:   Tue Oct 31 15:14:43 2023 +0100
+
+    Initial commit
