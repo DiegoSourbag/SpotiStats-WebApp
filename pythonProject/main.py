@@ -22,7 +22,6 @@ spotitails.secret_key = "ONcs92894fhno"
 spotitails.config['SESSION_COOKIE_NAME'] = 'spotitailsCOOKIE'
 
 
-
 class HomePage(MethodView):
     """
     HomePage class is the class for the home page in a web application.
@@ -87,10 +86,11 @@ class RecommendationPage(MethodView):
     """
     def get_recommendations(self, artist, track=''):
         '''
-        This function creates a list of recommendations bases on artist and track input
+        This function creates a list of recommendations based on artist and track input
 
-        :param artist (str): input string of artist name
-        :param track (str): input string of track name
+        :param:
+            artist (str): input string of artist name
+            track (str): input string of track name
         :return:
             recommendation (dict): dictionary with 10 recommendations
         '''
@@ -158,10 +158,11 @@ class UserPage(MethodView):
     """
     def current_tracks(self):
         '''
-        This function gets the 50 lasts played songs, and their artist from the user.
+        This function gets up to 50 of the lasts played songs of the user,
+        it also retrieves the song name, artist and album image of each track.
 
         :return:
-            recent_songs (dict): dictionary with 50 last played songs and their artists
+            recent_songs (dict): dictionary with up to 50 last played songs, artists and album images.
         '''
         recent_songs = {}
         sp = spotifyapi.get_user_info()
@@ -174,10 +175,17 @@ class UserPage(MethodView):
 
     def user_top_stats(self, time_range):
         '''
-        This function gets the 50 top songs (with artist) and 50 top artists from the user.
+        This function gets up to 50 of the favorite songs and artists of the user.
+        it retrieves the song name, artist and album image of each favorite song.
+        it retrieves the name of the artist and image of each favorite artist.
+
+        :param:
+            time_range (str): The time range for the data retrieval ('short_term' / 'medium_term' / 'long_term').
 
         :return:
-            stats (dict): Dicionary with 50 user top songs (with artist) and 50 user top artists
+            stats (dict): dictionary containing two dictionaries 'songs' and 'artists'.
+                'songs' is a dictionary containing up to 50 favorite songs, with their name, artists and album image.
+                'artists' is a dictionary containing up to 50 favorite artists, with their name and image.
         '''
         stats, songs, artists = {}, {}, {}
         sp = spotifyapi.get_user_info()
@@ -216,7 +224,6 @@ class UserPage(MethodView):
             return redirect('/login')
 
 
-
 class GamePage(MethodView):
     """
     GamePage class is made for the games with user-data of the web application.
@@ -227,10 +234,12 @@ class GamePage(MethodView):
     """
     def guess_song(self):
         '''
-        This function creates a list of the users 50 favorite songs.
+        This function creates a list with the names of up to 50 favorite songs of the user.
+        this function is used as input for the method 'guess_item' in 'Game' class,
+        which returns a dictionary with potential answers for a guessing game.
 
         :return:
-            guess (dict): dictionary with 'right' and 'false' options
+            guess (dict): dictionary with 'right' and 'false' options for a game
         '''
         songs = []
         sp = spotifyapi.get_user_info()
@@ -244,10 +253,12 @@ class GamePage(MethodView):
 
     def guess_artist(self):
         '''
-        This function creates a list of the users 50 favorite artists.
+        This function creates a list with the names of up to 50 favorite artists of the user.
+        this function is used as input for the method 'guess_item' in 'Game' class,
+        which returns a dictionary with potential answers for a guessing game.
 
         :return:
-            guess (dict): dictionary with 'right' and 'false' options
+            guess (dict): dictionary with 'right' and 'false' options for a game
         '''
         artists = []
         sp = spotifyapi.get_user_info()
@@ -261,12 +272,12 @@ class GamePage(MethodView):
 
     def guess_playlist(self):
         '''
-        This function takes 10 random playlists from the user
-        These are sent to Game(playlist_info).guess_playlist()
-        Then 1 random track is taken from the returned playlist.
+        This function retrieves a dictionary with up to 5 random playlists from the user,
+        which are used as input for the method 'guess_playlist' in 'Game' class.
+        one random playlist and playlist_id get returned from which one random song is chosen.
 
         :return:
-            guess (dict): Dictionary with chosen track and playlist, and all options
+            guess (dict): Dictionary with chosen track and the playlist it comes from, and the other playlist options.
         '''
         guess = {}
         sp = spotifyapi.get_user_info()

@@ -36,9 +36,7 @@ class TestMain(TestCase):
 
         def record(sender, template, context, **extra):
             recorded.append((template, context))
-
         template_rendered.connect(record, self.app)
-
         try:
             yield recorded
         finally:
@@ -46,10 +44,16 @@ class TestMain(TestCase):
 
     @patch('main.spotifyapi')
     def test_get_recommendations(self, mock_spotifyapi):
-        mock_spotifyapi.get_spotify_info.return_value.search.side_effect = [{'artists': {'items': [{'id': 'artist_id'}]}},
-                                                                    {'tracks': {'items': [{'id': 'track_id'}]}}]
-        mock_recommendations = {'tracks': [{'name': f'Track{i}', 'artists': [{'name': f'Artist{i}'}],
-                                            'album': {'images': [f'Image{i}']}} for i in range(10)]}
+        mock_spotifyapi.get_spotify_info.return_value.search.side_effect = [
+            {'artists': {'items': [{'id': 'artist_id'}]}},
+            {'tracks': {'items': [{'id': 'track_id'}]}}
+        ]
+        mock_recommendations = {
+            'tracks': [
+                {'name': f'Track{i}', 'artists': [{'name': f'Artist{i}'}],
+                 'album': {'images': [f'Image{i}']}} for i in range(10)
+            ]
+        }
         mock_spotifyapi.get_spotify_info.return_value.recommendations.return_value = mock_recommendations
         recommendation_page = RecommendationPage()
         result_artist = recommendation_page.get_recommendations('Artist', '')
@@ -121,8 +125,6 @@ class TestMain(TestCase):
         self.assertIn(result['right'], [f'Track{i}' for i in range(10)])
         self.assertEqual(result['playlist'], 'Playlist1')
         self.assertIn('Playlist2', result['options'])
-
-
         with self.app.test_request_context('/'):
             session['guess_artist_dict'] = {'right': 'Artist1', 'false': ['Artist2', 'Artist3']}
             session['guess_song_dict'] = {'right': 'Song1', 'false': ['Song2', 'Song3']}
