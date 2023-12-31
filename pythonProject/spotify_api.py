@@ -88,7 +88,6 @@ class SpotifyAPI():
         auth_url = sp_oauth.get_authorize_url()
         return redirect(auth_url)
 
-
     def redirectPage(self):
         '''
         Handles the redirect from Spotify's authorization page, retrieves access tokens,
